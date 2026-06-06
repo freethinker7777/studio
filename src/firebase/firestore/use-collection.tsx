@@ -25,8 +25,8 @@ export function useCollection<T = DocumentData>(query: Query<T> | null) {
     const unsubscribe = onSnapshot(
       query,
       (snapshot: QuerySnapshot<T>) => {
-        const docs = snapshot.docs.map(doc => ({ ...doc.data(), id: doc.id }));
-        setData(docs);
+        const docs = snapshot.docs.map(doc => ({ ...doc.data(), id: doc.id } as T & { id: string }));
+        setData(docs as T[]);
         setLoading(false);
       },
       async (serverError: FirestoreError) => {
