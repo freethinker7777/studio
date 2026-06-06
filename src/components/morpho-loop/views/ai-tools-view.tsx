@@ -11,7 +11,8 @@ import {
   Cpu, 
   Combine, 
   Split,
-  Binary
+  Binary,
+  BookOpen
 } from "lucide-react";
 
 export function AIToolsView() {
@@ -96,7 +97,7 @@ export function AIToolsView() {
                 <span className="text-sm font-medium">1/16 Quantized</span>
               </div>
             </div>
-            <Button className="w-full variant-outline border-accent/20 text-accent hover:bg-accent/10 font-bold">
+            <Button className="w-full border-accent/20 text-accent hover:bg-accent/10 font-bold">
               Extract MIDI Patterns
             </Button>
           </CardContent>
@@ -111,7 +112,7 @@ export function AIToolsView() {
               </div>
             </div>
             <CardTitle className="font-headline text-xl">Harmonic Brain</CardTitle>
-            <CardDescription>Intelligent harmonization and re-keying using our library of 500+ keyboard chord voicings.</CardDescription>
+            <CardDescription>Intelligent harmonization using our "Picture Chord" database of 500+ professional keyboard voicings.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="flex items-center gap-4 bg-white/5 p-4 rounded-xl border border-white/5">
@@ -125,8 +126,8 @@ export function AIToolsView() {
                 <span className="text-lg font-headline font-bold text-accent">G Major</span>
               </div>
             </div>
-            <Button className="w-full bg-primary text-primary-foreground font-bold">
-              Re-key Project
+            <Button className="w-full bg-primary text-primary-foreground font-bold flex gap-2">
+              <BookOpen className="w-4 h-4" /> Reference Gig Bag Library
             </Button>
           </CardContent>
         </Card>
