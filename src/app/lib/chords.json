@@ -1,0 +1,21 @@
+{
+  "chordNamingConventions": [
+    { "name": "7#5", "alternates": ["+7", "7(+5)", "aug7"] },
+    { "name": "minor7", "alternates": ["m7", "min7", "-7"] },
+    { "name": "minor (major7)", "alternates": ["m(M7)", "min(Maj7)", "m(+7)", "-(M7)", "min(addM7)"] },
+    { "name": "minor7b5", "alternates": ["ø7", "1/2dim", "1/2dim7", "m7(b5)", "m7(-5)"] },
+    { "name": "dim7", "alternates": ["dim", "dim7"] },
+    { "name": "9", "alternates": ["7(add9)"] },
+    { "name": "9b5", "alternates": ["9(b5)", "9(-5)"] },
+    { "name": "9#5", "alternates": ["+9", "9(+5)", "aug9"] },
+    { "name": "major9", "alternates": ["M9", "△9", "Maj7(add9)", "M7(add9)"] },
+    { "name": "7b9", "alternates": ["7(b9)", "7(addb9)", "7-9", "-9"] },
+    { "name": "minor11", "alternates": ["m11", "min11"] },
+    { "name": "#11", "alternates": ["(+11)", "△(+11)", "M7(+11)", "△(#11)", "M7(#11)"] },
+    { "name": "13", "alternates": ["7(add13)", "7(add6)"] },
+    { "name": "major13", "alternates": ["M13", "△(add13)", "Maj7(add13)", "M7(add13)", "M7(add6)"] },
+    { "name": "minor13", "alternates": ["m13", "-13", "min7(add13)", "m7(add13)", "-7(add13)"] },
+    { "name": "sus4", "alternates": ["(sus4)"] },
+    { "name": "augmented", "alternates": ["aug", "(#5)", "+5"] }
+  ]
+}
