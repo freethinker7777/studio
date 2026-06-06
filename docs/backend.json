@@ -1,0 +1,30 @@
+
+{
+  "entities": {
+    "AudioSample": {
+      "title": "Audio Sample",
+      "description": "A recorded or processed audio file stored in the user's library.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "userId": { "type": "string" },
+        "audioData": { "type": "string", "description": "Base64 encoded audio data or reference URL." },
+        "type": { "type": "string", "enum": ["vocal", "instrumental", "full", "loop"] },
+        "category": { "type": "string" },
+        "duration": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "userId", "audioData", "type"]
+    }
+  },
+  "auth": {
+    "providers": ["google.com", "password"]
+  },
+  "firestore": {
+    "/users/{userId}/samples/{sampleId}": {
+      "schema": "AudioSample",
+      "description": "User's personal library of audio samples and stems."
+    }
+  }
+}

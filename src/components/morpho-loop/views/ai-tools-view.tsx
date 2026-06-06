@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState } from "react";
@@ -5,6 +6,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/com
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { StemSeparator } from "../tools/stem-separator";
 import { 
   AudioWaveform, 
   Settings2, 
@@ -55,6 +57,14 @@ export function AIToolsView() {
           <span className="text-xs font-bold text-primary tracking-widest uppercase">Legacy Brain Sync: Pro 2.0</span>
         </div>
       </div>
+
+      {/* NEW: Source Isolation Section */}
+      <section className="space-y-6">
+        <div className="flex items-center gap-2 border-l-4 border-primary pl-4">
+          <h3 className="text-xl font-headline font-bold uppercase tracking-tight">Source Isolation & Stemming</h3>
+        </div>
+        <StemSeparator />
+      </section>
 
       {/* NEW: Performance & Hardware Brain Section */}
       <section className="space-y-6">
