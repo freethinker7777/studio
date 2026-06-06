@@ -4,7 +4,7 @@ import React from "react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Layers, MousePointer2, Scissors, Type, ZoomIn, Music } from "lucide-react";
+import { Layers, MousePointer2, Scissors, Type, ZoomIn, Music, Sparkles } from "lucide-react";
 
 export function CanvasView() {
   const tracks = ["DRUMS", "PERC", "BASS", "SYNTHS", "VOCALS", "FX"];
@@ -14,14 +14,20 @@ export function CanvasView() {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-3xl font-headline font-bold">Production Canvas</h2>
-          <p className="text-muted-foreground">Construct entire tracks from stacked patterns</p>
+          <p className="text-muted-foreground">Construct entire tracks using Gig Bag harmonic intelligence</p>
         </div>
-        <div className="flex items-center gap-2 bg-secondary/50 p-1 rounded-lg border border-white/5">
-          <Button variant="ghost" size="icon" className="h-8 w-8"><MousePointer2 className="w-4 h-4" /></Button>
-          <Button variant="ghost" size="icon" className="h-8 w-8 text-primary bg-primary/10"><Scissors className="w-4 h-4" /></Button>
-          <Button variant="ghost" size="icon" className="h-8 w-8"><Type className="w-4 h-4" /></Button>
-          <div className="w-px h-4 bg-white/10 mx-1" />
-          <Button variant="ghost" size="icon" className="h-8 w-8"><ZoomIn className="w-4 h-4" /></Button>
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 px-3 py-1 bg-accent/10 border border-accent/20 rounded-full">
+            <Sparkles className="w-3 h-3 text-accent" />
+            <span className="text-[10px] font-bold text-accent uppercase tracking-wider">Harmonic Alignment Active</span>
+          </div>
+          <div className="flex items-center gap-2 bg-secondary/50 p-1 rounded-lg border border-white/5">
+            <Button variant="ghost" size="icon" className="h-8 w-8"><MousePointer2 className="w-4 h-4" /></Button>
+            <Button variant="ghost" size="icon" className="h-8 w-8 text-primary bg-primary/10"><Scissors className="w-4 h-4" /></Button>
+            <Button variant="ghost" size="icon" className="h-8 w-8"><Type className="w-4 h-4" /></Button>
+            <div className="w-px h-4 bg-white/10 mx-1" />
+            <Button variant="ghost" size="icon" className="h-8 w-8"><ZoomIn className="w-4 h-4" /></Button>
+          </div>
         </div>
       </div>
 
@@ -59,7 +65,8 @@ export function CanvasView() {
                 )}
                 {i === 3 && (
                   <div className="absolute left-[240px] w-[240px] h-10 top-3 rounded-lg bg-accent/20 border border-accent/40 flex items-center px-4 overflow-hidden">
-                    <span className="text-[10px] font-bold text-accent uppercase">Pad_Evolution</span>
+                    <Sparkles className="w-3 h-3 text-accent mr-2" />
+                    <span className="text-[10px] font-bold text-accent uppercase">Pad_Evolution [Aligned]</span>
                   </div>
                 )}
                 {/* Vertical Grid Lines */}

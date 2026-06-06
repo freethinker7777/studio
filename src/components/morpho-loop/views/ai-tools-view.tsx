@@ -12,7 +12,8 @@ import {
   Combine, 
   Split,
   Binary,
-  BookOpen
+  BookOpen,
+  Sparkles
 } from "lucide-react";
 
 export function AIToolsView() {
@@ -37,11 +38,11 @@ export function AIToolsView() {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-3xl font-headline font-bold">Neural Engine</h2>
-          <p className="text-muted-foreground">Generative audio intelligence and signal processing</p>
+          <p className="text-muted-foreground">Generative audio intelligence and professional harmonic reasoning</p>
         </div>
         <div className="flex items-center gap-2 bg-primary/10 px-4 py-2 rounded-full border border-primary/20">
           <Cpu className="w-4 h-4 text-primary animate-pulse" />
-          <span className="text-xs font-bold text-primary tracking-widest uppercase">AI Engine Online</span>
+          <span className="text-xs font-bold text-primary tracking-widest uppercase">Gig Bag AI Sync: Online</span>
         </div>
       </div>
 
@@ -104,14 +105,15 @@ export function AIToolsView() {
         </Card>
 
         {/* Harmonic Intelligence */}
-        <Card className="glass-panel hover:border-primary/30 transition-all duration-300">
+        <Card className="glass-panel border-primary/40 shadow-[0_0_30px_rgba(140,102,255,0.1)]">
           <CardHeader>
             <div className="flex items-center justify-between mb-2">
               <div className="p-2 rounded-lg bg-primary/20 text-primary">
                 <Settings2 className="w-6 h-6" />
               </div>
+              <Sparkles className="w-4 h-4 text-accent animate-spin-slow" />
             </div>
-            <CardTitle className="font-headline text-xl">Harmonic Brain</CardTitle>
+            <CardTitle className="font-headline text-xl">Gig Bag Harmonic Brain</CardTitle>
             <CardDescription>Intelligent harmonization using our "Picture Chord" database of 500+ professional keyboard voicings.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -125,6 +127,11 @@ export function AIToolsView() {
                 <span className="text-[10px] font-bold text-muted-foreground uppercase block">Target Key</span>
                 <span className="text-lg font-headline font-bold text-accent">G Major</span>
               </div>
+            </div>
+            <div className="p-3 bg-primary/5 rounded-lg border border-primary/20">
+              <p className="text-[11px] text-primary leading-tight font-medium">
+                Locked to "Gig Bag Series" voicing standards. All output will adhere to professional naming conventions (e.g. minor7b5 vs ø7).
+              </p>
             </div>
             <Button className="w-full bg-primary text-primary-foreground font-bold flex gap-2">
               <BookOpen className="w-4 h-4" /> Reference Gig Bag Library
