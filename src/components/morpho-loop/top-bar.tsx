@@ -1,14 +1,15 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Play, Square, FastForward, Rewind, Circle, Settings, Bell } from "lucide-react";
+import { Play, Square, FastForward, Rewind, Circle, Settings, Bell, Timer } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
 
 export function TopBar() {
   const [bpm, setBpm] = useState(128);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isRecording, setIsRecording] = useState(false);
+  const [countdown, setCountdown] = useState<number | null>(null);
   const [time, setTime] = useState("00:00:00");
 
   useEffect(() => {
@@ -25,6 +26,25 @@ export function TopBar() {
     }
     return () => clearInterval(interval);
   }, [isPlaying]);
+
+  const handleRecord = () => {
+    if (!isRecording) {
+      setCountdown(3);
+      const timer = setInterval(() => {
+        setCountdown(prev => {
+          if (prev && prev > 1) return prev - 1;
+          clearInterval(timer);
+          setCountdown(null);
+          setIsRecording(true);
+          setIsPlaying(true);
+          return null;
+        });
+      }, 1000);
+    } else {
+      setIsRecording(false);
+      setIsPlaying(false);
+    }
+  };
 
   return (
     <header className="h-16 border-b border-white/5 flex items-center justify-between px-6 bg-card/30 backdrop-blur-md">
@@ -44,10 +64,22 @@ export function TopBar() {
           <Button variant="ghost" size="icon" className="h-8 w-8 hover:text-primary">
             <FastForward className="w-4 h-4" />
           </Button>
-          <Button variant="ghost" size="icon" className="h-8 w-8 hover:text-destructive">
-            <Circle className="w-4 h-4 fill-destructive" />
+          <Button 
+            variant="ghost" 
+            size="icon" 
+            className={`h-8 w-8 ${isRecording ? 'text-destructive animate-pulse' : 'hover:text-destructive'}`}
+            onClick={handleRecord}
+          >
+            <Circle className={`w-4 h-4 ${isRecording ? 'fill-destructive' : ''}`} />
           </Button>
         </div>
+
+        {countdown !== null && (
+          <div className="flex items-center gap-2 px-3 py-1 bg-destructive/20 border border-destructive/40 rounded-full animate-bounce">
+            <Timer className="w-3 h-3 text-destructive" />
+            <span className="text-xs font-bold text-destructive font-mono">321 COUNTDOWN: {countdown}</span>
+          </div>
+        )}
 
         <div className="flex items-center gap-4 bg-background/50 border border-white/5 rounded-md px-4 h-10">
           <div className="flex flex-col items-center">
@@ -74,8 +106,8 @@ export function TopBar() {
 
       <div className="flex items-center gap-4">
         <div className="hidden md:flex flex-col items-end mr-2">
-          <span className="text-xs font-headline font-medium">Hyperloop Session_01</span>
-          <Badge variant="outline" className="text-[10px] text-primary border-primary/20 bg-primary/5 py-0">Sync: Cloud</Badge>
+          <span className="text-xs font-headline font-medium">Morpho_Session_86</span>
+          <Badge variant="outline" className="text-[10px] text-primary border-primary/20 bg-primary/5 py-0">Sync: Production</Badge>
         </div>
         <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-foreground">
           <Bell className="w-5 h-5" />
@@ -83,7 +115,7 @@ export function TopBar() {
         <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-foreground">
           <Settings className="w-5 h-5" />
         </Button>
-        <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-primary to-accent border border-white/10" />
+        <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-primary to-accent border border-white/10 shadow-[0_0_10px_rgba(140,102,255,0.3)]" />
       </div>
     </header>
   );
