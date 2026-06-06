@@ -21,7 +21,9 @@ import {
   MousePointer2,
   Trash2,
   History,
-  Volume2
+  Volume2,
+  Target,
+  Timer
 } from "lucide-react";
 
 export function AIToolsView() {
@@ -62,27 +64,29 @@ export function AIToolsView() {
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {/* Note Variation / Sound Shaper */}
-          <Card className="glass-panel border-accent/20 hover:border-accent/40 transition-all">
+          {/* Super Quantize / Atomic Timing */}
+          <Card className="glass-panel border-accent/40 bg-accent/5 shadow-[0_0_30px_rgba(140,102,255,0.05)] hover:border-accent/60 transition-all">
             <CardHeader>
               <div className="flex items-center justify-between mb-2">
                 <div className="p-2 rounded-lg bg-accent/20 text-accent">
-                  <Volume2 className="w-5 h-5" />
+                  <Target className="w-5 h-5" />
                 </div>
-                <span className="text-[10px] font-bold text-muted-foreground uppercase">Performance Shaper</span>
+                <span className="text-[10px] font-bold text-muted-foreground uppercase">Atomic Precision</span>
               </div>
-              <CardTitle className="text-lg">Live Groove Morphing</CardTitle>
+              <CardTitle className="text-lg">Super Quantize Brain</CardTitle>
               <CardDescription>
-                Automatically adds professional flavor to your playing by adjusting brightness (filters) and pitch as you go.
+                Achieve professional hardware feel with precision down to the 1000th of a beat. Perfect for micro-timing adjustments.
               </CardDescription>
             </CardHeader>
             <CardContent>
               <div className="space-y-3">
-                <div className="grid grid-cols-2 gap-2">
-                  <Button variant="outline" size="sm" className="text-[10px] font-bold">SMOOTH ATTACK</Button>
-                  <Button variant="outline" size="sm" className="text-[10px] font-bold">BRIGHT FILTER</Button>
+                <div className="flex items-center justify-between p-2 bg-white/5 rounded border border-white/10">
+                  <span className="text-[10px] font-mono text-accent uppercase">Current Resolution</span>
+                  <span className="text-xs font-bold text-accent">0.001 Beats</span>
                 </div>
-                <Button className="w-full bg-accent text-accent-foreground font-bold">Apply Live Morph</Button>
+                <Button className="w-full bg-accent text-accent-foreground font-bold" onClick={simulateProcessing} disabled={isProcessing}>
+                   {isProcessing ? "Recalculating..." : "Apply Atomic Quantize"}
+                </Button>
               </div>
             </CardContent>
           </Card>

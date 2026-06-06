@@ -6,7 +6,18 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
-import { Volume2, Mic2, Layers, Repeat, Music4, Zap, Scissors } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { 
+  Volume2, 
+  Mic2, 
+  Layers, 
+  Repeat, 
+  Music4, 
+  Zap, 
+  Scissors,
+  Target,
+  Timer
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const PAD_COUNT = 16;
@@ -20,6 +31,7 @@ const drumPads = [
 export function SequencerView() {
   const [activePad, setActivePad] = useState<number | null>(null);
   const [cutItself, setCutItself] = useState(true);
+  const [quantizeRes, setQuantizeRes] = useState("1/16");
 
   const handlePadPress = (index: number) => {
     setActivePad(index);
@@ -31,16 +43,16 @@ export function SequencerView() {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-3xl font-headline font-bold">MPC-4000 Sequencer</h2>
-          <p className="text-muted-foreground">High-performance rhythmic programming with Cut-Itself logic</p>
+          <p className="text-muted-foreground">High-performance rhythmic programming with 960 PPQN precision</p>
         </div>
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-2 bg-secondary/50 px-3 py-1.5 rounded-lg border border-white/5">
             <Label htmlFor="cut-itself" className="text-[10px] font-bold uppercase text-muted-foreground">Cut Itself</Label>
             <Switch id="cut-itself" checked={cutItself} onCheckedChange={setCutItself} className="scale-75" />
           </div>
-          <Button variant="outline" className="gap-2">
-            <Zap className="w-4 h-4 text-accent" />
-            FREESTYLE MODE
+          <Button variant="outline" className="gap-2 border-accent/20 text-accent hover:bg-accent/10">
+            <Target className="w-4 h-4" />
+            SUPER QUANTIZE
           </Button>
           <Button className="bg-primary text-primary-foreground gap-2 font-bold">
             <Music4 className="w-4 h-4" />
@@ -89,7 +101,10 @@ export function SequencerView() {
           <Card className="glass-panel flex-1 bg-card/40 overflow-hidden flex flex-col">
             <div className="p-4 border-b border-white/5 flex items-center justify-between bg-white/5">
               <div className="flex items-center gap-4">
-                <span className="text-sm font-bold">PATTERN_86</span>
+                <div className="flex flex-col">
+                  <span className="text-sm font-bold">PATTERN_86</span>
+                  <span className="text-[9px] text-accent font-mono uppercase">Resolution: 1/1000 Beat (Atomic)</span>
+                </div>
                 <div className="flex gap-1">
                   {[1, 2, 3, 4].map(b => (
                     <div key={b} className={cn("w-2 h-2 rounded-full", b === 1 ? "bg-primary shadow-[0_0_5px_rgba(140,102,255,1)]" : "bg-white/10")} />
@@ -97,8 +112,20 @@ export function SequencerView() {
                 </div>
               </div>
               <div className="flex items-center gap-2">
+                <Select value={quantizeRes} onValueChange={setQuantizeRes}>
+                  <SelectTrigger className="w-[120px] h-8 text-[10px] font-bold bg-white/5 border-white/10">
+                    <SelectValue placeholder="Resolution" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="1/16">1/16 Note</SelectItem>
+                    <SelectItem value="1/32">1/32 Note</SelectItem>
+                    <SelectItem value="1/64">1/64 Note</SelectItem>
+                    <SelectItem value="1/128">1/128 Note</SelectItem>
+                    <SelectItem value="atomic">1/1000 BEAT</SelectItem>
+                  </SelectContent>
+                </Select>
                 <Button variant="ghost" size="sm" className="h-8 text-[10px] font-bold">SWING 16%</Button>
-                <Button variant="ghost" size="sm" className="h-8 text-[10px] font-bold">QUANTIZE</Button>
+                <Button variant="primary" size="sm" className="h-8 text-[10px] font-bold bg-primary/20 text-primary border border-primary/30">QUANTIZE</Button>
               </div>
             </div>
 
@@ -130,17 +157,17 @@ export function SequencerView() {
           </Card>
 
           <div className="grid grid-cols-2 gap-4">
-            <Card className="glass-panel p-4 flex items-center gap-4 cursor-pointer hover:bg-white/5 transition-colors">
-              <div className="w-12 h-12 rounded-lg bg-accent/20 flex items-center justify-center">
-                <Scissors className="text-accent w-6 h-6" />
+            <Card className="glass-panel p-4 flex items-center gap-4 cursor-pointer hover:bg-white/5 transition-colors group">
+              <div className="w-12 h-12 rounded-lg bg-accent/20 flex items-center justify-center group-hover:bg-accent/30 transition-colors">
+                <Timer className="text-accent w-6 h-6" />
               </div>
               <div>
-                <h4 className="font-bold text-sm uppercase tracking-wide">BeatSlicer Sync</h4>
-                <p className="text-xs text-muted-foreground">Auto-slice patterns using AI</p>
+                <h4 className="font-bold text-sm uppercase tracking-wide">Atomic Timing Engine</h4>
+                <p className="text-xs text-muted-foreground">Quantize to 0.001 beat precision</p>
               </div>
             </Card>
-            <Card className="glass-panel p-4 flex items-center gap-4 cursor-pointer hover:bg-white/5 transition-colors">
-              <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center">
+            <Card className="glass-panel p-4 flex items-center gap-4 cursor-pointer hover:bg-white/5 transition-colors group">
+              <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center group-hover:bg-primary/30 transition-colors">
                 <Volume2 className="text-primary w-6 h-6" />
               </div>
               <div>
