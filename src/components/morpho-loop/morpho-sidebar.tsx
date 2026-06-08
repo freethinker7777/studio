@@ -12,36 +12,34 @@ import {
   SidebarGroupLabel 
 } from "@/components/ui/sidebar";
 import { 
-  LayoutGrid, 
-  Sparkles, 
-  SlidersHorizontal, 
-  Library, 
   Music, 
+  SlidersHorizontal, 
+  Zap, 
+  Library, 
   Activity,
-  Mic2,
-  Cpu
+  Cpu,
+  Monitor
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { WorkstationWindow } from "./morpho-shell";
 
 interface MorphoSidebarProps {
-  activeView: string;
-  setActiveView: (view: any) => void;
+  activeWindow: WorkstationWindow;
+  setActiveWindow: (window: WorkstationWindow) => void;
 }
 
-export function MorphoSidebar({ activeView, setActiveView }: MorphoSidebarProps) {
-  const navItems = [
-    { id: "sequencer", label: "MPC Sequencer", icon: LayoutGrid },
-    { id: "canvas", label: "Production Canvas", icon: Music },
-    { id: "ai-tools", label: "Neural Tools", icon: Cpu },
-    { id: "mixer", label: "Studio Mixer", icon: SlidersHorizontal },
-    { id: "library", label: "Sample Library", icon: Library },
+export function MorphoSidebar({ activeWindow, setActiveWindow }: MorphoSidebarProps) {
+  const windows = [
+    { id: "production", label: "Production", icon: Music, description: "Compose & Design" },
+    { id: "mixing", label: "Mixing", icon: SlidersHorizontal, description: "Balance & Route" },
+    { id: "mastering", label: "Mastering", icon: Zap, description: "Finalize & Polish" },
   ];
 
   return (
     <Sidebar collapsible="icon" className="border-r border-white/5 bg-card/50">
-      <SidebarHeader className="h-16 flex items-center px-4">
+      <SidebarHeader className="h-16 flex items-center px-4 border-b border-white/5">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+          <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center shadow-[0_0_15px_rgba(140,102,255,0.4)]">
             <Activity className="text-primary-foreground w-5 h-5" />
           </div>
           <span className="font-headline font-bold text-xl tracking-tighter group-data-[collapsible=icon]:hidden">
@@ -51,38 +49,61 @@ export function MorphoSidebar({ activeView, setActiveView }: MorphoSidebarProps)
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel className="group-data-[collapsible=icon]:hidden">Workstation</SidebarGroupLabel>
+          <SidebarGroupLabel className="group-data-[collapsible=icon]:hidden">Workstation Windows</SidebarGroupLabel>
           <SidebarMenu>
-            {navItems.map((item) => (
-              <SidebarMenuItem key={item.id}>
+            {windows.map((win) => (
+              <SidebarMenuItem key={win.id}>
                 <SidebarMenuButton 
-                  onClick={() => setActiveView(item.id)}
-                  isActive={activeView === item.id}
-                  tooltip={item.label}
+                  onClick={() => setActiveWindow(win.id as WorkstationWindow)}
+                  isActive={activeWindow === win.id}
+                  tooltip={win.label}
                   className={cn(
-                    "h-10 transition-all duration-200",
-                    activeView === item.id && "bg-primary/10 text-primary"
+                    "h-12 transition-all duration-200",
+                    activeWindow === win.id && "bg-primary/10 text-primary border-l-2 border-primary rounded-none"
                   )}
                 >
-                  <item.icon className="w-5 h-5" />
-                  <span className="font-medium group-data-[collapsible=icon]:hidden">{item.label}</span>
+                  <win.icon className="w-5 h-5" />
+                  <div className="flex flex-col group-data-[collapsible=icon]:hidden">
+                    <span className="font-bold">{win.label}</span>
+                    <span className="text-[10px] text-muted-foreground leading-none">{win.description}</span>
+                  </div>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             ))}
           </SidebarMenu>
         </SidebarGroup>
 
-        <SidebarGroup className="mt-auto">
-          <SidebarGroupLabel className="group-data-[collapsible=icon]:hidden">Current Session</SidebarGroupLabel>
+        <SidebarGroup className="mt-4">
+          <SidebarGroupLabel className="group-data-[collapsible=icon]:hidden">Utilities</SidebarGroupLabel>
           <SidebarMenu>
             <SidebarMenuItem>
-              <div className="px-3 py-2 flex items-center justify-between text-xs text-muted-foreground group-data-[collapsible=icon]:hidden">
-                <span>CPU Load</span>
-                <span className="text-accent font-mono">12%</span>
+              <SidebarMenuButton 
+                onClick={() => setActiveWindow("library")}
+                isActive={activeWindow === "library"}
+                tooltip="Cloud Library"
+                className={cn(
+                  "h-10",
+                  activeWindow === "library" && "bg-primary/10 text-primary"
+                )}
+              >
+                <Library className="w-5 h-5" />
+                <span className="font-medium group-data-[collapsible=icon]:hidden">Cloud Library</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarGroup>
+
+        <SidebarGroup className="mt-auto">
+          <SidebarGroupLabel className="group-data-[collapsible=icon]:hidden">System Status</SidebarGroupLabel>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <div className="px-3 py-2 flex items-center justify-between text-[10px] text-muted-foreground group-data-[collapsible=icon]:hidden font-mono">
+                <span>BUFFER: 512</span>
+                <span className="text-accent">LATENCY: 4ms</span>
               </div>
               <div className="px-3 pb-4 group-data-[collapsible=icon]:hidden">
                 <div className="h-1 w-full bg-secondary rounded-full overflow-hidden">
-                  <div className="h-full bg-accent w-[12%] rounded-full shadow-[0_0_8px_hsl(var(--accent))]"></div>
+                  <div className="h-full bg-accent w-[24%] rounded-full"></div>
                 </div>
               </div>
             </SidebarMenuItem>
