@@ -5,12 +5,14 @@ import React from "react";
 import { StemSeparator } from "../tools/stem-separator";
 import { LoopSlicer } from "../tools/loop-slicer";
 import { SynthesisDesigner } from "../tools/synthesis-designer";
+import { AdaptiveRegenerator } from "../tools/adaptive-regenerator";
 import { 
   Cpu, 
   Sparkles,
   Zap,
   Target,
-  Repeat
+  Repeat,
+  Brain
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -21,11 +23,11 @@ export function AIToolsView() {
       <div className="flex items-center justify-between">
         <div className="space-y-1">
           <h2 className="text-4xl font-headline font-bold tracking-tight">Neural Lab</h2>
-          <p className="text-muted-foreground text-lg">Next-gen AI isolation, rhythmic intelligence, and sound design.</p>
+          <p className="text-muted-foreground text-lg">Next-gen AI isolation, rhythmic intelligence, and adaptive sound design.</p>
         </div>
         <div className="flex items-center gap-3 bg-primary/10 px-6 py-2.5 rounded-full border border-primary/20 shadow-xl">
           <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-          <span className="text-xs font-bold text-primary tracking-[0.2em] uppercase">Engine: Morpho_v2</span>
+          <span className="text-xs font-bold text-primary tracking-[0.2em] uppercase">Engine: Adaptive_Morpho_v3</span>
         </div>
       </div>
 
@@ -34,6 +36,14 @@ export function AIToolsView() {
           <section className="space-y-4">
             <div className="flex items-center gap-3">
               <div className="h-8 w-1.5 bg-primary rounded-full" />
+              <h3 className="text-xl font-headline font-bold uppercase tracking-widest">Adaptive Intelligence</h3>
+            </div>
+            <AdaptiveRegenerator />
+          </section>
+
+          <section className="space-y-4">
+            <div className="flex items-center gap-3">
+              <div className="h-8 w-1.5 bg-accent rounded-full" />
               <h3 className="text-xl font-headline font-bold uppercase tracking-widest">Source Separation</h3>
             </div>
             <StemSeparator />
@@ -41,7 +51,7 @@ export function AIToolsView() {
 
           <section className="space-y-6">
             <div className="flex items-center gap-3">
-              <div className="h-8 w-1.5 bg-accent rounded-full" />
+              <div className="h-8 w-1.5 bg-foreground rounded-full" />
               <h3 className="text-xl font-headline font-bold uppercase tracking-widest">Performance Engine</h3>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

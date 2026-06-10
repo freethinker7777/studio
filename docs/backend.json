@@ -13,9 +13,28 @@
         "type": { "type": "string", "enum": ["vocal", "instrumental", "full", "loop"] },
         "category": { "type": "string" },
         "duration": { "type": "number" },
-        "createdAt": { "type": "string", "format": "date-time" }
+        "createdAt": { "type": "string", "format": "date-time" },
+        "bpm": { "type": "number" },
+        "key": { "type": "string" },
+        "genre": { "type": "string" }
       },
       "required": ["name", "userId", "audioData", "type"]
+    },
+    "GenerationLog": {
+      "title": "Generation Log",
+      "description": "A record of an AI generation to enable contextual learning and memory.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "prompt": { "type": "string" },
+        "resultDescription": { "type": "string" },
+        "contextGenre": { "type": "string" },
+        "contextMood": { "type": "string" },
+        "rating": { "type": "number", "description": "User feedback for learning (1-5)." },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "prompt", "resultDescription"]
     }
   },
   "auth": {
@@ -25,6 +44,10 @@
     "/users/{userId}/samples/{sampleId}": {
       "schema": "AudioSample",
       "description": "User's personal library of audio samples and stems."
+    },
+    "/users/{userId}/history/{logId}": {
+      "schema": "GenerationLog",
+      "description": "History of AI generations for contextual learning."
     }
   }
 }
