@@ -9,6 +9,7 @@ import { useAuth, useFirestore, useCollection } from "@/firebase";
 import { collection, query, orderBy, deleteDoc, doc } from "firebase/firestore";
 import { WaveformViewer } from "../audio/waveform-viewer";
 import { useToast } from "@/hooks/use-toast";
+import { useWorkstation } from "../morpho-shell";
 import { 
   Search, 
   FolderOpen, 
@@ -20,13 +21,15 @@ import {
   Sparkles,
   Play,
   Trash2,
-  Layers
+  Layers,
+  Scissors
 } from "lucide-react";
 
 export function LibraryView() {
   const { user } = useAuth();
   const db = useFirestore();
   const { toast } = useToast();
+  const { setSelectedSample, setActiveWindow } = useWorkstation();
   const [searchTerm, setSearchTerm] = useState("");
 
   const samplesQuery = useMemo(() => {
@@ -47,7 +50,8 @@ export function LibraryView() {
     );
   }, [cloudSamples, searchTerm]);
 
-  const handleDelete = async (id: string) => {
+  const handleDelete = async (id: string, e: React.MouseEvent) => {
+    e.stopPropagation();
     if (!db || !user) return;
     try {
       await deleteDoc(doc(db, "users", user.uid, "samples", id));
@@ -62,6 +66,15 @@ export function LibraryView() {
         description: "Could not remove the sample. Check your permissions.",
       });
     }
+  };
+
+  const handleEdit = (sample: any) => {
+    setSelectedSample(sample);
+    setActiveWindow("production");
+    toast({
+      title: "Sample Loaded",
+      description: `"${sample.name}" sent to Wave Sampler for editing.`,
+    });
   };
 
   return (
@@ -140,7 +153,7 @@ export function LibraryView() {
               ) : (
                 <div className="divide-y divide-white/5">
                   {filteredSamples.map((sample: any) => (
-                    <div key={sample.id} className="group flex items-center p-6 gap-6 hover:bg-white/5 transition-all cursor-pointer">
+                    <div key={sample.id} className="group flex items-center p-6 gap-6 hover:bg-white/5 transition-all cursor-pointer" onClick={() => handleEdit(sample)}>
                       <div className="w-12 h-12 rounded-xl bg-secondary/50 flex items-center justify-center shadow-inner group-hover:scale-110 transition-transform">
                         {sample.type === 'vocal' ? <Mic2 className="w-6 h-6 text-primary" /> : <Music2 className="w-6 h-6 text-accent" />}
                       </div>
@@ -168,6 +181,9 @@ export function LibraryView() {
                       </div>
 
                       <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <Button variant="ghost" size="icon" className="h-9 w-9 text-accent hover:bg-accent/10" title="Edit in Sampler">
+                          <Scissors className="w-4 h-4" />
+                        </Button>
                         <Button variant="ghost" size="icon" className="h-9 w-9 text-primary hover:bg-primary/10">
                           <Play className="w-4 h-4 fill-current" />
                         </Button>
@@ -175,7 +191,7 @@ export function LibraryView() {
                           variant="ghost" 
                           size="icon" 
                           className="h-9 w-9 text-muted-foreground hover:text-destructive hover:bg-destructive/10"
-                          onClick={() => handleDelete(sample.id)}
+                          onClick={(e) => handleDelete(sample.id, e)}
                         >
                           <Trash2 className="w-4 h-4" />
                         </Button>

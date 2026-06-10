@@ -20,6 +20,8 @@ interface WorkstationContextType {
   setIsPlaying: (playing: boolean) => void;
   activeWindow: WorkstationWindow;
   setActiveWindow: (window: WorkstationWindow) => void;
+  selectedSample: any | null;
+  setSelectedSample: (sample: any | null) => void;
 }
 
 const WorkstationContext = createContext<WorkstationContextType | null>(null);
@@ -34,6 +36,7 @@ export function MorphoShell() {
   const [activeWindow, setActiveWindow] = useState<WorkstationWindow>("production");
   const [bpm, setBpm] = useState(128);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [selectedSample, setSelectedSample] = useState<any | null>(null);
 
   const value = {
     bpm,
@@ -42,6 +45,8 @@ export function MorphoShell() {
     setIsPlaying,
     activeWindow,
     setActiveWindow,
+    selectedSample,
+    setSelectedSample,
   };
 
   return (

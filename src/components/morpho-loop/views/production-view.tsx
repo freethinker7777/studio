@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from "react";
@@ -5,7 +6,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { SequencerView } from "./sequencer-view";
 import { CanvasView } from "./canvas-view";
 import { AIToolsView } from "./ai-tools-view";
-import { LayoutGrid, Music, Cpu } from "lucide-react";
+import { SampleEditor } from "../tools/sample-editor";
+import { LayoutGrid, Music, Cpu, Scissors } from "lucide-react";
 
 export function ProductionView() {
   return (
@@ -27,6 +29,10 @@ export function ProductionView() {
             <Music className="w-4 h-4" />
             Arrangement
           </TabsTrigger>
+          <TabsTrigger value="sampler" className="gap-2 px-6">
+            <Scissors className="w-4 h-4" />
+            Wave Sampler
+          </TabsTrigger>
           <TabsTrigger value="neural" className="gap-2 px-6">
             <Cpu className="w-4 h-4" />
             Neural Lab
@@ -39,6 +45,9 @@ export function ProductionView() {
           </TabsContent>
           <TabsContent value="arrangement" className="mt-0 h-full">
             <CanvasView />
+          </TabsContent>
+          <TabsContent value="sampler" className="mt-0 h-full">
+            <SampleEditor />
           </TabsContent>
           <TabsContent value="neural" className="mt-0 h-full">
             <AIToolsView />
