@@ -1,30 +1,33 @@
 
 "use client";
 
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useAuth, useFirestore, useCollection } from "@/firebase";
-import { collection, query, orderBy } from "firebase/firestore";
+import { collection, query, orderBy, deleteDoc, doc } from "firebase/firestore";
 import { WaveformViewer } from "../audio/waveform-viewer";
+import { useToast } from "@/hooks/use-toast";
 import { 
   Search, 
   FolderOpen, 
   Download, 
   Music2, 
-  Filter, 
   Grid3X3, 
   List,
   Mic2,
-  Layers,
   Sparkles,
-  Play
+  Play,
+  Trash2,
+  Layers
 } from "lucide-react";
 
 export function LibraryView() {
   const { user } = useAuth();
   const db = useFirestore();
+  const { toast } = useToast();
+  const [searchTerm, setSearchTerm] = useState("");
 
   const samplesQuery = useMemo(() => {
     if (!db || !user) return null;
@@ -36,25 +39,41 @@ export function LibraryView() {
 
   const { data: cloudSamples, loading } = useCollection(samplesQuery);
 
-  const [searchTerm, setSearchTerm] = React.useState("");
-
   const filteredSamples = useMemo(() => {
     if (!cloudSamples) return [];
     return cloudSamples.filter(s => 
-      s.name.toLowerCase().includes(searchTerm.toLowerCase())
+      s.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      s.type.toLowerCase().includes(searchTerm.toLowerCase())
     );
   }, [cloudSamples, searchTerm]);
 
+  const handleDelete = async (id: string) => {
+    if (!db || !user) return;
+    try {
+      await deleteDoc(doc(db, "users", user.uid, "samples", id));
+      toast({
+        title: "Sample Removed",
+        description: "The audio sample has been deleted from your cloud library.",
+      });
+    } catch (error) {
+      toast({
+        variant: "destructive",
+        title: "Delete Failed",
+        description: "Could not remove the sample. Check your permissions.",
+      });
+    }
+  };
+
   return (
-    <div className="flex flex-col gap-6 h-full">
-      <div className="flex items-center justify-between">
+    <div className="flex flex-col gap-6 h-full animate-in fade-in duration-500">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-headline font-bold">Universal Library</h2>
-          <p className="text-muted-foreground">High-definition sample management and neural cloud sync</p>
+          <h2 className="text-3xl font-headline font-bold">Universal Cloud Library</h2>
+          <p className="text-muted-foreground">Professional high-definition sample management with real-time sync.</p>
         </div>
         <div className="flex gap-2">
-          <Button className="bg-primary text-primary-foreground gap-2">
-            <Download className="w-4 h-4" /> Import Audio
+          <Button className="bg-primary text-primary-foreground font-bold gap-2 h-11 px-6 shadow-[0_0_15px_rgba(140,102,255,0.3)]">
+            <Download className="w-4 h-4" /> IMPORT AUDIO
           </Button>
         </div>
       </div>
@@ -64,24 +83,24 @@ export function LibraryView() {
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <Input 
-              className="pl-10 bg-secondary/50 border-white/5" 
+              className="pl-10 bg-secondary/30 border-white/5 h-11" 
               placeholder="Search library..." 
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
           
-          <Card className="glass-panel p-2">
+          <Card className="glass-panel p-2 bg-secondary/5 border-white/5">
             <div className="space-y-1">
               {[
-                { label: 'All Samples', icon: FolderOpen },
-                { label: 'Vocals', icon: Mic2 },
-                { label: 'Drums', icon: Layers },
-                { label: 'AI Stems', icon: Sparkles },
-                { label: 'Loops', icon: Music2 }
+                { label: 'All Audio', icon: FolderOpen },
+                { label: 'Isolated Vocals', icon: Mic2 },
+                { label: 'Neural Stems', icon: Sparkles },
+                { label: 'Hardware Loops', icon: Music2 },
+                { label: 'Drum Samples', icon: Layers }
               ].map(cat => (
-                <Button key={cat.label} variant="ghost" className="w-full justify-start text-xs font-bold uppercase tracking-wider gap-3">
-                  <cat.icon className="w-4 h-4 text-muted-foreground" />
+                <Button key={cat.label} variant="ghost" className="w-full justify-start text-[10px] font-bold uppercase tracking-widest gap-3 h-10 hover:bg-primary/10 hover:text-primary transition-all">
+                  <cat.icon className="w-4 h-4 opacity-50" />
                   {cat.label}
                 </Button>
               ))}
@@ -90,75 +109,80 @@ export function LibraryView() {
         </div>
 
         <div className="lg:col-span-3">
-          <Card className="glass-panel h-full flex flex-col">
-            <div className="p-4 border-b border-white/5 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <FolderOpen className="w-4 h-4 text-primary" />
-                <span className="text-sm font-bold">Cloud_Samples / {user?.displayName || 'User'}_Library</span>
+          <Card className="glass-panel h-full flex flex-col bg-card/40 border-white/5 shadow-2xl overflow-hidden">
+            <div className="p-4 border-b border-white/5 flex items-center justify-between bg-white/5">
+              <div className="flex items-center gap-3">
+                <div className="p-1.5 rounded-lg bg-primary/20 text-primary">
+                  <FolderOpen className="w-4 h-4" />
+                </div>
+                <span className="text-xs font-bold uppercase tracking-widest font-mono">
+                  /cloud/{user?.uid.substring(0, 8) || 'anonymous'}/library
+                </span>
               </div>
               <div className="flex gap-1">
-                <Button variant="ghost" size="icon" className="h-8 w-8"><List className="w-4 h-4" /></Button>
-                <Button variant="ghost" size="icon" className="h-8 w-8 text-primary"><Grid3X3 className="w-4 h-4" /></Button>
+                <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground"><List className="w-4 h-4" /></Button>
+                <Button variant="ghost" size="icon" className="h-8 w-8 text-primary bg-primary/10 border border-primary/20"><Grid3X3 className="w-4 h-4" /></Button>
               </div>
             </div>
 
-            <div className="flex-1 overflow-auto">
+            <div className="flex-1 overflow-auto custom-scrollbar">
               {loading ? (
-                <div className="flex items-center justify-center h-64">
-                  <span className="text-xs font-mono animate-pulse">Syncing Library...</span>
+                <div className="flex flex-col items-center justify-center h-80 gap-4">
+                  <div className="w-8 h-8 border-2 border-primary/30 border-t-primary rounded-full animate-spin" />
+                  <span className="text-[10px] font-mono text-muted-foreground uppercase animate-pulse">Synchronizing Universal Library...</span>
                 </div>
               ) : filteredSamples.length === 0 ? (
-                <div className="flex flex-col items-center justify-center h-64 text-muted-foreground">
-                  <Music2 className="w-12 h-12 mb-2 opacity-20" />
-                  <p className="text-sm">No samples found. Process some audio in Neural Tools!</p>
+                <div className="flex flex-col items-center justify-center h-80 text-muted-foreground bg-white/[0.01]">
+                  <Music2 className="w-16 h-16 mb-4 opacity-10" />
+                  <p className="text-sm font-bold uppercase tracking-widest opacity-30">No Samples Found</p>
+                  <p className="text-xs mt-2 opacity-20">Process some audio in the Neural Lab to populate your library.</p>
                 </div>
               ) : (
-                <table className="w-full text-left">
-                  <thead className="sticky top-0 bg-card z-10 border-b border-white/5">
-                    <tr className="text-[10px] font-bold text-muted-foreground uppercase">
-                      <th className="px-6 py-3">Source & Waveform</th>
-                      <th className="px-4 py-3">Type</th>
-                      <th className="px-4 py-3">Created</th>
-                      <th className="px-4 py-3 text-right">Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-white/5">
-                    {filteredSamples.map((sample: any) => (
-                      <tr key={sample.id} className="group hover:bg-white/5 transition-colors cursor-pointer">
-                        <td className="px-6 py-4">
-                          <div className="flex items-center gap-4">
-                            <div className="w-10 h-10 rounded-lg bg-secondary/50 flex items-center justify-center">
-                              {sample.type === 'vocal' ? <Mic2 className="w-5 h-5 text-primary" /> : <Music2 className="w-5 h-5 text-accent" />}
-                            </div>
-                            <div className="flex-1 space-y-2">
-                              <span className="text-sm font-bold block">{sample.name}</span>
-                              <div className="h-8 w-48 opacity-50">
-                                <WaveformViewer 
-                                  audioDataUri={sample.audioData} 
-                                  color={sample.type === 'vocal' ? "hsl(var(--primary))" : "hsl(var(--accent))"} 
-                                  height={32} 
-                                />
-                              </div>
-                            </div>
+                <div className="divide-y divide-white/5">
+                  {filteredSamples.map((sample: any) => (
+                    <div key={sample.id} className="group flex items-center p-6 gap-6 hover:bg-white/5 transition-all cursor-pointer">
+                      <div className="w-12 h-12 rounded-xl bg-secondary/50 flex items-center justify-center shadow-inner group-hover:scale-110 transition-transform">
+                        {sample.type === 'vocal' ? <Mic2 className="w-6 h-6 text-primary" /> : <Music2 className="w-6 h-6 text-accent" />}
+                      </div>
+                      
+                      <div className="flex-1 space-y-3">
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-3">
+                            <span className="text-sm font-bold tracking-tight">{sample.name}</span>
+                            <span className="px-1.5 py-0.5 rounded-[4px] text-[8px] bg-white/5 text-muted-foreground font-mono uppercase border border-white/5 group-hover:border-primary/20 group-hover:text-primary transition-colors">
+                              {sample.type}
+                            </span>
                           </div>
-                        </td>
-                        <td className="px-4 py-4">
-                          <span className="px-1.5 py-0.5 rounded text-[10px] bg-secondary text-muted-foreground font-mono uppercase">
-                            {sample.type}
+                          <span className="text-[9px] text-muted-foreground font-mono uppercase">
+                            {sample.createdAt?.toDate ? sample.createdAt.toDate().toLocaleDateString() : 'SYNCING...'}
                           </span>
-                        </td>
-                        <td className="px-4 py-4 text-xs text-muted-foreground">
-                          {sample.createdAt?.toDate().toLocaleDateString()}
-                        </td>
-                        <td className="px-4 py-4 text-right">
-                          <Button variant="ghost" size="icon" className="h-8 w-8 hover:text-primary">
-                            <Play className="w-4 h-4" />
-                          </Button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+                        </div>
+                        
+                        <div className="h-10 w-full opacity-60 group-hover:opacity-100 transition-opacity">
+                          <WaveformViewer 
+                            audioDataUri={sample.audioData} 
+                            color={sample.type === 'vocal' ? "hsl(var(--primary))" : "hsl(var(--accent))"} 
+                            height={40} 
+                          />
+                        </div>
+                      </div>
+
+                      <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <Button variant="ghost" size="icon" className="h-9 w-9 text-primary hover:bg-primary/10">
+                          <Play className="w-4 h-4 fill-current" />
+                        </Button>
+                        <Button 
+                          variant="ghost" 
+                          size="icon" 
+                          className="h-9 w-9 text-muted-foreground hover:text-destructive hover:bg-destructive/10"
+                          onClick={() => handleDelete(sample.id)}
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </Button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
               )}
             </div>
           </Card>

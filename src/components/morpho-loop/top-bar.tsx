@@ -1,13 +1,14 @@
+
 "use client";
 
 import React, { useState, useEffect } from "react";
 import { Play, Square, FastForward, Rewind, Circle, Settings, Bell, Timer } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { useWorkstation } from "./morpho-shell";
 
 export function TopBar() {
-  const [bpm, setBpm] = useState(128);
-  const [isPlaying, setIsPlaying] = useState(false);
+  const { bpm, setBpm, isPlaying, setIsPlaying } = useWorkstation();
   const [isRecording, setIsRecording] = useState(false);
   const [countdown, setCountdown] = useState<number | null>(null);
   const [time, setTime] = useState("00:00:00");
@@ -23,6 +24,8 @@ export function TopBar() {
         const ms = Math.floor(delta / 10) % 100;
         setTime(`${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}:${String(ms).padStart(2, '0')}`);
       }, 50);
+    } else {
+      setTime("00:00:00");
     }
     return () => clearInterval(interval);
   }, [isPlaying]);
@@ -47,7 +50,7 @@ export function TopBar() {
   };
 
   return (
-    <header className="h-16 border-b border-white/5 flex items-center justify-between px-6 bg-card/30 backdrop-blur-md">
+    <header className="h-16 border-b border-white/5 flex items-center justify-between px-6 bg-card/30 backdrop-blur-md z-50">
       <div className="flex items-center gap-6">
         <div className="flex items-center gap-1 bg-background/50 border border-white/5 rounded-md p-1">
           <Button variant="ghost" size="icon" className="h-8 w-8 hover:text-primary">
@@ -77,7 +80,7 @@ export function TopBar() {
         {countdown !== null && (
           <div className="flex items-center gap-2 px-3 py-1 bg-destructive/20 border border-destructive/40 rounded-full animate-bounce">
             <Timer className="w-3 h-3 text-destructive" />
-            <span className="text-xs font-bold text-destructive font-mono">321 COUNTDOWN: {countdown}</span>
+            <span className="text-xs font-bold text-destructive font-mono uppercase tracking-tighter">COUNTDOWN: {countdown}</span>
           </div>
         )}
 
@@ -98,16 +101,16 @@ export function TopBar() {
           </div>
           <div className="w-px h-6 bg-white/10" />
           <div className="flex flex-col items-center min-w-[60px]">
-            <span className="text-[10px] text-muted-foreground uppercase font-bold leading-none mb-1">Key</span>
-            <span className="text-foreground font-mono text-sm font-bold">Am</span>
+            <span className="text-[10px] text-muted-foreground uppercase font-bold leading-none mb-1">Sync</span>
+            <span className="text-foreground font-mono text-sm font-bold">INTERNAL</span>
           </div>
         </div>
       </div>
 
       <div className="flex items-center gap-4">
         <div className="hidden md:flex flex-col items-end mr-2">
-          <span className="text-xs font-headline font-medium">Morpho_Session_86</span>
-          <Badge variant="outline" className="text-[10px] text-primary border-primary/20 bg-primary/5 py-0">Sync: Production</Badge>
+          <span className="text-xs font-headline font-medium">Session: Neural_Mix_01</span>
+          <Badge variant="outline" className="text-[10px] text-primary border-primary/20 bg-primary/5 py-0">Sync: Cloud HD</Badge>
         </div>
         <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-foreground">
           <Bell className="w-5 h-5" />

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { initializeApp, getApps, getApp, FirebaseApp } from 'firebase/app';
@@ -17,3 +18,4 @@ export * from './auth/use-user';
 export * from './firestore/use-collection';
 export * from './firestore/use-doc';
 export { FirebaseClientProvider } from './client-provider';
+export { FirebaseErrorListener } from '../components/FirebaseErrorListener';
