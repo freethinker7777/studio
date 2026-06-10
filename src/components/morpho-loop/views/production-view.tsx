@@ -7,7 +7,8 @@ import { SequencerView } from "./sequencer-view";
 import { CanvasView } from "./canvas-view";
 import { AIToolsView } from "./ai-tools-view";
 import { SampleEditor } from "../tools/sample-editor";
-import { LayoutGrid, Music, Cpu, Scissors } from "lucide-react";
+import { DrumKitsView } from "./drum-kits-view";
+import { LayoutGrid, Music, Cpu, Scissors, Drum } from "lucide-react";
 
 export function ProductionView() {
   return (
@@ -24,6 +25,10 @@ export function ProductionView() {
           <TabsTrigger value="sequencer" className="gap-2 px-6">
             <LayoutGrid className="w-4 h-4" />
             MPC Sequencer
+          </TabsTrigger>
+          <TabsTrigger value="kits" className="gap-2 px-6">
+            <Drum className="w-4 h-4" />
+            Drum Kits
           </TabsTrigger>
           <TabsTrigger value="arrangement" className="gap-2 px-6">
             <Music className="w-4 h-4" />
@@ -42,6 +47,9 @@ export function ProductionView() {
         <div className="flex-1">
           <TabsContent value="sequencer" className="mt-0 h-full">
             <SequencerView />
+          </TabsContent>
+          <TabsContent value="kits" className="mt-0 h-full">
+            <DrumKitsView />
           </TabsContent>
           <TabsContent value="arrangement" className="mt-0 h-full">
             <CanvasView />
