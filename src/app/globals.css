@@ -4,26 +4,26 @@
 
 @layer base {
   :root {
-    --background: 248 30% 6%;
+    --background: 240 40% 3%;
     --foreground: 210 40% 98%;
-    --card: 248 30% 8%;
+    --card: 240 30% 6%;
     --card-foreground: 210 40% 98%;
-    --popover: 248 30% 6%;
+    --popover: 240 40% 3%;
     --popover-foreground: 210 40% 98%;
-    --primary: 255 100% 70%;
-    --primary-foreground: 248 30% 6%;
-    --secondary: 248 20% 15%;
+    --primary: 270 100% 65%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 240 20% 12%;
     --secondary-foreground: 210 40% 98%;
-    --muted: 248 20% 12%;
-    --muted-foreground: 215 20% 65%;
-    --accent: 226 100% 76%;
-    --accent-foreground: 248 30% 6%;
-    --destructive: 0 84% 60%;
+    --muted: 240 20% 10%;
+    --muted-foreground: 215 20% 75%;
+    --accent: 190 100% 50%;
+    --accent-foreground: 240 40% 3%;
+    --destructive: 0 100% 60%;
     --destructive-foreground: 210 40% 98%;
-    --border: 248 20% 18%;
-    --input: 248 20% 18%;
-    --ring: 255 100% 70%;
-    --radius: 0.75rem;
+    --border: 240 20% 15%;
+    --input: 240 20% 15%;
+    --ring: 270 100% 65%;
+    --radius: 1rem;
   }
 }
 
@@ -35,31 +35,39 @@
     @apply bg-background text-foreground font-body antialiased selection:bg-primary selection:text-primary-foreground;
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-headline tracking-tight;
+    @apply font-headline tracking-tighter;
   }
 }
 
 .glass-panel {
-  @apply bg-card/60 backdrop-blur-xl border border-white/5 shadow-2xl;
+  @apply bg-card/40 backdrop-blur-2xl border border-white/10 shadow-[0_0_40px_rgba(0,0,0,0.5)];
+}
+
+.neon-glow-primary {
+  @apply shadow-[0_0_25px_rgba(168,85,247,0.4)];
+}
+
+.neon-glow-accent {
+  @apply shadow-[0_0_25px_rgba(6,182,212,0.4)];
 }
 
 .pad-active {
-  @apply bg-primary shadow-[0_0_20px_rgba(140,102,255,0.6)] scale-95;
+  @apply bg-primary shadow-[0_0_30px_rgba(168,85,247,0.8)] scale-95;
 }
 
-@keyframes pulse-tempo {
-  0% { opacity: 0.4; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.05); }
-  100% { opacity: 0.4; transform: scale(1); }
+@keyframes pulse-neon {
+  0% { opacity: 0.6; filter: brightness(1); }
+  50% { opacity: 1; filter: brightness(1.5); }
+  100% { opacity: 0.6; filter: brightness(1); }
 }
 
-.tempo-pulse {
-  animation: pulse-tempo 1s infinite ease-in-out;
+.neon-pulse {
+  animation: pulse-neon 2s infinite ease-in-out;
 }
 
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
 }
 
 ::-webkit-scrollbar-track {
@@ -67,9 +75,5 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-muted rounded-full;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-muted-foreground/30;
+  @apply bg-white/10 rounded-full hover:bg-white/20 transition-colors;
 }
