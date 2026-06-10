@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
-import { Brain, Sparkles, RefreshCcw, Save, History, Music } from "lucide-react";
+import { Brain, Sparkles, RefreshCcw, Save, History, Music, Wand2 } from "lucide-react";
 import { generateLoopVariations } from "@/ai/flows/generate-loop-variations";
 import { useWorkstation } from "../morpho-shell";
 import { useAuth, useFirestore } from "@/firebase";
@@ -27,7 +27,7 @@ export function AdaptiveRegenerator() {
 
   const handleRegenerate = async () => {
     if (!projectSource) {
-      toast({ variant: "destructive", title: "Missing Context", description: "Upload a source track first to inform the AI." });
+      toast({ variant: "destructive", title: "Context Missing", description: "Upload a track first so the AI can learn your style." });
       return;
     }
 
@@ -36,16 +36,15 @@ export function AdaptiveRegenerator() {
       const result = await generateLoopVariations({
         loopDescription: `A ${genre} track with a ${mood} vibe at ${bpm} BPM.`,
         loopAudioDataUri: projectSource,
-        variationStyleDescription: `Expand on the current ${genre} structure. Create unique rhythmic mutations that "learn" from professional standards in this genre.`
+        variationStyleDescription: `Create unique rhythmic variations that master the ${genre} sound profile with a ${mood} energy.`
       });
       
       setVariations(result.variations);
       
-      // Log for learning
       if (user && db) {
         addDoc(collection(db, "users", user.uid, "history"), {
           userId: user.uid,
-          prompt: `Regenerate for ${genre}/${mood}`,
+          prompt: `Unique regeneration for ${genre}`,
           resultDescription: result.variations[0].description,
           contextGenre: genre,
           contextMood: mood,
@@ -53,48 +52,48 @@ export function AdaptiveRegenerator() {
         });
       }
 
-      toast({ title: "Mutations Generated", description: "The AI has crafted unique variations specific to your track's context." });
+      toast({ title: "Music Evolved", description: "The AI has generated 3 unique variations aligned with your track." });
     } catch (err: any) {
-      toast({ variant: "destructive", title: "Generation Failed", description: err.message });
+      toast({ variant: "destructive", title: "Snag in Engine", description: "Could not regenerate at this moment." });
     } finally {
       setIsProcessing(false);
     }
   };
 
   return (
-    <Card className="glass-panel border-primary/20 bg-gradient-to-br from-card to-primary/5">
-      <CardHeader>
+    <Card className="glass-panel border-white/5 bg-white/[0.01] rounded-[2rem] overflow-hidden">
+      <CardHeader className="p-8">
         <div className="flex items-center justify-between">
           <div className="space-y-1">
-            <CardTitle className="text-xl flex items-center gap-2">
-              <Brain className="w-6 h-6 text-primary" />
+            <CardTitle className="text-2xl font-headline flex items-center gap-3">
+              <Brain className="w-7 h-7 text-accent" />
               Adaptive Groove Engine
             </CardTitle>
-            <CardDescription className="text-xs">Context-aware loop mutation that learns from your session history.</CardDescription>
+            <CardDescription className="text-sm">Context-aware loop mutation that masters your production style.</CardDescription>
           </div>
-          <Badge variant="outline" className="border-primary/40 text-primary text-[10px] uppercase font-bold tracking-widest bg-primary/5">
-            Learning Mode Active
+          <Badge variant="outline" className="bg-accent/10 text-accent border-accent/20 text-[10px] uppercase font-bold tracking-widest px-4 py-1.5 rounded-full">
+            Learning Active
           </Badge>
         </div>
       </CardHeader>
-      <CardContent className="space-y-6">
-        <div className="grid grid-cols-2 gap-4">
+      <CardContent className="p-8 pt-0 space-y-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="space-y-2">
-            <span className="text-[10px] font-bold uppercase text-muted-foreground">Master Genre</span>
+            <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Genre Target</span>
             <Input 
               value={genre} 
               onChange={(e) => setGenre(e.target.value)} 
-              className="bg-white/5 border-white/10 text-xs h-9" 
+              className="bg-black/20 border-white/5 text-sm h-12 rounded-xl focus:ring-accent/50" 
               placeholder="e.g. Neo-Soul"
             />
           </div>
           <div className="space-y-2">
-            <span className="text-[10px] font-bold uppercase text-muted-foreground">Desired Energy</span>
+            <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Vibe / Energy</span>
             <Input 
               value={mood} 
               onChange={(e) => setMood(e.target.value)} 
-              className="bg-white/5 border-white/10 text-xs h-9" 
-              placeholder="e.g. Ambient"
+              className="bg-black/20 border-white/5 text-sm h-12 rounded-xl focus:ring-accent/50" 
+              placeholder="e.g. Ambient Chill"
             />
           </div>
         </div>
@@ -102,49 +101,43 @@ export function AdaptiveRegenerator() {
         <Button 
           onClick={handleRegenerate} 
           disabled={isProcessing} 
-          className="w-full h-12 bg-primary text-primary-foreground font-bold shadow-lg hover:scale-[1.01] transition-all"
+          className="w-full h-16 bg-accent text-accent-foreground font-bold text-lg rounded-2xl shadow-[0_20px_40px_rgba(102,153,255,0.2)] hover:scale-[1.01] transition-all"
         >
           {isProcessing ? (
-            <RefreshCcw className="w-5 h-5 animate-spin mr-2" />
+            <RefreshCcw className="w-6 h-6 animate-spin mr-3" />
           ) : (
-            <Sparkles className="w-5 h-5 mr-2" />
+            <Wand2 className="w-6 h-6 mr-3" />
           )}
-          {isProcessing ? "Architecting Unique Patterns..." : "Regenerate Contextual Loops"}
+          {isProcessing ? "Evolving Music..." : "Regenerate Unique Patterns"}
         </Button>
 
         {variations.length > 0 && (
-          <div className="space-y-3 pt-4 animate-in fade-in slide-in-from-bottom-2">
-            <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground flex items-center gap-2">
-              <History className="w-3 h-3" /> Evolved Variations
-            </h4>
-            <div className="grid gap-3">
-              {variations.map((v, i) => (
-                <div key={i} className="p-4 rounded-xl bg-white/5 border border-white/5 hover:border-primary/20 transition-all group">
-                  <div className="flex justify-between items-start mb-2">
-                    <span className="text-xs font-bold text-primary tracking-tight">Variation {i + 1}</span>
-                    <Button variant="ghost" size="icon" className="h-6 w-6 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <Save className="w-3.5 h-3.5" />
-                    </Button>
-                  </div>
-                  <p className="text-[11px] text-muted-foreground leading-relaxed mb-3">{v.description}</p>
-                  <div className="flex flex-wrap gap-2">
-                    <Badge variant="outline" className="text-[8px] bg-black/20 border-white/10 font-mono">
-                      {v.harmonicAnalysis.split(',')[0]}
-                    </Badge>
-                    <Badge variant="outline" className="text-[8px] bg-black/20 border-white/10 font-mono">
-                      {v.midiSequenceDescription.split(',')[0]}
-                    </Badge>
-                  </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 animate-in fade-in slide-in-from-bottom-4">
+            {variations.map((v, i) => (
+              <Card key={i} className="bg-white/5 border-white/5 hover:border-accent/20 transition-all group rounded-2xl p-5">
+                <div className="flex justify-between items-start mb-4">
+                  <Badge variant="outline" className="text-[9px] font-bold bg-accent/10 border-accent/20 text-accent">VAR_{i + 1}</Badge>
+                  <Button variant="ghost" size="icon" className="h-8 w-8 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <Save className="w-4 h-4" />
+                  </Button>
                 </div>
-              ))}
-            </div>
+                <p className="text-[11px] text-muted-foreground leading-relaxed h-12 overflow-hidden mb-4">{v.description}</p>
+                <div className="flex gap-2">
+                  <Badge variant="outline" className="text-[8px] bg-black/40 border-white/5 font-mono truncate max-w-full">
+                    {v.harmonicAnalysis.split(',')[0]}
+                  </Badge>
+                </div>
+              </Card>
+            ))}
           </div>
         )}
 
         {!projectSource && (
-          <div className="p-4 rounded-lg bg-destructive/5 border border-destructive/20 flex items-center gap-3">
-            <Music className="w-5 h-5 text-destructive" />
-            <span className="text-[10px] font-bold text-destructive uppercase">Warning: No Source Loaded. Generation will be generic.</span>
+          <div className="p-6 rounded-2xl bg-destructive/5 border border-destructive/20 flex items-center gap-4">
+            <div className="w-10 h-10 rounded-xl bg-destructive/10 flex items-center justify-center text-destructive">
+              <Music className="w-5 h-5" />
+            </div>
+            <span className="text-xs font-bold text-destructive/80 leading-snug">No master source loaded. Regeneration will be generic until a track is uploaded.</span>
           </div>
         )}
       </CardContent>

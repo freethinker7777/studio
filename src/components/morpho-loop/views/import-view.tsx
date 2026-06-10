@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
@@ -6,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
-import { Upload, Play, Square, Music, FileAudio, Sparkles, Scissors, Trash2 } from "lucide-react";
+import { Upload, Play, Square, Music, FileAudio, Sparkles, Scissors, Trash2, ArrowRight } from "lucide-react";
 import { WaveformViewer } from "../audio/waveform-viewer";
 import { useWorkstation } from "../morpho-shell";
 import { cn } from "@/lib/utils";
@@ -53,14 +54,10 @@ export function ImportView() {
       const reader = new FileReader();
       reader.onload = (e) => {
         setProjectSource(e.target?.result as string);
-        toast({ title: "File Imported", description: `${file.name} is ready for processing.` });
+        toast({ title: "Import Successful", description: `${file.name} is now loaded in the workspace.` });
       };
       reader.readAsDataURL(file);
     }
-  };
-
-  const togglePlayback = () => {
-    setIsPlaying(!isPlaying);
   };
 
   const clearSource = () => {
@@ -71,115 +68,140 @@ export function ImportView() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
-      <div className="space-y-2">
-        <h2 className="text-3xl font-headline font-bold">Source Material</h2>
-        <p className="text-muted-foreground">Upload your track to start isolating stems or performing unique drum patterns over it.</p>
+    <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in slide-in-from-bottom-6 duration-700">
+      <div className="flex flex-col items-center text-center space-y-3 mb-12">
+        <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-4">
+          <FileAudio className="w-8 h-8 text-primary" />
+        </div>
+        <h2 className="text-4xl font-headline font-bold">Project Entry</h2>
+        <p className="text-muted-foreground text-lg max-w-lg">Upload your track to start isolating stems, analyzing loops, or capturing unique performances.</p>
       </div>
 
       {!projectSource ? (
-        <Card className="glass-panel border-dashed border-primary/20 bg-primary/5 hover:bg-primary/10 transition-all cursor-pointer relative overflow-hidden group">
-          <CardContent className="h-64 flex flex-col items-center justify-center gap-4">
-            <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center group-hover:scale-110 transition-transform">
-              <Upload className="w-8 h-8 text-primary" />
-            </div>
-            <div className="text-center">
-              <p className="text-lg font-bold">Click or Drag to Upload Audio</p>
-              <p className="text-sm text-muted-foreground">WAV, MP3, M4A up to 100MB</p>
-            </div>
-            <Input 
-              type="file" 
-              accept="audio/*" 
-              className="absolute inset-0 opacity-0 cursor-pointer" 
-              onChange={handleFileChange} 
-            />
-          </CardContent>
-        </Card>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+           <Card className="glass-panel border-2 border-dashed border-white/10 bg-white/[0.02] hover:bg-white/[0.05] hover:border-primary/40 transition-all cursor-pointer relative overflow-hidden group rounded-[2.5rem]">
+            <CardContent className="h-80 flex flex-col items-center justify-center gap-6 p-8">
+              <div className="w-20 h-20 rounded-3xl bg-primary/20 flex items-center justify-center group-hover:scale-110 transition-transform shadow-2xl">
+                <Upload className="w-10 h-10 text-primary" />
+              </div>
+              <div className="text-center">
+                <p className="text-xl font-bold">New Audio Source</p>
+                <p className="text-sm text-muted-foreground mt-2">WAV, MP3, M4A up to 100MB</p>
+              </div>
+              <Input 
+                type="file" 
+                accept="audio/*" 
+                className="absolute inset-0 opacity-0 cursor-pointer" 
+                onChange={handleFileChange} 
+              />
+            </CardContent>
+          </Card>
+
+          <div className="flex flex-col justify-center space-y-6">
+            <h3 className="text-xl font-bold">Why upload?</h3>
+            <ul className="space-y-4">
+              {[
+                { label: "AI Stem Isolation", desc: "Separate vocals, drums, and bass instantly." },
+                { label: "Rhythmic Analysis", desc: "Extract BPM and transient markers." },
+                { label: "Harmonic Capture", desc: "Identify chords and melodic keys." }
+              ].map((item, i) => (
+                <li key={i} className="flex gap-4">
+                  <div className="w-6 h-6 rounded-full bg-accent/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <ArrowRight className="w-3.5 h-3.5 text-accent" />
+                  </div>
+                  <div>
+                    <p className="font-bold text-sm">{item.label}</p>
+                    <p className="text-xs text-muted-foreground">{item.desc}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       ) : (
         <div className="space-y-6">
-          <Card className="glass-panel overflow-hidden border-primary/40 shadow-2xl">
-            <CardHeader className="bg-white/5 border-b border-white/5 flex flex-row items-center justify-between">
-              <div className="flex items-center gap-4">
-                <div className="w-10 h-10 bg-primary/20 rounded-lg flex items-center justify-center">
-                  <FileAudio className="w-6 h-6 text-primary" />
+          <Card className="glass-panel overflow-hidden border-primary/20 bg-card/60 shadow-2xl rounded-[2.5rem]">
+            <CardHeader className="p-8 pb-4 border-b border-white/5 bg-white/5">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-4">
+                  <div className="w-14 h-14 bg-primary/20 rounded-2xl flex items-center justify-center">
+                    <Music className="w-7 h-7 text-primary" />
+                  </div>
+                  <div>
+                    <CardTitle className="text-2xl font-headline tracking-tight">{fileName}</CardTitle>
+                    <div className="flex gap-2 mt-1">
+                      <Badge variant="outline" className="text-[10px] uppercase font-bold text-primary border-primary/20 bg-primary/5 px-3">Master Source</Badge>
+                      <Badge variant="outline" className="text-[10px] uppercase font-bold text-accent border-accent/20">Synced</Badge>
+                    </div>
+                  </div>
                 </div>
-                <div>
-                  <CardTitle className="text-lg">{fileName}</CardTitle>
-                  <CardDescription className="text-xs uppercase font-bold text-primary">Master Source Loaded</CardDescription>
-                </div>
+                <Button variant="ghost" size="icon" onClick={clearSource} className="h-12 w-12 rounded-xl text-muted-foreground hover:text-destructive hover:bg-destructive/10">
+                  <Trash2 className="w-6 h-6" />
+                </Button>
               </div>
-              <Button variant="ghost" size="icon" onClick={clearSource} className="text-muted-foreground hover:text-destructive">
-                <Trash2 className="w-5 h-5" />
-              </Button>
             </CardHeader>
-            <CardContent className="p-8 space-y-8">
-              <div className="bg-black/40 rounded-2xl p-6 border border-white/5">
+            <CardContent className="p-10 space-y-10">
+              <div className="bg-black/60 rounded-3xl p-8 border border-white/5 shadow-inner">
                 <WaveformViewer 
                   audioDataUri={projectSource} 
                   progress={progress} 
-                  height={120} 
+                  height={140} 
                   color="hsl(var(--primary))" 
                 />
               </div>
 
-              <div className="flex items-center justify-center gap-6">
+              <div className="flex items-center justify-center gap-8">
                 <Button 
-                  onClick={togglePlayback}
+                  onClick={() => setIsPlaying(!isPlaying)}
                   className={cn(
-                    "h-16 w-16 rounded-full shadow-2xl transition-all hover:scale-105",
+                    "h-24 w-24 rounded-full shadow-[0_0_50px_rgba(0,0,0,0.5)] transition-all hover:scale-110",
                     isPlaying ? "bg-destructive text-destructive-foreground" : "bg-primary text-primary-foreground"
                   )}
                 >
-                  {isPlaying ? <Square className="w-6 h-6 fill-current" /> : <Play className="w-6 h-6 fill-current ml-1" />}
+                  {isPlaying ? <Square className="w-10 h-10 fill-current" /> : <Play className="w-10 h-10 fill-current ml-2" />}
                 </Button>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <Card className="bg-white/5 border-white/5 hover:bg-white/10 transition-all group">
-                  <CardContent className="p-6 flex items-center gap-4">
-                    <div className="p-3 rounded-xl bg-accent/20 text-accent">
-                      <Sparkles className="w-6 h-6" />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="bg-white/5 border-white/5 hover:bg-white/10 hover:border-primary/20 transition-all group rounded-2xl cursor-pointer">
+                  <CardContent className="p-6 flex items-center gap-5">
+                    <div className="p-4 rounded-xl bg-accent/20 text-accent group-hover:scale-110 transition-transform">
+                      <Sparkles className="w-8 h-8" />
                     </div>
                     <div className="flex-1">
-                      <h4 className="font-bold text-sm">Send to Neural Lab</h4>
-                      <p className="text-[10px] text-muted-foreground">Perform stem isolation on this track.</p>
+                      <h4 className="font-bold text-lg">Send to AI Lab</h4>
+                      <p className="text-xs text-muted-foreground">Perform neural isolation or pattern mutation.</p>
                     </div>
-                    <Button variant="ghost" size="icon" className="group-hover:text-accent">
-                      <Scissors className="w-4 h-4" />
-                    </Button>
                   </CardContent>
                 </Card>
 
-                <Card className="bg-white/5 border-white/5 hover:bg-white/10 transition-all group">
-                  <CardContent className="p-6 flex items-center gap-4">
-                    <div className="p-3 rounded-xl bg-primary/20 text-primary">
-                      <Music className="w-6 h-6" />
+                <Card className="bg-white/5 border-white/5 hover:bg-white/10 hover:border-primary/20 transition-all group rounded-2xl cursor-pointer">
+                  <CardContent className="p-6 flex items-center gap-5">
+                    <div className="p-4 rounded-xl bg-primary/20 text-primary group-hover:scale-110 transition-transform">
+                      <Music className="w-8 h-8" />
                     </div>
                     <div className="flex-1">
-                      <h4 className="font-bold text-sm">Sequence Drum Pattern</h4>
-                      <p className="text-[10px] text-muted-foreground">Play unique patterns over this track.</p>
+                      <h4 className="font-bold text-lg">Live Performance</h4>
+                      <p className="text-xs text-muted-foreground">Capture unique freestyle drum patterns.</p>
                     </div>
-                    <Button variant="ghost" size="icon" className="group-hover:text-primary">
-                      <Play className="w-4 h-4" />
-                    </Button>
                   </CardContent>
                 </Card>
               </div>
             </CardContent>
           </Card>
           
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-             <div className="glass-panel p-4 rounded-xl border-white/5 flex flex-col gap-1">
-                <span className="text-[10px] font-bold text-muted-foreground uppercase">Format</span>
-                <span className="text-sm font-mono font-bold">WAV / 24-bit / 48kHz</span>
+          <div className="grid grid-cols-3 gap-6">
+             <div className="glass-panel p-6 rounded-2xl border-white/5 flex flex-col gap-2 items-center text-center">
+                <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Quality</span>
+                <span className="text-lg font-mono font-bold">24-bit HD</span>
              </div>
-             <div className="glass-panel p-4 rounded-xl border-white/5 flex flex-col gap-1">
-                <span className="text-[10px] font-bold text-muted-foreground uppercase">Est. BPM</span>
-                <span className="text-sm font-mono font-bold text-primary">124.00</span>
+             <div className="glass-panel p-6 rounded-2xl border-white/5 flex flex-col gap-2 items-center text-center">
+                <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">BPM</span>
+                <span className="text-lg font-mono font-bold text-primary">124.0</span>
              </div>
-             <div className="glass-panel p-4 rounded-xl border-white/5 flex flex-col gap-1">
-                <span className="text-[10px] font-bold text-muted-foreground uppercase">Est. Key</span>
-                <span className="text-sm font-mono font-bold text-accent">Am</span>
+             <div className="glass-panel p-6 rounded-2xl border-white/5 flex flex-col gap-2 items-center text-center">
+                <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Root Key</span>
+                <span className="text-lg font-mono font-bold text-accent">Am</span>
              </div>
           </div>
         </div>
