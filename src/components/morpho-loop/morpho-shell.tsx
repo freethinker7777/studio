@@ -33,6 +33,7 @@ export function useWorkstation() {
 }
 
 export function MorphoShell() {
+  // Default to library for immediate access to samples, or production/neural
   const [activeWindow, setActiveWindow] = useState<WorkstationWindow>("production");
   const [bpm, setBpm] = useState(128);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -51,12 +52,12 @@ export function MorphoShell() {
 
   return (
     <WorkstationContext.Provider value={value}>
-      <SidebarProvider>
+      <SidebarProvider defaultOpen={true}>
         <div className="flex w-full h-screen overflow-hidden bg-background">
           <MorphoSidebar activeWindow={activeWindow} setActiveWindow={setActiveWindow} />
           <SidebarInset className="flex flex-col flex-1 overflow-hidden">
             <TopBar />
-            <div className="flex-1 overflow-auto p-6">
+            <div className="flex-1 overflow-auto px-6 py-8">
               {activeWindow === "production" && <ProductionView />}
               {activeWindow === "mixing" && <MixerView />}
               {activeWindow === "mastering" && <MasteringView />}
