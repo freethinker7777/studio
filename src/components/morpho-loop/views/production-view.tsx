@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from "react";
@@ -6,9 +5,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { SequencerView } from "./sequencer-view";
 import { CanvasView } from "./canvas-view";
 import { AIToolsView } from "./ai-tools-view";
+import { ImportView } from "./import-view";
 import { SampleEditor } from "../tools/sample-editor";
 import { DrumKitsView } from "./drum-kits-view";
-import { LayoutGrid, Music, Cpu, Scissors, Drum } from "lucide-react";
+import { LayoutGrid, Music, Cpu, Scissors, Drum, FileUp } from "lucide-react";
 
 export function ProductionView() {
   return (
@@ -20,8 +20,12 @@ export function ProductionView() {
         </div>
       </div>
 
-      <Tabs defaultValue="sequencer" className="w-full h-full flex flex-col">
-        <TabsList className="bg-card border border-white/5 w-fit mb-6">
+      <Tabs defaultValue="import" className="w-full h-full flex flex-col">
+        <TabsList className="bg-card border border-white/5 w-fit mb-6 overflow-x-auto no-scrollbar">
+          <TabsTrigger value="import" className="gap-2 px-6">
+            <FileUp className="w-4 h-4" />
+            Source Import
+          </TabsTrigger>
           <TabsTrigger value="sequencer" className="gap-2 px-6">
             <LayoutGrid className="w-4 h-4" />
             MPC Sequencer
@@ -45,6 +49,9 @@ export function ProductionView() {
         </TabsList>
         
         <div className="flex-1">
+          <TabsContent value="import" className="mt-0 h-full">
+            <ImportView />
+          </TabsContent>
           <TabsContent value="sequencer" className="mt-0 h-full">
             <SequencerView />
           </TabsContent>

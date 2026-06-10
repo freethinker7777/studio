@@ -29,6 +29,8 @@ interface WorkstationContextType {
   setActiveWindow: (window: WorkstationWindow) => void;
   selectedSample: any | null;
   setSelectedSample: (sample: any | null) => void;
+  projectSource: string | null;
+  setProjectSource: (source: string | null) => void;
   recordedPerformance: RecordedNote[];
   setRecordedPerformance: React.Dispatch<React.SetStateAction<RecordedNote[]>>;
 }
@@ -47,6 +49,7 @@ export function MorphoShell() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isRecording, setIsRecording] = useState(false);
   const [selectedSample, setSelectedSample] = useState<any | null>(null);
+  const [projectSource, setProjectSource] = useState<string | null>(null);
   const [recordedPerformance, setRecordedPerformance] = useState<RecordedNote[]>([]);
 
   const value = {
@@ -60,6 +63,8 @@ export function MorphoShell() {
     setActiveWindow,
     selectedSample,
     setSelectedSample,
+    projectSource,
+    setProjectSource,
     recordedPerformance,
     setRecordedPerformance,
   };
