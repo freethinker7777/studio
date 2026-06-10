@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, createContext, useContext } from "react";
@@ -13,15 +12,25 @@ import { FirebaseErrorListener } from "@/components/FirebaseErrorListener";
 
 export type WorkstationWindow = "production" | "mixing" | "mastering" | "library";
 
+interface RecordedNote {
+  padId: number;
+  time: number;
+  velocity: number;
+}
+
 interface WorkstationContextType {
   bpm: number;
   setBpm: (bpm: number) => void;
   isPlaying: boolean;
   setIsPlaying: (playing: boolean) => void;
+  isRecording: boolean;
+  setIsRecording: (recording: boolean) => void;
   activeWindow: WorkstationWindow;
   setActiveWindow: (window: WorkstationWindow) => void;
   selectedSample: any | null;
   setSelectedSample: (sample: any | null) => void;
+  recordedPerformance: RecordedNote[];
+  setRecordedPerformance: React.Dispatch<React.SetStateAction<RecordedNote[]>>;
 }
 
 const WorkstationContext = createContext<WorkstationContextType | null>(null);
@@ -33,21 +42,26 @@ export function useWorkstation() {
 }
 
 export function MorphoShell() {
-  // Default to library for immediate access to samples, or production/neural
   const [activeWindow, setActiveWindow] = useState<WorkstationWindow>("production");
   const [bpm, setBpm] = useState(128);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isRecording, setIsRecording] = useState(false);
   const [selectedSample, setSelectedSample] = useState<any | null>(null);
+  const [recordedPerformance, setRecordedPerformance] = useState<RecordedNote[]>([]);
 
   const value = {
     bpm,
     setBpm,
     isPlaying,
     setIsPlaying,
+    isRecording,
+    setIsRecording,
     activeWindow,
     setActiveWindow,
     selectedSample,
     setSelectedSample,
+    recordedPerformance,
+    setRecordedPerformance,
   };
 
   return (

@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect } from "react";
@@ -8,8 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { useWorkstation } from "./morpho-shell";
 
 export function TopBar() {
-  const { bpm, setBpm, isPlaying, setIsPlaying } = useWorkstation();
-  const [isRecording, setIsRecording] = useState(false);
+  const { bpm, setBpm, isPlaying, setIsPlaying, isRecording, setIsRecording } = useWorkstation();
   const [countdown, setCountdown] = useState<number | null>(null);
   const [time, setTime] = useState("00:00:00");
 
@@ -32,7 +30,7 @@ export function TopBar() {
 
   const handleRecord = () => {
     if (!isRecording) {
-      setCountdown(3);
+      setCountdown(4); // Professional 4-beat count-in
       const timer = setInterval(() => {
         setCountdown(prev => {
           if (prev && prev > 1) return prev - 1;
@@ -42,7 +40,7 @@ export function TopBar() {
           setIsPlaying(true);
           return null;
         });
-      }, 1000);
+      }, 500); // Fast countdown for tempo
     } else {
       setIsRecording(false);
       setIsPlaying(false);
@@ -60,7 +58,10 @@ export function TopBar() {
             variant="ghost" 
             size="icon" 
             className={`h-8 w-8 ${isPlaying ? 'text-primary' : 'hover:text-primary'}`}
-            onClick={() => setIsPlaying(!isPlaying)}
+            onClick={() => {
+              setIsPlaying(!isPlaying);
+              if (isRecording) setIsRecording(false);
+            }}
           >
             {isPlaying ? <Square className="w-4 h-4 fill-current" /> : <Play className="w-4 h-4 fill-current" />}
           </Button>
@@ -78,9 +79,9 @@ export function TopBar() {
         </div>
 
         {countdown !== null && (
-          <div className="flex items-center gap-2 px-3 py-1 bg-destructive/20 border border-destructive/40 rounded-full animate-bounce">
-            <Timer className="w-3 h-3 text-destructive" />
-            <span className="text-xs font-bold text-destructive font-mono uppercase tracking-tighter">COUNTDOWN: {countdown}</span>
+          <div className="flex items-center gap-2 px-3 py-1 bg-primary/20 border border-primary/40 rounded-full animate-bounce">
+            <Timer className="w-3 h-3 text-primary" />
+            <span className="text-xs font-bold text-primary font-mono uppercase tracking-tighter">COUNT-IN: {countdown}</span>
           </div>
         )}
 
@@ -109,7 +110,7 @@ export function TopBar() {
 
       <div className="flex items-center gap-4">
         <div className="hidden md:flex flex-col items-end mr-2">
-          <span className="text-xs font-headline font-medium">Session: Neural_Mix_01</span>
+          <span className="text-xs font-headline font-medium">Session: Freestyle_Rec_01</span>
           <Badge variant="outline" className="text-[10px] text-primary border-primary/20 bg-primary/5 py-0">Sync: Cloud HD</Badge>
         </div>
         <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-foreground">
