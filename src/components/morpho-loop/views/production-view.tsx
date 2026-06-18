@@ -3,31 +3,25 @@
 import React from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { SequencerView } from "./sequencer-view";
-import { CanvasView } from "./canvas-view";
 import { ImportView } from "./import-view";
 import { SampleEditor } from "../tools/sample-editor";
-import { DrumKitsView } from "./drum-kits-view";
 import { StemSeparator } from "../tools/stem-separator";
 import { AdaptiveRegenerator } from "../tools/adaptive-regenerator";
 import { SynthesisDesigner } from "../tools/synthesis-designer";
-import { LoopSlicer } from "../tools/loop-slicer";
 import { 
   Music, 
-  Cpu, 
-  Scissors, 
-  Drum, 
-  FileUp, 
   Layers, 
   Wand2, 
   LayoutGrid,
   Sparkles,
-  Zap
+  Zap,
+  Scissors,
+  FileUp
 } from "lucide-react";
-import { cn } from "@/lib/utils";
 
 export function ProductionView() {
   return (
-    <div className="flex flex-col gap-6 h-full max-w-7xl mx-auto px-4 sm:px-0">
+    <div className="flex flex-col gap-8 h-full max-w-7xl mx-auto px-4 sm:px-0">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2 mb-1">
@@ -35,39 +29,39 @@ export function ProductionView() {
              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary">Neural Production Hub</span>
           </div>
           <h2 className="text-4xl font-headline font-black tracking-tighter">Creation Lab</h2>
-          <p className="text-muted-foreground text-sm max-w-md">Isolate stems, evolve loops, and construct unique audio masterpieces.</p>
+          <p className="text-muted-foreground text-sm max-w-md">Professional intelligence that adapts to your creative style in real-time.</p>
         </div>
       </div>
 
-      <Tabs defaultValue="isolate" className="w-full h-full flex flex-col">
+      <Tabs defaultValue="source" className="w-full h-full flex flex-col">
         <TabsList className="bg-white/5 border border-white/10 w-fit p-1 rounded-2xl mb-8 no-scrollbar overflow-x-auto flex-nowrap">
-          <TabsTrigger value="source" className="gap-2 px-5 py-2.5 rounded-xl data-[state=active]:bg-white/10 data-[state=active]:text-primary transition-all">
+          <TabsTrigger value="source" className="gap-2 px-6 py-3 rounded-xl data-[state=active]:bg-white/10 data-[state=active]:text-primary transition-all">
             <FileUp className="w-4 h-4" />
             <span className="text-xs font-bold uppercase tracking-wider">Source</span>
           </TabsTrigger>
-          <TabsTrigger value="isolate" className="gap-2 px-5 py-2.5 rounded-xl data-[state=active]:bg-primary/20 data-[state=active]:text-primary transition-all">
+          <TabsTrigger value="isolate" className="gap-2 px-6 py-3 rounded-xl data-[state=active]:bg-primary/20 data-[state=active]:text-primary transition-all">
             <Layers className="w-4 h-4" />
-            <span className="text-xs font-bold uppercase tracking-wider">Isolate</span>
+            <span className="text-xs font-bold uppercase tracking-wider">Isolate Stems</span>
           </TabsTrigger>
-          <TabsTrigger value="evolve" className="gap-2 px-5 py-2.5 rounded-xl data-[state=active]:bg-accent/20 data-[state=active]:text-accent transition-all">
+          <TabsTrigger value="evolve" className="gap-2 px-6 py-3 rounded-xl data-[state=active]:bg-accent/20 data-[state=active]:text-accent transition-all">
             <Wand2 className="w-4 h-4" />
-            <span className="text-xs font-bold uppercase tracking-wider">Evolve</span>
+            <span className="text-xs font-bold uppercase tracking-wider">Evolve Audio</span>
           </TabsTrigger>
-          <TabsTrigger value="sequence" className="gap-2 px-5 py-2.5 rounded-xl data-[state=active]:bg-white/10 transition-all">
+          <TabsTrigger value="sequence" className="gap-2 px-6 py-3 rounded-xl data-[state=active]:bg-white/10 transition-all">
             <LayoutGrid className="w-4 h-4" />
-            <span className="text-xs font-bold uppercase tracking-wider">MPC</span>
+            <span className="text-xs font-bold uppercase tracking-wider">Freestyle MPC</span>
           </TabsTrigger>
-          <TabsTrigger value="design" className="gap-2 px-5 py-2.5 rounded-xl data-[state=active]:bg-white/10 transition-all">
+          <TabsTrigger value="design" className="gap-2 px-6 py-3 rounded-xl data-[state=active]:bg-white/10 transition-all">
             <Zap className="w-4 h-4" />
-            <span className="text-xs font-bold uppercase tracking-wider">Design</span>
+            <span className="text-xs font-bold uppercase tracking-wider">Neural Synth</span>
           </TabsTrigger>
-          <TabsTrigger value="sampler" className="gap-2 px-5 py-2.5 rounded-xl data-[state=active]:bg-white/10 transition-all">
+          <TabsTrigger value="sampler" className="gap-2 px-6 py-3 rounded-xl data-[state=active]:bg-white/10 transition-all">
             <Scissors className="w-4 h-4" />
-            <span className="text-xs font-bold uppercase tracking-wider">Sampler</span>
+            <span className="text-xs font-bold uppercase tracking-wider">Smart Editor</span>
           </TabsTrigger>
         </TabsList>
         
-        <div className="flex-1 min-h-[600px] animate-in fade-in slide-in-from-bottom-4 duration-500">
+        <div className="flex-1 min-h-[650px] animate-in fade-in slide-in-from-bottom-4 duration-700">
           <TabsContent value="source" className="mt-0 h-full">
             <ImportView />
           </TabsContent>
@@ -77,25 +71,22 @@ export function ProductionView() {
             </div>
           </TabsContent>
           <TabsContent value="evolve" className="mt-0 h-full">
-            <div className="max-w-5xl mx-auto space-y-8">
+            <div className="max-w-5xl mx-auto">
               <AdaptiveRegenerator />
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <DrumKitsView />
-                <LoopSlicer />
-              </div>
             </div>
           </TabsContent>
           <TabsContent value="sequence" className="mt-0 h-full">
             <SequencerView />
           </TabsContent>
           <TabsContent value="design" className="mt-0 h-full">
-            <div className="max-w-3xl mx-auto space-y-8">
+            <div className="max-w-4xl mx-auto">
               <SynthesisDesigner />
-              <CanvasView />
             </div>
           </TabsContent>
           <TabsContent value="sampler" className="mt-0 h-full">
-            <SampleEditor />
+            <div className="max-w-6xl mx-auto">
+              <SampleEditor />
+            </div>
           </TabsContent>
         </div>
       </Tabs>

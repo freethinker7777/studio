@@ -23,7 +23,7 @@
     --border: 240 20% 15%;
     --input: 240 20% 15%;
     --ring: 270 100% 65%;
-    --radius: 1rem;
+    --radius: 1.25rem;
   }
 }
 
@@ -40,34 +40,34 @@
 }
 
 .glass-panel {
-  @apply bg-card/40 backdrop-blur-2xl border border-white/10 shadow-[0_0_40px_rgba(0,0,0,0.5)];
+  @apply bg-card/40 backdrop-blur-2xl border border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.6)];
 }
 
 .neon-glow-primary {
-  @apply shadow-[0_0_25px_rgba(168,85,247,0.4)];
+  @apply shadow-[0_0_30px_rgba(168,85,247,0.5)];
 }
 
 .neon-glow-accent {
-  @apply shadow-[0_0_25px_rgba(6,182,212,0.4)];
-}
-
-.pad-active {
-  @apply bg-primary shadow-[0_0_30px_rgba(168,85,247,0.8)] scale-95;
-}
-
-@keyframes pulse-neon {
-  0% { opacity: 0.6; filter: brightness(1); }
-  50% { opacity: 1; filter: brightness(1.5); }
-  100% { opacity: 0.6; filter: brightness(1); }
+  @apply shadow-[0_0_30px_rgba(6,182,212,0.5)];
 }
 
 .neon-pulse {
   animation: pulse-neon 2s infinite ease-in-out;
 }
 
+@keyframes pulse-neon {
+  0% { opacity: 0.6; filter: brightness(1); }
+  50% { opacity: 1; filter: brightness(1.6); }
+  100% { opacity: 0.6; filter: brightness(1); }
+}
+
+.pad-active {
+  @apply bg-primary shadow-[0_0_40px_rgba(168,85,247,1)] scale-95 transition-all duration-75;
+}
+
 ::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
