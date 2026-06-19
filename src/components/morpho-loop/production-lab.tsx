@@ -17,7 +17,8 @@ import {
   LayoutGrid, 
   Zap, 
   Scissors,
-  Sparkles
+  Sparkles,
+  Search
 } from "lucide-react";
 
 export function ProductionLab() {
@@ -27,15 +28,15 @@ export function ProductionLab() {
         <div className="space-y-1">
           <div className="flex items-center gap-2 mb-1">
              <Sparkles className="w-4 h-4 text-primary neon-pulse" />
-             <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary">Neural Engine v2.5</span>
+             <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary">Neural Engine v3.0</span>
           </div>
-          <h2 className="text-4xl font-headline font-black tracking-tighter">Production Lab</h2>
-          <p className="text-muted-foreground text-sm max-w-md">Professional intelligence for sound isolation, unique mutation, and technical reasoning.</p>
+          <h2 className="text-4xl font-headline font-black tracking-tighter uppercase">Production Hub</h2>
+          <p className="text-muted-foreground text-sm max-w-md">High-fidelity isolation, controllable regeneration, and technical reasoning.</p>
         </div>
       </div>
 
       <Tabs defaultValue="source" className="w-full h-full flex flex-col">
-        <TabsList className="bg-white/5 border border-white/10 w-fit p-1 rounded-2xl mb-8 no-scrollbar overflow-x-auto flex-nowrap shadow-xl">
+        <TabsList className="bg-white/5 border border-white/10 w-fit p-1 rounded-2xl mb-8 no-scrollbar overflow-x-auto flex-nowrap shadow-2xl">
           <TabsTrigger value="source" className="gap-2 px-6 py-3 rounded-xl data-[state=active]:bg-white/10 data-[state=active]:text-primary transition-all">
             <FileUp className="w-4 h-4" />
             <span className="text-xs font-bold uppercase tracking-wider">Source</span>
@@ -48,17 +49,13 @@ export function ProductionLab() {
             <Wand2 className="w-4 h-4" />
             <span className="text-xs font-bold uppercase tracking-wider">Evolve</span>
           </TabsTrigger>
-          <TabsTrigger value="reasoning" className="gap-2 px-6 py-3 rounded-xl data-[state=active]:bg-white/10 transition-all">
+          <TabsTrigger value="analyze" className="gap-2 px-6 py-3 rounded-xl data-[state=active]:bg-white/10 transition-all">
             <Brain className="w-4 h-4" />
             <span className="text-xs font-bold uppercase tracking-wider">Analyze</span>
           </TabsTrigger>
-          <TabsTrigger value="sequence" className="gap-2 px-6 py-3 rounded-xl data-[state=active]:bg-white/10 transition-all">
+          <TabsTrigger value="mpc" className="gap-2 px-6 py-3 rounded-xl data-[state=active]:bg-white/10 transition-all">
             <LayoutGrid className="w-4 h-4" />
             <span className="text-xs font-bold uppercase tracking-wider">Freestyle</span>
-          </TabsTrigger>
-          <TabsTrigger value="design" className="gap-2 px-6 py-3 rounded-xl data-[state=active]:bg-white/10 transition-all">
-            <Zap className="w-4 h-4" />
-            <span className="text-xs font-bold uppercase tracking-wider">Synth</span>
           </TabsTrigger>
           <TabsTrigger value="sampler" className="gap-2 px-6 py-3 rounded-xl data-[state=active]:bg-white/10 transition-all">
             <Scissors className="w-4 h-4" />
@@ -80,18 +77,13 @@ export function ProductionLab() {
               <AdaptiveRegenerator />
             </div>
           </TabsContent>
-          <TabsContent value="reasoning" className="mt-0 h-full">
+          <TabsContent value="analyze" className="mt-0 h-full">
             <div className="max-w-4xl mx-auto">
               <AudioReasoningTool />
             </div>
           </TabsContent>
-          <TabsContent value="sequence" className="mt-0 h-full">
+          <TabsContent value="mpc" className="mt-0 h-full">
             <SequencerView />
-          </TabsContent>
-          <TabsContent value="design" className="mt-0 h-full">
-            <div className="max-w-4xl mx-auto">
-              <SynthesisDesigner />
-            </div>
           </TabsContent>
           <TabsContent value="sampler" className="mt-0 h-full">
             <div className="max-w-6xl mx-auto">
