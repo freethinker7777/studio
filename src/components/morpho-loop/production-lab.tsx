@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from "react";
@@ -6,7 +7,7 @@ import { ImportView } from "./views/import-view";
 import { StemSeparator } from "./tools/stem-separator";
 import { AdaptiveRegenerator } from "./tools/adaptive-regenerator";
 import { AudioReasoningTool } from "./tools/audio-reasoning-tool";
-import { SampleEditor } from "./tools/sample-editor";
+import { NeuralSampler } from "./tools/neural-sampler";
 import { 
   FileAudio, 
   Layers, 
@@ -69,7 +70,7 @@ export function ProductionLab() {
             </TabsTrigger>
             <TabsTrigger value="sampler" className="gap-5 px-14 py-8 rounded-[3rem] data-[state=active]:bg-white/10 transition-all group">
               <Scissors className="w-7 h-7 group-hover:scale-125 transition-transform duration-500" />
-              <span className="text-[12px] font-black uppercase tracking-[0.4em]">DNA Editor</span>
+              <span className="text-[12px] font-black uppercase tracking-[0.4em]">DNA Sampler</span>
             </TabsTrigger>
           </TabsList>
         </div>
@@ -96,7 +97,7 @@ export function ProductionLab() {
           </TabsContent>
           <TabsContent value="sampler" className="mt-0 h-full focus-visible:ring-0">
             <div className="max-w-7xl mx-auto">
-              <SampleEditor />
+              <NeuralSampler />
             </div>
           </TabsContent>
         </div>
@@ -124,3 +125,4 @@ export function ProductionLab() {
     </div>
   );
 }
+
