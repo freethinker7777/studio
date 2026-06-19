@@ -1,6 +1,10 @@
 'use server';
 /**
- * @fileOverview A SALMONN-inspired audio reasoning flow that analyzes and describes audio content.
+ * @fileOverview A professional audio cognition engine inspired by SALMONN and LP-MusicCaps.
+ * 
+ * - analyzeAudio - A function that performs expert reasoning and captioning on audio content.
+ * - AudioReasoningInput - The input type for analysis.
+ * - AudioReasoningOutput - The structured output containing captions and technical insights.
  */
 
 import {ai} from '@/ai/genkit';
@@ -8,17 +12,19 @@ import {z} from 'genkit';
 
 const AudioReasoningInputSchema = z.object({
   audioDataUri: z.string().describe("The audio file to analyze as a data URI."),
-  question: z.string().describe("The specific question or instruction about the audio (e.g., transcription, translation, description, reasoning, or music analysis)."),
+  question: z.string().describe("The specific technical or creative inquiry about the audio."),
 });
 export type AudioReasoningInput = z.infer<typeof AudioReasoningInputSchema>;
 
 const AudioReasoningOutputSchema = z.object({
-  answer: z.string().describe("The generated reasoning or analysis result."),
-  technicalDetails: z.array(z.string()).describe("Detailed technical observations including BPM, Key, Emotion, and Spectral Balance."),
-  segments: z.array(z.object({
-    timestamp: z.string(),
-    event: z.string(),
-  })).optional().describe("A list of events identified in order."),
+  caption: z.string().describe("A professional descriptive caption of the music (LP-MusicCaps style)."),
+  expertReasoning: z.string().describe("In-depth technical reasoning based on audio characteristics (SALMONN style)."),
+  technicalDetails: z.object({
+    bpm: z.number().describe("Detected or estimated BPM."),
+    key: z.string().describe("Detected musical key."),
+    mood: z.string().describe("Emotional texture of the track."),
+    instrumentation: z.array(z.string()).describe("List of identified instruments."),
+  }),
 });
 export type AudioReasoningOutput = z.infer<typeof AudioReasoningOutputSchema>;
 
@@ -27,20 +33,19 @@ export async function analyzeAudio(input: AudioReasoningInput): Promise<AudioRea
     name: 'audioReasoningPrompt',
     input: {schema: AudioReasoningInputSchema},
     output: {schema: AudioReasoningOutputSchema},
-    prompt: `You are an expert audio reasoning AI inspired by SALMONN (Speech Audio Language Music Open Neural Network).
-    
-    You will analyze the provided audio and answer the user's inquiry with high-fidelity technical and emotional detail.
-    
-    Audio Content: {{media url=audioDataUri}}
-    User Inquiry: {{{question}}}
-    
-    Tasks:
-    1. If the user asks for transcription, provide a precise text transcription.
-    2. If the user asks for music analysis, describe the melody, rhythm, key, and emotion.
-    3. If the user asks for sound event detection, list events in order with timestamps.
-    4. Provide expert reasoning based on background audio, rhythm, and emotion.
-    
-    Maintain a professional, studio-grade tone.`,
+    prompt: `You are an expert audio reasoning AI, synthesizing the capabilities of SALMONN (Speech Audio Language Music Open Neural Network) and LP-MusicCaps.
+
+Analyze the provided audio and provide high-fidelity insights.
+
+Audio Content: {{media url=audioDataUri}}
+User Inquiry: {{{question}}}
+
+Tasks:
+1. Generate a "Music Caption": A concise, descriptive paragraph that summarizes the style, energy, and sonic landscape.
+2. Provide "Expert Reasoning": A deep dive into the background sound, rhythmic complexity, and melodic structure.
+3. Extract Technical metadata: BPM, Key, Mood, and a list of identified instruments.
+
+Maintain a sophisticated, studio-grade tone.`,
   });
 
   const {output} = await prompt(input);
