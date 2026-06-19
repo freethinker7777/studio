@@ -6,8 +6,20 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 import { useToast } from "@/hooks/use-toast";
-import { Music, Mic2, Save, Upload, Sparkles, AudioWaveform, Layers, Disc, CheckCircle2, Waves, Play, Pause } from "lucide-react";
-import { isolateStems } from "@/ai/flows/isolate-vocal-stem";
+import { 
+  Music, 
+  Mic2, 
+  Save, 
+  Upload, 
+  Sparkles, 
+  Layers, 
+  Disc, 
+  CheckCircle2, 
+  Waves, 
+  Activity,
+  Zap
+} from "lucide-react";
+import { isolateStems } from "@/ai/flows/isolate-stems";
 import { WaveformViewer } from "../audio/waveform-viewer";
 import { useAuth, useFirestore } from "@/firebase";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
@@ -37,16 +49,16 @@ export function StemSeparator() {
   const processStems = async () => {
     if (!originalUri) return;
     setIsProcessing(true);
-    setProgress(15);
+    setProgress(10);
     try {
-      const interval = setInterval(() => setProgress(p => Math.min(p + 2, 95)), 600);
+      const interval = setInterval(() => setProgress(p => Math.min(p + 5, 95)), 400);
       const result = await isolateStems({ audioDataUri: originalUri });
       clearInterval(interval);
       setProgress(100);
       setStems(result);
-      toast({ title: "Neural Lab Ready", description: "Audio successfully separated into 4 high-fidelity stems." });
+      toast({ title: "Isolation Complete", description: "Audio successfully separated into 4 neural stems." });
     } catch (err: any) {
-      toast({ variant: "destructive", title: "AI Core Snag", description: "The neural engine encountered an error. Try a shorter track." });
+      toast({ variant: "destructive", title: "Isolation Failed", description: "The neural engine was unable to isolate these stems." });
     } finally {
       setIsProcessing(false);
     }
@@ -61,13 +73,13 @@ export function StemSeparator() {
         audioData: data,
         type: type === 'vocals' ? 'vocal' : 'instrumental',
         category: type,
-        bpm: stems?.bpm,
-        key: stems?.key,
+        bpm: stems?.analysis?.bpm,
+        key: stems?.analysis?.key,
         createdAt: serverTimestamp(),
       });
-      toast({ title: "Stem Synced", description: `${type} added to your Universal Cloud Library.` });
+      toast({ title: "Stem Saved", description: `${type} added to your library.` });
     } catch (err: any) {
-      toast({ variant: "destructive", title: "Cloud Error", description: "Failed to sync to your library." });
+      toast({ variant: "destructive", title: "Error", description: "Could not save to library." });
     }
   };
 
@@ -76,26 +88,32 @@ export function StemSeparator() {
       <CardHeader className="p-10 pb-6 border-b border-white/5">
         <div className="flex items-center justify-between">
           <div className="space-y-1">
-            <CardTitle className="text-3xl font-headline font-black flex items-center gap-4">
+            <CardTitle className="text-3xl font-headline font-black flex items-center gap-4 uppercase tracking-tighter">
               <Layers className="w-8 h-8 text-primary neon-pulse" />
               Neural Stem Lab
             </CardTitle>
             <CardDescription className="text-muted-foreground font-medium">
-              High-fidelity instrument separation powered by deep learning models.
+              Moises-inspired instrument separation using deep neural networks.
             </CardDescription>
           </div>
           {stems && (
-            <div className="flex items-center gap-2 px-6 py-2.5 bg-primary/10 rounded-full border border-primary/20">
-              <CheckCircle2 className="w-5 h-5 text-primary" />
-              <span className="text-xs font-bold text-primary uppercase tracking-[0.2em]">Matrix Isolated</span>
+            <div className="flex items-center gap-4">
+              <div className="text-right">
+                <p className="text-[10px] font-bold text-accent uppercase tracking-widest">{stems.analysis.bpm} BPM</p>
+                <p className="text-xs font-black text-foreground">{stems.analysis.key}</p>
+              </div>
+              <div className="flex items-center gap-2 px-6 py-2.5 bg-primary/10 rounded-full border border-primary/20">
+                <CheckCircle2 className="w-5 h-5 text-primary" />
+                <span className="text-xs font-bold text-primary uppercase tracking-widest">ISOLATED</span>
+              </div>
             </div>
           )}
         </div>
       </CardHeader>
       <CardContent className="p-10 space-y-10">
         {!originalUri ? (
-          <div className="group relative h-64 border-2 border-dashed border-white/10 rounded-[2rem] bg-white/[0.01] flex flex-col items-center justify-center gap-5 transition-all hover:bg-white/[0.04] hover:border-primary/50 cursor-pointer">
-            <div className="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center group-hover:bg-primary/20 transition-all">
+          <div className="group relative h-64 border-2 border-dashed border-white/10 rounded-[2.5rem] bg-white/[0.01] flex flex-col items-center justify-center gap-5 transition-all hover:bg-white/[0.04] hover:border-primary/50 cursor-pointer">
+            <div className="w-16 h-16 rounded-3xl bg-white/5 flex items-center justify-center group-hover:bg-primary/20 transition-all">
               <Upload className="w-8 h-8 text-muted-foreground group-hover:text-primary" />
             </div>
             <div className="text-center">
@@ -135,10 +153,10 @@ export function StemSeparator() {
             {!stems && !isProcessing && (
               <Button 
                 onClick={processStems} 
-                className="w-full h-20 text-xl font-black bg-primary text-primary-foreground hover:scale-[1.01] transition-all shadow-[0_20px_50px_rgba(168,85,247,0.3)] rounded-2xl gap-3"
+                className="w-full h-20 text-xl font-black bg-primary text-primary-foreground hover:scale-[1.01] transition-all shadow-[0_0_50px_rgba(168,85,247,0.3)] rounded-2xl gap-3"
               >
                 <Zap className="w-6 h-6 fill-current" />
-                EXECUTE SEPARATION
+                EXECUTE NEURAL SEPARATION
               </Button>
             )}
 
@@ -147,8 +165,8 @@ export function StemSeparator() {
                 {[
                   { id: 'vocals', label: 'Vocals', icon: Mic2, color: 'primary', data: stems.vocals },
                   { id: 'drums', label: 'Drums', icon: Disc, color: 'accent', data: stems.drums },
-                  { id: 'bass', label: 'Bass', icon: Layers, color: 'foreground', data: stems.bass },
-                  { id: 'other', label: 'Instruments', icon: Music, color: 'muted-foreground', data: stems.other },
+                  { id: 'bass', label: 'Bass', icon: Activity, color: 'foreground', data: stems.bass },
+                  { id: 'other', label: 'Other', icon: Music, color: 'muted-foreground', data: stems.other },
                 ].map((stem) => (
                   <Card key={stem.id} className="bg-white/5 border-white/5 hover:border-white/20 transition-all group rounded-3xl overflow-hidden shadow-lg hover:-translate-y-1">
                     <CardHeader className="p-6 pb-2">

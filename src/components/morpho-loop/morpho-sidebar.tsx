@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from "react";
@@ -9,16 +8,16 @@ import {
   SidebarMenu, 
   SidebarMenuItem, 
   SidebarMenuButton, 
-  SidebarGroup, 
-  SidebarGroupLabel 
+  SidebarGroup 
 } from "@/components/ui/sidebar";
 import { 
   Music, 
   SlidersHorizontal, 
   Zap, 
   Library, 
-  Activity,
-  Sparkles
+  Sparkles,
+  Layers,
+  Wand2
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { WorkstationWindow } from "./morpho-shell";
@@ -30,8 +29,8 @@ interface MorphoSidebarProps {
 
 export function MorphoSidebar({ activeWindow, setActiveWindow }: MorphoSidebarProps) {
   const windows = [
-    { id: "production", label: "Create", icon: Music, description: "AI & Patterns" },
-    { id: "mixing", label: "Mix", icon: SlidersHorizontal, description: "Levels & Routing" },
+    { id: "production", label: "Create", icon: Music, description: "Neural Workstation" },
+    { id: "mixing", label: "Mix", icon: SlidersHorizontal, description: "Precision Levels" },
     { id: "mastering", label: "Master", icon: Zap, description: "Final Polish" },
   ];
 
@@ -46,7 +45,7 @@ export function MorphoSidebar({ activeWindow, setActiveWindow }: MorphoSidebarPr
             <span className="font-headline font-bold text-lg tracking-tighter leading-none">
               MORPHO<span className="text-primary">LOOP</span>
             </span>
-            <span className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold">Pro Audio AI</span>
+            <span className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold">Neural Engine v2</span>
           </div>
         </div>
       </SidebarHeader>
@@ -83,14 +82,14 @@ export function MorphoSidebar({ activeWindow, setActiveWindow }: MorphoSidebarPr
               <SidebarMenuButton 
                 onClick={() => setActiveWindow("library")}
                 isActive={activeWindow === "library"}
-                tooltip="My Sounds"
+                tooltip="Cloud Library"
                 className={cn(
                   "h-12 rounded-xl transition-all",
                   activeWindow === "library" && "bg-accent/10 text-accent border border-accent/20"
                 )}
               >
                 <Library className="w-5 h-5" />
-                <span className="font-bold text-sm group-data-[collapsible=icon]:hidden">My Cloud Library</span>
+                <span className="font-bold text-sm group-data-[collapsible=icon]:hidden">Cloud DNA Library</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
@@ -99,11 +98,11 @@ export function MorphoSidebar({ activeWindow, setActiveWindow }: MorphoSidebarPr
         <SidebarGroup className="mt-auto">
           <div className="px-4 py-4 bg-white/5 rounded-2xl border border-white/5 group-data-[collapsible=icon]:hidden">
              <div className="flex items-center justify-between mb-2">
-               <span className="text-[10px] font-bold text-muted-foreground uppercase">System CPU</span>
-               <span className="text-[10px] font-mono text-accent">12%</span>
+               <span className="text-[10px] font-bold text-muted-foreground uppercase">Neural Load</span>
+               <span className="text-[10px] font-mono text-accent">Active</span>
              </div>
              <div className="h-1.5 w-full bg-secondary rounded-full overflow-hidden">
-                <div className="h-full bg-accent w-[12%] rounded-full shadow-[0_0_10px_rgba(102,153,255,0.5)]"></div>
+                <div className="h-full bg-accent w-[45%] rounded-full shadow-[0_0_10px_rgba(102,153,255,0.5)]"></div>
              </div>
           </div>
         </SidebarGroup>
