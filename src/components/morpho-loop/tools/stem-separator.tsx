@@ -17,7 +17,8 @@ import {
   CheckCircle2, 
   Waves, 
   Activity,
-  Zap
+  Zap,
+  Layout
 } from "lucide-react";
 import { isolateStems } from "@/ai/flows/isolate-stems";
 import { WaveformViewer } from "../audio/waveform-viewer";
@@ -51,14 +52,14 @@ export function StemSeparator() {
     setIsProcessing(true);
     setProgress(10);
     try {
-      const interval = setInterval(() => setProgress(p => Math.min(p + 5, 95)), 400);
+      const interval = setInterval(() => setProgress(p => Math.min(p + 3, 98)), 500);
       const result = await isolateStems({ audioDataUri: originalUri });
       clearInterval(interval);
       setProgress(100);
       setStems(result);
-      toast({ title: "Isolation Complete", description: "Audio successfully separated into 4 neural stems." });
+      toast({ title: "Neural Isolation Complete", description: "Successfully separated project into 4 high-fidelity stems." });
     } catch (err: any) {
-      toast({ variant: "destructive", title: "Isolation Failed", description: "The neural engine was unable to isolate these stems." });
+      toast({ variant: "destructive", title: "Isolation Failure", description: "The neural engine was unable to architect unique stems." });
     } finally {
       setIsProcessing(false);
     }
@@ -77,9 +78,9 @@ export function StemSeparator() {
         key: stems?.analysis?.key,
         createdAt: serverTimestamp(),
       });
-      toast({ title: "Stem Saved", description: `${type} added to your library.` });
+      toast({ title: "Stem Saved", description: `${type.toUpperCase()} stem committed to Cloud DNA library.` });
     } catch (err: any) {
-      toast({ variant: "destructive", title: "Error", description: "Could not save to library." });
+      toast({ variant: "destructive", title: "Write Error", description: "Could not sync stem to cloud library." });
     }
   };
 
@@ -93,19 +94,16 @@ export function StemSeparator() {
               Neural Stem Lab
             </CardTitle>
             <CardDescription className="text-muted-foreground font-medium">
-              Moises-inspired instrument separation using deep neural networks.
+              High-fidelity instrument separation using professional neural architectures.
             </CardDescription>
           </div>
           {stems && (
-            <div className="flex items-center gap-4">
-              <div className="text-right">
-                <p className="text-[10px] font-bold text-accent uppercase tracking-widest">{stems.analysis.bpm} BPM</p>
-                <p className="text-xs font-black text-foreground">{stems.analysis.key}</p>
-              </div>
-              <div className="flex items-center gap-2 px-6 py-2.5 bg-primary/10 rounded-full border border-primary/20">
-                <CheckCircle2 className="w-5 h-5 text-primary" />
-                <span className="text-xs font-bold text-primary uppercase tracking-widest">ISOLATED</span>
-              </div>
+            <div className="flex items-center gap-6 bg-primary/5 px-6 py-3 rounded-2xl border border-primary/20 animate-pulse">
+               <div className="text-right">
+                  <p className="text-[10px] font-bold text-primary uppercase tracking-widest">{stems.analysis.bpm} BPM</p>
+                  <p className="text-xs font-black text-foreground">{stems.analysis.key}</p>
+               </div>
+               <CheckCircle2 className="w-6 h-6 text-primary" />
             </div>
           )}
         </div>
@@ -116,9 +114,9 @@ export function StemSeparator() {
             <div className="w-16 h-16 rounded-3xl bg-white/5 flex items-center justify-center group-hover:bg-primary/20 transition-all">
               <Upload className="w-8 h-8 text-muted-foreground group-hover:text-primary" />
             </div>
-            <div className="text-center">
-              <p className="text-lg font-bold">Import Audio to Isolate</p>
-              <p className="text-sm text-muted-foreground mt-1">Stems will be extracted with lossless neural logic</p>
+            <div className="text-center px-8">
+              <p className="text-lg font-bold">Import Audio DNA to Isolate</p>
+              <p className="text-sm text-muted-foreground mt-1 max-w-sm">WAV/MP3/M4A. Stems will be extracted with lossless neural logic.</p>
             </div>
             <Input type="file" accept="audio/*" className="absolute inset-0 opacity-0 cursor-pointer" onChange={handleFileChange} />
           </div>
@@ -130,11 +128,11 @@ export function StemSeparator() {
                    <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center">
                       <Music className="w-5 h-5 text-muted-foreground" />
                    </div>
-                   <span className="text-sm font-bold text-foreground uppercase tracking-wider">{fileName}</span>
+                   <span className="text-sm font-black text-foreground uppercase tracking-[0.2em]">{fileName}</span>
                 </div>
-                <Button variant="ghost" size="sm" onClick={() => {setOriginalUri(null); setStems(null);}} className="text-xs font-bold hover:bg-white/5">REPLACE FILE</Button>
+                <Button variant="ghost" size="sm" onClick={() => {setOriginalUri(null); setStems(null);}} className="text-[10px] font-bold tracking-widest uppercase hover:bg-white/5 text-muted-foreground">REPLACE SOURCE</Button>
               </div>
-              <WaveformViewer audioDataUri={originalUri} color="hsl(var(--muted-foreground))" height={80} />
+              <WaveformViewer audioDataUri={originalUri} color="hsl(var(--muted-foreground))" height={100} />
             </div>
 
             {isProcessing && (
@@ -142,7 +140,7 @@ export function StemSeparator() {
                 <div className="flex justify-between text-[11px] font-bold uppercase tracking-[0.3em] text-primary">
                   <span className="flex items-center gap-2">
                     <Sparkles className="w-3 h-3 animate-spin" />
-                    Analyzing Spectral Partial Stems...
+                    EXTRACTING LOSSLESS NEURAL STEMS...
                   </span>
                   <span>{progress}%</span>
                 </div>
@@ -166,24 +164,24 @@ export function StemSeparator() {
                   { id: 'vocals', label: 'Vocals', icon: Mic2, color: 'primary', data: stems.vocals },
                   { id: 'drums', label: 'Drums', icon: Disc, color: 'accent', data: stems.drums },
                   { id: 'bass', label: 'Bass', icon: Activity, color: 'foreground', data: stems.bass },
-                  { id: 'other', label: 'Other', icon: Music, color: 'muted-foreground', data: stems.other },
+                  { id: 'other', label: 'Music', icon: Music, color: 'muted-foreground', data: stems.other },
                 ].map((stem) => (
                   <Card key={stem.id} className="bg-white/5 border-white/5 hover:border-white/20 transition-all group rounded-3xl overflow-hidden shadow-lg hover:-translate-y-1">
                     <CardHeader className="p-6 pb-2">
                       <div className="flex items-center justify-between mb-4">
-                        <div className={cn("p-3 rounded-xl bg-black/40", `text-${stem.color}`)}>
+                        <div className={cn("p-3 rounded-xl bg-black/40", `text-${stem.color === 'foreground' ? 'foreground' : (stem.color === 'primary' ? 'primary' : 'accent')}`)}>
                           <stem.icon className="w-5 h-5" />
                         </div>
                         <Button 
                           variant="ghost" 
                           size="icon" 
-                          className="h-10 w-10 hover:bg-white/10 rounded-full"
+                          className="h-10 w-10 hover:bg-white/10 rounded-full text-muted-foreground hover:text-foreground"
                           onClick={() => saveStem(stem.id, stem.data)}
                         >
                           <Save className="w-5 h-5" />
                         </Button>
                       </div>
-                      <span className="text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">{stem.label}</span>
+                      <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{stem.label}</span>
                     </CardHeader>
                     <CardContent className="p-6 pt-0">
                       <WaveformViewer 

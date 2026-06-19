@@ -3,7 +3,7 @@
 import React, { useState, createContext, useContext } from "react";
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import { MorphoSidebar } from "./morpho-sidebar";
-import { ProductionView } from "./views/production-view";
+import { ProductionLab } from "./production-lab";
 import { MixerView } from "./views/mixer-view";
 import { MasteringView } from "./views/mastering-view";
 import { LibraryView } from "./views/library-view";
@@ -77,7 +77,7 @@ export function MorphoShell() {
           <SidebarInset className="flex flex-col flex-1 overflow-hidden">
             <TopBar />
             <div className="flex-1 overflow-auto px-6 py-8">
-              {activeWindow === "production" && <ProductionView />}
+              {activeWindow === "production" && <ProductionLab />}
               {activeWindow === "mixing" && <MixerView />}
               {activeWindow === "mastering" && <MasteringView />}
               {activeWindow === "library" && <LibraryView />}

@@ -26,7 +26,7 @@ export function AdaptiveRegenerator() {
 
   const handleRegenerate = async () => {
     if (!projectSource) {
-      toast({ variant: "destructive", title: "Source Missing", description: "Upload a song in the Source tab so the AI can learn your style." });
+      toast({ variant: "destructive", title: "Reference Missing", description: "Upload a track in the Source tab so the engine can learn your track DNA." });
       return;
     }
 
@@ -35,7 +35,7 @@ export function AdaptiveRegenerator() {
       const result = await generateLoopVariations({
         loopDescription: `A high-fidelity ${genre} track at ${bpm} BPM with a ${mood} atmosphere.`,
         loopAudioDataUri: projectSource,
-        variationStyleDescription: `Create three unique, professional ${genre} pattern variations that capture the ${mood} energy of the original source.`
+        variationStyleDescription: `Generate three unique, high-fidelity ${genre} mutations that capture the ${mood} energy and Micro-timing of the original reference.`
       });
       
       setVariations(result.variations);
@@ -43,7 +43,7 @@ export function AdaptiveRegenerator() {
       if (user && db) {
         addDoc(collection(db, "users", user.uid, "history"), {
           userId: user.uid,
-          prompt: `Evolution: ${genre}`,
+          prompt: `Evolution Blueprint: ${genre}`,
           resultDescription: result.variations[0].description,
           contextGenre: genre,
           contextMood: mood,
@@ -53,7 +53,7 @@ export function AdaptiveRegenerator() {
 
       toast({ title: "Musical DNA Evolved", description: "Successfully generated 3 unique variations aligned with your track." });
     } catch (err: any) {
-      toast({ variant: "destructive", title: "Evolution Failure", description: "The neural engine was unable to architect unique variations. Retry." });
+      toast({ variant: "destructive", title: "Evolution Failure", description: "The neural engine was unable to architect unique variations. Please retry." });
     } finally {
       setIsProcessing(false);
     }
@@ -68,7 +68,7 @@ export function AdaptiveRegenerator() {
               <Wand2 className="w-8 h-8 text-accent neon-pulse" />
               Evolution Engine
             </CardTitle>
-            <CardDescription className="text-muted-foreground font-medium">Context-aware loop mutation that learns your track's DNA.</CardDescription>
+            <CardDescription className="text-muted-foreground font-medium">Unique, context-aware loop mutation that masters your specific track DNA.</CardDescription>
           </div>
           <Badge variant="outline" className="bg-accent/10 text-accent border-accent/20 text-[10px] uppercase font-bold tracking-widest px-5 py-2 rounded-full">
             ADAPTIVE LEARNING ACTIVE
@@ -78,21 +78,21 @@ export function AdaptiveRegenerator() {
       <CardContent className="p-10 pt-4 space-y-10">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div className="space-y-3">
-            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground ml-1">Genre Blueprint</span>
+            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground ml-1">Genre Spectrum</span>
             <Input 
               value={genre} 
               onChange={(e) => setGenre(e.target.value)} 
               className="bg-white/5 border-white/10 text-sm h-14 rounded-2xl focus:ring-accent/50 transition-all font-bold" 
-              placeholder="e.g. Cyberpunk"
+              placeholder="e.g. Cyber-Jazz"
             />
           </div>
           <div className="space-y-3">
-            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground ml-1">Vibe Filter</span>
+            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground ml-1">Atmospheric Vibe</span>
             <Input 
               value={mood} 
               onChange={(e) => setMood(e.target.value)} 
               className="bg-white/5 border-white/10 text-sm h-14 rounded-2xl focus:ring-accent/50 transition-all font-bold" 
-              placeholder="e.g. Gritty & Vast"
+              placeholder="e.g. Gritty & Expansive"
             />
           </div>
         </div>
@@ -107,7 +107,7 @@ export function AdaptiveRegenerator() {
           ) : (
             <Sparkles className="w-7 h-7 fill-current" />
           )}
-          {isProcessing ? "ARCHITECTING DNA..." : "EXECUTE REGENERATION"}
+          {isProcessing ? "ARCHITECTING UNIQUE DNA..." : "EXECUTE REGENERATION"}
         </Button>
 
         {variations.length > 0 && (
@@ -115,7 +115,7 @@ export function AdaptiveRegenerator() {
             {variations.map((v, i) => (
               <Card key={i} className="bg-white/5 border-white/10 hover:border-accent/40 transition-all group rounded-3xl p-6 shadow-xl hover:-translate-y-1">
                 <div className="flex justify-between items-start mb-6">
-                  <Badge variant="outline" className="text-[10px] font-black bg-accent/10 border-accent/20 text-accent tracking-widest px-3">DNA_VAR_{i + 1}</Badge>
+                  <Badge variant="outline" className="text-[10px] font-black bg-accent/10 border-accent/20 text-accent tracking-widest px-3">VAR_{i + 1}</Badge>
                   <Button variant="ghost" size="icon" className="h-10 w-10 opacity-0 group-hover:opacity-100 transition-all rounded-full hover:bg-accent/20 text-accent">
                     <Save className="w-5 h-5" />
                   </Button>
@@ -138,8 +138,8 @@ export function AdaptiveRegenerator() {
               <History className="w-8 h-8" />
             </div>
             <div className="space-y-1">
-               <p className="text-base font-black text-destructive tracking-tight uppercase">Reference Source Required</p>
-               <p className="text-xs text-muted-foreground leading-snug">Please import a project file in the Source tab. The Evolution Engine uses your track as a seed for all generations.</p>
+               <p className="text-base font-black text-destructive tracking-tight uppercase">Reference DNA Required</p>
+               <p className="text-xs text-muted-foreground leading-snug">The Evolution Engine requires an uploaded track to seed its learning model. Please import a source track first.</p>
             </div>
           </div>
         )}
