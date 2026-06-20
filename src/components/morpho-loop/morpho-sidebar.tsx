@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from "react";
@@ -16,11 +17,11 @@ import {
   Zap, 
   Library, 
   Sparkles,
-  Layers,
-  Wand2
+  LayoutGrid,
+  Activity
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { WorkstationWindow } from "./morpho-shell";
+import { WorkstationWindow, useWorkstation } from "./morpho-shell";
 
 interface MorphoSidebarProps {
   activeWindow: WorkstationWindow;
@@ -28,8 +29,11 @@ interface MorphoSidebarProps {
 }
 
 export function MorphoSidebar({ activeWindow, setActiveWindow }: MorphoSidebarProps) {
+  const { isRecording } = useWorkstation();
+
   const windows = [
     { id: "production", label: "Create", icon: Music, description: "Neural Workstation" },
+    { id: "performance", label: "Perform", icon: LayoutGrid, description: "Freestyle MPC" },
     { id: "mixing", label: "Mix", icon: SlidersHorizontal, description: "Precision Levels" },
     { id: "mastering", label: "Master", icon: Zap, description: "Final Polish" },
   ];
@@ -45,7 +49,7 @@ export function MorphoSidebar({ activeWindow, setActiveWindow }: MorphoSidebarPr
             <span className="font-headline font-bold text-lg tracking-tighter leading-none">
               MORPHO<span className="text-primary">LOOP</span>
             </span>
-            <span className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold">Neural Engine v2</span>
+            <span className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold">Neural Engine v7.5</span>
           </div>
         </div>
       </SidebarHeader>
@@ -62,7 +66,8 @@ export function MorphoSidebar({ activeWindow, setActiveWindow }: MorphoSidebarPr
                     "h-14 transition-all duration-300 rounded-xl border border-transparent px-4",
                     activeWindow === win.id 
                       ? "bg-primary/10 text-primary border-primary/20 shadow-lg" 
-                      : "hover:bg-white/5"
+                      : "hover:bg-white/5",
+                    win.id === "performance" && isRecording && "border-destructive/40 bg-destructive/5"
                   )}
                 >
                   <win.icon className={cn("w-5 h-5", activeWindow === win.id && "animate-pulse")} />
@@ -82,27 +87,34 @@ export function MorphoSidebar({ activeWindow, setActiveWindow }: MorphoSidebarPr
               <SidebarMenuButton 
                 onClick={() => setActiveWindow("library")}
                 isActive={activeWindow === "library"}
-                tooltip="Cloud Library"
+                tooltip="Samples Input"
                 className={cn(
-                  "h-12 rounded-xl transition-all",
-                  activeWindow === "library" && "bg-accent/10 text-accent border border-accent/20"
+                  "h-12 rounded-xl transition-all border border-transparent",
+                  activeWindow === "library" && "bg-accent/10 text-accent border-accent/20 shadow-glow-accent"
                 )}
               >
                 <Library className="w-5 h-5" />
-                <span className="font-bold text-sm group-data-[collapsible=icon]:hidden">Cloud DNA Library</span>
+                <span className="font-bold text-sm group-data-[collapsible=icon]:hidden">DNA Inventory</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarGroup>
 
         <SidebarGroup className="mt-auto">
-          <div className="px-4 py-4 bg-white/5 rounded-2xl border border-white/5 group-data-[collapsible=icon]:hidden">
-             <div className="flex items-center justify-between mb-2">
-               <span className="text-[10px] font-bold text-muted-foreground uppercase">Neural Load</span>
-               <span className="text-[10px] font-mono text-accent">Active</span>
+          <div className="px-4 py-4 bg-white/5 rounded-2xl border border-white/5 group-data-[collapsible=icon]:hidden space-y-4">
+             <div className="space-y-2">
+               <div className="flex items-center justify-between">
+                 <span className="text-[10px] font-bold text-muted-foreground uppercase">Neural Load</span>
+                 <span className="text-[10px] font-mono text-accent">Active</span>
+               </div>
+               <div className="h-1.5 w-full bg-secondary rounded-full overflow-hidden">
+                  <div className="h-full bg-accent w-[45%] rounded-full shadow-[0_0_10px_rgba(102,153,255,0.5)]"></div>
+               </div>
              </div>
-             <div className="h-1.5 w-full bg-secondary rounded-full overflow-hidden">
-                <div className="h-full bg-accent w-[45%] rounded-full shadow-[0_0_10px_rgba(102,153,255,0.5)]"></div>
+             
+             <div className="flex items-center gap-3">
+                <Activity className="w-4 h-4 text-primary animate-pulse" />
+                <span className="text-[10px] font-black uppercase text-primary tracking-widest">Studio Sync</span>
              </div>
           </div>
         </SidebarGroup>

@@ -1,16 +1,18 @@
+
 "use client";
 
 import React, { useState, createContext, useContext } from "react";
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import { MorphoSidebar } from "./morpho-sidebar";
 import { ProductionLab } from "./production-lab";
+import { PerformanceView } from "./views/performance-view";
 import { MixerView } from "./views/mixer-view";
 import { MasteringView } from "./views/mastering-view";
 import { LibraryView } from "./views/library-view";
 import { TopBar } from "./top-bar";
 import { FirebaseErrorListener } from "@/components/FirebaseErrorListener";
 
-export type WorkstationWindow = "production" | "mixing" | "mastering" | "library";
+export type WorkstationWindow = "production" | "performance" | "mixing" | "mastering" | "library";
 
 interface RecordedNote {
   padId: number;
@@ -21,6 +23,8 @@ interface RecordedNote {
 interface WorkstationContextType {
   bpm: number;
   setBpm: (bpm: number) => void;
+  targetKey: string;
+  setTargetKey: (key: string) => void;
   isPlaying: boolean;
   setIsPlaying: (playing: boolean) => void;
   isRecording: boolean;
@@ -45,7 +49,8 @@ export function useWorkstation() {
 
 export function MorphoShell() {
   const [activeWindow, setActiveWindow] = useState<WorkstationWindow>("production");
-  const [bpm, setBpm] = useState(128);
+  const [bpm, setBpm] = useState(124);
+  const [targetKey, setTargetKey] = useState("Am");
   const [isPlaying, setIsPlaying] = useState(false);
   const [isRecording, setIsRecording] = useState(false);
   const [selectedSample, setSelectedSample] = useState<any | null>(null);
@@ -55,6 +60,8 @@ export function MorphoShell() {
   const value = {
     bpm,
     setBpm,
+    targetKey,
+    setTargetKey,
     isPlaying,
     setIsPlaying,
     isRecording,
@@ -78,6 +85,7 @@ export function MorphoShell() {
             <TopBar />
             <div className="flex-1 overflow-auto px-6 py-8">
               {activeWindow === "production" && <ProductionLab />}
+              {activeWindow === "performance" && <PerformanceView />}
               {activeWindow === "mixing" && <MixerView />}
               {activeWindow === "mastering" && <MasteringView />}
               {activeWindow === "library" && <LibraryView />}

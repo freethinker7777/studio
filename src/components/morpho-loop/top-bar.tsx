@@ -1,13 +1,21 @@
+
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Play, Square, FastForward, Rewind, Circle, Settings, Bell, Timer } from "lucide-react";
+import { Play, Square, FastForward, Rewind, Circle, Settings, Bell, Timer, Music2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useWorkstation } from "./morpho-shell";
+import { 
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 export function TopBar() {
-  const { bpm, setBpm, isPlaying, setIsPlaying, isRecording, setIsRecording } = useWorkstation();
+  const { bpm, setBpm, targetKey, setTargetKey, isPlaying, setIsPlaying, isRecording, setIsRecording } = useWorkstation();
   const [countdown, setCountdown] = useState<number | null>(null);
   const [time, setTime] = useState("00:00:00");
 
@@ -40,7 +48,7 @@ export function TopBar() {
           setIsPlaying(true);
           return null;
         });
-      }, 500); // Fast countdown for tempo
+      }, 500);
     } else {
       setIsRecording(false);
       setIsPlaying(false);
@@ -48,78 +56,93 @@ export function TopBar() {
   };
 
   return (
-    <header className="h-16 border-b border-white/5 flex items-center justify-between px-6 bg-card/30 backdrop-blur-md z-50">
-      <div className="flex items-center gap-6">
-        <div className="flex items-center gap-1 bg-background/50 border border-white/5 rounded-md p-1">
-          <Button variant="ghost" size="icon" className="h-8 w-8 hover:text-primary">
-            <Rewind className="w-4 h-4" />
+    <header className="h-20 border-b border-white/5 flex items-center justify-between px-8 bg-card/30 backdrop-blur-xl z-50">
+      <div className="flex items-center gap-10">
+        <div className="flex items-center gap-2 bg-background/50 border border-white/5 rounded-2xl p-1.5 shadow-inner">
+          <Button variant="ghost" size="icon" className="h-10 w-10 hover:text-primary rounded-xl">
+            <Rewind className="w-5 h-5" />
           </Button>
           <Button 
             variant="ghost" 
             size="icon" 
-            className={`h-8 w-8 ${isPlaying ? 'text-primary' : 'hover:text-primary'}`}
+            className={`h-12 w-12 rounded-xl shadow-2xl transition-all ${isPlaying ? 'bg-primary text-primary-foreground shadow-glow-primary' : 'hover:text-primary'}`}
             onClick={() => {
               setIsPlaying(!isPlaying);
               if (isRecording) setIsRecording(false);
             }}
           >
-            {isPlaying ? <Square className="w-4 h-4 fill-current" /> : <Play className="w-4 h-4 fill-current" />}
+            {isPlaying ? <Square className="w-6 h-6 fill-current" /> : <Play className="w-6 h-6 fill-current ml-1" />}
           </Button>
-          <Button variant="ghost" size="icon" className="h-8 w-8 hover:text-primary">
-            <FastForward className="w-4 h-4" />
+          <Button variant="ghost" size="icon" className="h-10 w-10 hover:text-primary rounded-xl">
+            <FastForward className="w-5 h-5" />
           </Button>
+          <div className="w-px h-8 bg-white/10 mx-2" />
           <Button 
             variant="ghost" 
             size="icon" 
-            className={`h-8 w-8 ${isRecording ? 'text-destructive animate-pulse' : 'hover:text-destructive'}`}
+            className={`h-10 w-10 rounded-xl transition-all ${isRecording ? 'text-destructive bg-destructive/10 animate-pulse' : 'hover:text-destructive'}`}
             onClick={handleRecord}
           >
-            <Circle className={`w-4 h-4 ${isRecording ? 'fill-destructive' : ''}`} />
+            <Circle className={`w-5 h-5 ${isRecording ? 'fill-destructive' : ''}`} />
           </Button>
         </div>
 
         {countdown !== null && (
-          <div className="flex items-center gap-2 px-3 py-1 bg-primary/20 border border-primary/40 rounded-full animate-bounce">
-            <Timer className="w-3 h-3 text-primary" />
-            <span className="text-xs font-bold text-primary font-mono uppercase tracking-tighter">COUNT-IN: {countdown}</span>
+          <div className="flex items-center gap-4 px-6 py-2 bg-primary/20 border border-primary/40 rounded-full animate-bounce">
+            <Timer className="w-5 h-5 text-primary" />
+            <span className="text-[12px] font-black text-primary font-mono uppercase tracking-[0.2em]">COUNT-IN: {countdown}</span>
           </div>
         )}
 
-        <div className="flex items-center gap-4 bg-background/50 border border-white/5 rounded-md px-4 h-10">
+        <div className="flex items-center gap-8 bg-background/50 border border-white/5 rounded-2xl px-6 h-14 shadow-inner">
           <div className="flex flex-col items-center">
-            <span className="text-[10px] text-muted-foreground uppercase font-bold leading-none mb-1">Tempo</span>
+            <span className="text-[9px] text-muted-foreground uppercase font-black tracking-widest leading-none mb-1">Tempo</span>
             <input 
               type="number" 
               value={bpm} 
               onChange={(e) => setBpm(Number(e.target.value))}
-              className="bg-transparent text-primary font-mono text-sm font-bold w-12 text-center outline-none focus:ring-0"
+              className="bg-transparent text-primary font-mono text-lg font-black w-14 text-center outline-none focus:ring-0"
             />
           </div>
-          <div className="w-px h-6 bg-white/10" />
-          <div className="flex flex-col items-center">
-            <span className="text-[10px] text-muted-foreground uppercase font-bold leading-none mb-1">Position</span>
-            <span className="text-accent font-mono text-sm font-bold">{time}</span>
-          </div>
-          <div className="w-px h-6 bg-white/10" />
+          <div className="w-px h-10 bg-white/10" />
           <div className="flex flex-col items-center min-w-[60px]">
-            <span className="text-[10px] text-muted-foreground uppercase font-bold leading-none mb-1">Sync</span>
-            <span className="text-foreground font-mono text-sm font-bold">INTERNAL</span>
+            <span className="text-[9px] text-muted-foreground uppercase font-black tracking-widest leading-none mb-1">Key</span>
+            <Select value={targetKey} onValueChange={setTargetKey}>
+              <SelectTrigger className="bg-transparent border-none p-0 h-auto text-accent font-mono text-lg font-black focus:ring-0 focus:ring-offset-0 shadow-none uppercase">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent className="bg-card/90 backdrop-blur-xl border-white/10">
+                {["C", "Cm", "Db", "D", "Dm", "Eb", "E", "Em", "F", "Fm", "Gb", "G", "Gm", "Ab", "A", "Am", "Bb", "B"].map(k => (
+                  <SelectItem key={k} value={k} className="font-mono font-bold uppercase">{k}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="w-px h-10 bg-white/10" />
+          <div className="flex flex-col items-center min-w-[80px]">
+            <span className="text-[9px] text-muted-foreground uppercase font-black tracking-widest leading-none mb-1">Position</span>
+            <span className="text-foreground font-mono text-lg font-black tracking-tight">{time}</span>
           </div>
         </div>
       </div>
 
-      <div className="flex items-center gap-4">
-        <div className="hidden md:flex flex-col items-end mr-2">
-          <span className="text-xs font-headline font-medium">Session: Freestyle_Rec_01</span>
-          <Badge variant="outline" className="text-[10px] text-primary border-primary/20 bg-primary/5 py-0">Sync: Cloud HD</Badge>
+      <div className="flex items-center gap-6">
+        <div className="hidden md:flex flex-col items-end mr-4">
+          <div className="flex items-center gap-2">
+             <Music2 className="w-4 h-4 text-primary" />
+             <span className="text-xs font-headline font-bold uppercase tracking-tight">Active Session: Neural_Rec_01</span>
+          </div>
+          <Badge variant="outline" className="text-[9px] text-primary border-primary/20 bg-primary/5 py-0 font-black tracking-widest mt-1">LATENCY: 0.14MS</Badge>
         </div>
-        <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-foreground">
-          <Bell className="w-5 h-5" />
+        <Button variant="ghost" size="icon" className="h-12 w-12 rounded-xl text-muted-foreground hover:text-foreground hover:bg-white/5 transition-all">
+          <Bell className="w-6 h-6" />
         </Button>
-        <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-foreground">
-          <Settings className="w-5 h-5" />
+        <Button variant="ghost" size="icon" className="h-12 w-12 rounded-xl text-muted-foreground hover:text-foreground hover:bg-white/5 transition-all">
+          <Settings className="w-6 h-6" />
         </Button>
-        <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-primary to-accent border border-white/10 shadow-[0_0_10px_rgba(140,102,255,0.3)]" />
+        <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-primary to-accent border border-white/10 shadow-[0_0_20px_rgba(140,102,255,0.4)] p-0.5">
+           <div className="w-full h-full rounded-[0.8rem] bg-background flex items-center justify-center font-black text-xs">ML</div>
+        </div>
       </div>
     </header>
   );
