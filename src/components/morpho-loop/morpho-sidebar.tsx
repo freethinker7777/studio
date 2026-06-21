@@ -18,7 +18,8 @@ import {
   Library, 
   Sparkles,
   LayoutGrid,
-  Activity
+  Activity,
+  Wand2
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { WorkstationWindow, useWorkstation } from "./morpho-shell";
@@ -29,13 +30,13 @@ interface MorphoSidebarProps {
 }
 
 export function MorphoSidebar({ activeWindow, setActiveWindow }: MorphoSidebarProps) {
-  const { isRecording } = useWorkstation();
+  const { isRecording, effortlessMode } = useWorkstation();
 
   const windows = [
-    { id: "production", label: "Create", icon: Music, description: "Build & Edit Sounds" },
-    { id: "performance", label: "Play Live", icon: LayoutGrid, description: "Freestyle MPC Pads" },
-    { id: "mixing", label: "Volume & Levels", icon: SlidersHorizontal, description: "Balance Your Mix" },
-    { id: "mastering", label: "Final Polish", icon: Zap, description: "Pro Master Finish" },
+    { id: "production", label: "Create", icon: Wand2, description: "AI Tools & Generators" },
+    { id: "performance", label: "Play", icon: LayoutGrid, description: "Freestyle MPC Pads" },
+    { id: "mixing", label: "Mix", icon: SlidersHorizontal, description: "Balance & Clean Sound" },
+    { id: "mastering", label: "Finish", icon: Zap, description: "Final Pro Polish" },
   ];
 
   return (
@@ -46,10 +47,10 @@ export function MorphoSidebar({ activeWindow, setActiveWindow }: MorphoSidebarPr
             <Sparkles className="text-primary-foreground w-6 h-6" />
           </div>
           <div className="flex flex-col group-data-[collapsible=icon]:hidden">
-            <span className="font-headline font-bold text-lg tracking-tighter leading-none">
+            <span className="font-headline font-bold text-lg tracking-tighter leading-none uppercase italic">
               MORPHO<span className="text-primary">LOOP</span>
             </span>
-            <span className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold">AI Music Workstation</span>
+            <span className="text-[10px] uppercase tracking-widest text-muted-foreground font-black">Pro AI Studio</span>
           </div>
         </div>
       </SidebarHeader>
@@ -72,7 +73,7 @@ export function MorphoSidebar({ activeWindow, setActiveWindow }: MorphoSidebarPr
                 >
                   <win.icon className={cn("w-5 h-5", activeWindow === win.id && "animate-pulse")} />
                   <div className="flex flex-col group-data-[collapsible=icon]:hidden">
-                    <span className="font-bold text-sm">{win.label}</span>
+                    <span className="font-black text-sm uppercase tracking-tight">{win.label}</span>
                     <span className="text-[10px] text-muted-foreground leading-none">{win.description}</span>
                   </div>
                 </SidebarMenuButton>
@@ -94,7 +95,7 @@ export function MorphoSidebar({ activeWindow, setActiveWindow }: MorphoSidebarPr
                 )}
               >
                 <Library className="w-5 h-5" />
-                <span className="font-bold text-sm group-data-[collapsible=icon]:hidden">My Sound Collection</span>
+                <span className="font-black text-sm uppercase group-data-[collapsible=icon]:hidden">My Collection</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
@@ -104,17 +105,19 @@ export function MorphoSidebar({ activeWindow, setActiveWindow }: MorphoSidebarPr
           <div className="px-4 py-4 bg-white/5 rounded-2xl border border-white/5 group-data-[collapsible=icon]:hidden space-y-4">
              <div className="space-y-2">
                <div className="flex items-center justify-between">
-                 <span className="text-[10px] font-bold text-muted-foreground uppercase">AI Readiness</span>
-                 <span className="text-[10px] font-mono text-accent">Connected</span>
+                 <span className="text-[10px] font-black text-muted-foreground uppercase">AI Effortless Mode</span>
+                 <span className={cn("text-[10px] font-mono font-bold", effortlessMode ? "text-accent" : "text-muted-foreground")}>
+                   {effortlessMode ? "ACTIVE" : "OFF"}
+                 </span>
                </div>
                <div className="h-1.5 w-full bg-secondary rounded-full overflow-hidden">
-                  <div className="h-full bg-accent w-[65%] rounded-full shadow-[0_0_10px_rgba(102,153,255,0.5)]"></div>
+                  <div className={cn("h-full transition-all duration-1000 rounded-full shadow-[0_0_10px_rgba(102,153,255,0.5)]", effortlessMode ? "bg-accent w-full" : "bg-white/10 w-0")}></div>
                </div>
              </div>
              
              <div className="flex items-center gap-3">
                 <Activity className="w-4 h-4 text-primary animate-pulse" />
-                <span className="text-[10px] font-black uppercase text-primary tracking-widest">Studio Sync Online</span>
+                <span className="text-[10px] font-black uppercase text-primary tracking-widest">Neural Engine Sync</span>
              </div>
           </div>
         </SidebarGroup>

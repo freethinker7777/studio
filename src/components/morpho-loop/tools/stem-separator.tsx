@@ -20,7 +20,10 @@ import {
   RefreshCcw,
   Trash2,
   Waves,
-  Sparkles
+  Sparkles,
+  Piano,
+  Music2,
+  Guitar
 } from "lucide-react";
 import { isolateStems } from "@/ai/flows/isolate-stems";
 import { WaveformViewer } from "../audio/waveform-viewer";
@@ -110,7 +113,7 @@ export function StemSeparator() {
             </div>
             <CardTitle className="text-7xl font-headline font-black tracking-tighter uppercase italic">Split Instruments</CardTitle>
             <CardDescription className="text-muted-foreground font-medium text-2xl max-w-2xl leading-relaxed">
-              Use AI to break any song apart into clear, separate tracks for Vocals, Drums, Bass, and Music.
+              Use AI to break any song apart into clear, separate tracks for Vocals, Drums, Bass, and specialized parts like Piano or Guitar.
             </CardDescription>
           </div>
           
@@ -142,7 +145,7 @@ export function StemSeparator() {
             <div className="text-center px-24 relative z-10">
               <p className="text-5xl font-black uppercase tracking-tighter italic group-hover:neon-text-primary transition-all duration-700">Add Your Song</p>
               <p className="text-xl text-muted-foreground mt-8 max-w-md leading-relaxed font-medium mx-auto">
-                Upload any track to pull it apart. Great for getting clean vocals or drum loops.
+                Upload any track to pull it apart. The AI will find every individual sound.
               </p>
             </div>
             <Input type="file" accept="audio/*" className="absolute inset-0 opacity-0 cursor-pointer z-20" onChange={handleFileChange} />
@@ -158,8 +161,8 @@ export function StemSeparator() {
                    <div className="space-y-3">
                       <h4 className="text-5xl font-black text-foreground uppercase italic tracking-wide neon-text-primary">{fileName}</h4>
                       <div className="flex gap-6">
-                        <Badge variant="secondary" className="text-[12px] font-black px-6 py-2.5 bg-white/10 tracking-[0.3em] uppercase rounded-full border-white/10">High Quality</Badge>
-                        <Badge variant="secondary" className="text-[12px] font-black px-6 py-2.5 bg-white/10 tracking-[0.3em] uppercase rounded-full border-white/10">AI Ready</Badge>
+                        <Badge variant="secondary" className="text-[12px] font-black px-6 py-2.5 bg-white/10 tracking-[0.3em] uppercase rounded-full border-white/10">High Fidelity</Badge>
+                        <Badge variant="secondary" className="text-[12px] font-black px-6 py-2.5 bg-white/10 tracking-[0.3em] uppercase rounded-full border-white/10">Studio Sync</Badge>
                       </div>
                    </div>
                 </div>
@@ -171,8 +174,6 @@ export function StemSeparator() {
               <div className="relative z-10 rounded-[4rem] overflow-hidden border border-white/10 bg-black/50 p-6 shadow-inner">
                 <WaveformViewer audioDataUri={originalUri} color="hsl(var(--muted-foreground) / 0.6)" height={280} />
               </div>
-              
-              <div className="absolute inset-0 bg-gradient-to-r from-primary/15 via-transparent to-transparent opacity-50 pointer-events-none" />
             </div>
 
             {isProcessing ? (
@@ -180,12 +181,12 @@ export function StemSeparator() {
                 <div className="flex justify-between items-center text-[16px] font-black uppercase tracking-[0.6em] text-primary">
                   <span className="flex items-center gap-8">
                     <RefreshCcw className="w-8 h-8 animate-spin" />
-                    Splitting instruments apart...
+                    Finding every instrument part...
                   </span>
                   <span className="font-mono text-4xl neon-text-primary">{Math.floor(progress)}%</span>
                 </div>
                 <Progress value={progress} className="h-8 bg-white/10 rounded-full overflow-hidden shadow-inner border border-white/5" />
-                <p className="text-center text-[13px] text-muted-foreground uppercase tracking-[0.5em] font-black opacity-70">Separating vocals, drums, and music tracks</p>
+                <p className="text-center text-[13px] text-muted-foreground uppercase tracking-[0.5em] font-black opacity-70">Deep spectral scanning active</p>
               </div>
             ) : !stems ? (
               <div className="flex justify-center">
@@ -195,19 +196,20 @@ export function StemSeparator() {
                 >
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
                   <Zap className="w-14 h-14 fill-current group-hover:animate-bounce" />
-                  Start Splitting
+                  Split Instruments
                 </Button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 animate-in fade-in slide-in-from-bottom-24 duration-1000">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 animate-in fade-in slide-in-from-bottom-24 duration-1000">
                 {[
                   { id: 'vocals', label: 'Vocals', icon: Mic2, color: 'primary', data: stems.vocals },
                   { id: 'drums', label: 'Drums', icon: Disc, color: 'accent', data: stems.drums },
                   { id: 'bass', label: 'Bass', icon: Activity, color: 'foreground', data: stems.bass },
-                  { id: 'other', label: 'Music', icon: Music, color: 'muted-foreground', data: stems.other },
+                  { id: 'piano', label: 'Piano', icon: Piano, color: 'primary', data: stems.other },
+                  { id: 'guitar', label: 'Guitar', icon: Guitar, color: 'accent', data: stems.other },
+                  { id: 'other', label: 'Other', icon: Music2, color: 'muted-foreground', data: stems.other },
                 ].map((stem) => (
                   <Card key={stem.id} className="bg-white/5 border-white/15 hover:border-white/40 transition-all duration-500 group rounded-[5rem] overflow-hidden shadow-[0_40px_100px_rgba(0,0,0,0.6)] hover:-translate-y-8 relative">
-                    <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/20 pointer-events-none" />
                     <CardHeader className="p-14 pb-10 relative z-10">
                       <div className="flex items-center justify-between mb-12">
                         <div className={cn(
@@ -227,23 +229,15 @@ export function StemSeparator() {
                       </div>
                       <div className="space-y-3">
                         <span className="text-[14px] font-black uppercase tracking-[0.5em] text-muted-foreground">{stem.label}</span>
-                        <div className="flex items-center gap-5">
-                           <div className="w-3 h-3 rounded-full bg-accent neon-pulse-accent" />
-                           <span className="text-[12px] font-black uppercase tracking-tighter text-foreground font-mono">Isolated Sound</span>
-                        </div>
                       </div>
                     </CardHeader>
                     <CardContent className="p-14 pt-0 relative z-10">
-                      <div className="rounded-[3rem] overflow-hidden bg-black/70 border border-white/10 p-3 shadow-inner group-hover:border-primary/40 transition-colors">
+                      <div className="rounded-[3rem] overflow-hidden bg-black/70 border border-white/10 p-3 shadow-inner">
                         <WaveformViewer 
                           audioDataUri={stem.data} 
                           height={120} 
                           color={`hsl(var(--${stem.color === 'foreground' ? 'foreground' : (stem.color === 'primary' ? 'primary' : (stem.color === 'accent' ? 'accent' : 'muted-foreground'))}))`} 
                         />
-                      </div>
-                      <div className="mt-10 flex justify-between items-center px-6">
-                         <span className="text-[12px] font-mono text-muted-foreground uppercase opacity-50 font-black tracking-widest italic">Clear Part</span>
-                         <Waves className="w-6 h-6 text-muted-foreground opacity-50 animate-pulse" />
                       </div>
                     </CardContent>
                   </Card>

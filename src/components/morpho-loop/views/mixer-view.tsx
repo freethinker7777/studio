@@ -5,7 +5,8 @@ import React, { useState, useEffect } from "react";
 import { Card } from "@/components/ui/card";
 import { Slider } from "@/components/ui/slider";
 import { Button } from "@/components/ui/button";
-import { Radio, ArrowRightLeft, Volume2, Waves } from "lucide-react";
+import { Switch } from "@/components/ui/switch";
+import { Radio, ArrowRightLeft, Volume2, Waves, Sparkles, Zap, Activity } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useWorkstation } from "../morpho-shell";
 
@@ -14,14 +15,14 @@ const tracks = [
   { id: 2, name: "SNARE_01", type: "drum", color: "primary" },
   { id: 3, name: "PERC LOOP", type: "perc", color: "accent" },
   { id: 4, name: "SUB BASS", type: "bass", color: "foreground" },
-  { id: 5, name: "SYNTH PAD", type: "synth", color: "primary" },
-  { id: 6, name: "LEAD VOCAL", type: "vocal", color: "accent" },
-  { id: 7, name: "BACKING VOX", type: "vocal", color: "accent" },
+  { id: 5, name: "PIANO", type: "synth", color: "primary" },
+  { id: 6, name: "VOCALS", type: "vocal", color: "accent" },
+  { id: 7, name: "GUITAR", type: "vocal", color: "accent" },
   { id: 8, name: "MASTER", type: "master", color: "foreground" },
 ];
 
 export function MixerView() {
-  const { isPlaying } = useWorkstation();
+  const { isPlaying, effortlessMode, setEffortlessMode } = useWorkstation();
   const [volumes, setVolumes] = useState<Record<number, number>>(
     tracks.reduce((acc, t) => ({ ...acc, [t.id]: t.type === 'master' ? 100 : 80 }), {})
   );
@@ -37,7 +38,7 @@ export function MixerView() {
         setMeterLevels(prev => {
           const next = { ...prev };
           tracks.forEach(t => {
-            const base = volumes[t.id];
+            const base = effortlessMode ? 75 + Math.random() * 10 : volumes[t.id];
             next[t.id] = base * 0.6 + Math.random() * (base * 0.4);
           });
           return next;
@@ -47,39 +48,50 @@ export function MixerView() {
       setMeterLevels(tracks.reduce((acc, t) => ({ ...acc, [t.id]: 0 }), {}));
     }
     return () => clearInterval(interval);
-  }, [isPlaying, volumes]);
+  }, [isPlaying, volumes, effortlessMode]);
 
   return (
-    <div className="flex flex-col gap-6 h-full animate-in slide-in-from-bottom-8 duration-500">
-      <div className="flex items-center justify-between">
-        <div>
-          <h2 className="text-3xl font-headline font-bold">Studio Mixer HD</h2>
-          <p className="text-muted-foreground">32-bit floating point precision routing and hardware logic</p>
+    <div className="flex flex-col gap-10 h-full animate-in slide-in-from-bottom-8 duration-500">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 py-10 border-b border-white/10">
+        <div className="space-y-4">
+          <div className="flex items-center gap-4">
+             <div className="w-3.5 h-3.5 rounded-full bg-primary neon-pulse" />
+             <span className="text-[12px] font-black uppercase tracking-[0.6em] text-primary">Studio Console 32-Bit</span>
+          </div>
+          <h2 className="text-8xl font-headline font-black tracking-tighter uppercase italic leading-none">
+            Mixer<span className="text-accent neon-text-accent">Studio</span>
+          </h2>
+          <p className="text-muted-foreground text-2xl font-medium tracking-tight">
+            Professional balance and clearing. Use AI Effortless Mode for automatic pro-level sound.
+          </p>
         </div>
-        <div className="flex gap-2">
-          <Button variant="outline" className="gap-2 border-white/10 hover:bg-white/5">
-            <Radio className="w-4 h-4 text-primary" /> 
-            <span className="text-xs font-bold uppercase">VST Rack</span>
-          </Button>
-          <Button variant="outline" className="gap-2 border-white/10 hover:bg-white/5">
-            <ArrowRightLeft className="w-4 h-4 text-accent" /> 
-            <span className="text-xs font-bold uppercase">Routing Matrix</span>
-          </Button>
+        
+        <div className="flex items-center gap-8 bg-black/60 p-8 rounded-[3.5rem] border border-white/15 shadow-2xl">
+           <div className="flex flex-col text-right">
+              <span className="text-[11px] font-black text-muted-foreground uppercase tracking-[0.3em] mb-1">AI Magic Clean</span>
+              <span className={cn("text-2xl font-black uppercase italic tracking-tight", effortlessMode ? "text-accent neon-text-accent" : "text-muted-foreground")}>
+                {effortlessMode ? "Effortless Active" : "Manual Mode"}
+              </span>
+           </div>
+           <Switch 
+              checked={effortlessMode} 
+              onCheckedChange={setEffortlessMode}
+              className="scale-150 data-[state=checked]:bg-accent"
+           />
         </div>
       </div>
 
-      <Card className="glass-panel p-1 bg-card/40 flex overflow-x-auto min-h-[550px] shadow-2xl border-white/5 custom-scrollbar">
+      <Card className="glass-panel p-2 bg-card/40 flex overflow-x-auto min-h-[650px] shadow-3xl border-white/5 custom-scrollbar rounded-[4rem]">
         {tracks.map((track) => (
           <div 
             key={track.id} 
             className={cn(
-              "w-32 flex flex-col border-r border-white/5 transition-all duration-300",
-              track.type === 'master' ? "bg-white/5 border-l border-white/10 w-44 shadow-[inset_0_0_50px_rgba(255,255,255,0.02)]" : "hover:bg-white/5"
+              "w-40 flex flex-col border-r border-white/5 transition-all duration-300",
+              track.type === 'master' ? "bg-white/5 border-l border-white/10 w-56 shadow-[inset_0_0_50px_rgba(255,255,255,0.02)]" : "hover:bg-white/5"
             )}
           >
-            {/* Professional Metering Section */}
-            <div className="flex-1 flex gap-1.5 p-3 px-8 pb-4">
-              {/* Left Channel */}
+            {/* Pro Metering */}
+            <div className="flex-1 flex gap-2 p-6 px-12 pb-8">
               <div className="flex-1 bg-black/40 rounded-sm overflow-hidden flex flex-col justify-end p-0.5 border border-white/5">
                 <div 
                   className={cn(
@@ -89,7 +101,6 @@ export function MixerView() {
                   style={{ height: `${meterLevels[track.id]}%` }} 
                 />
               </div>
-              {/* Right Channel */}
               <div className="flex-1 bg-black/40 rounded-sm overflow-hidden flex flex-col justify-end p-0.5 border border-white/5 opacity-80">
                 <div 
                    className={cn(
@@ -101,44 +112,43 @@ export function MixerView() {
               </div>
             </div>
 
-            {/* Fader Section */}
-            <div className="h-72 flex flex-col items-center justify-center p-4 py-8 bg-black/20 relative">
-              <div className="absolute inset-y-8 left-1/2 -translate-x-1/2 w-0.5 bg-white/5" />
+            {/* Fader */}
+            <div className="h-80 flex flex-col items-center justify-center p-4 py-12 bg-black/20 relative">
+              <div className="absolute inset-y-12 left-1/2 -translate-x-1/2 w-px bg-white/10" />
               <Slider 
                 orientation="vertical" 
-                defaultValue={[volumes[track.id]]} 
+                value={[volumes[track.id]]} 
                 max={100} 
                 step={0.5}
+                disabled={effortlessMode && track.type !== 'master'}
                 className="h-full z-10"
                 onValueChange={(val) => setVolumes({...volumes, [track.id]: val[0]})}
               />
-              <div className="mt-4 text-[10px] font-mono font-bold text-muted-foreground uppercase">
+              <div className="mt-6 text-[11px] font-mono font-black text-muted-foreground uppercase">
                 {volumes[track.id] > 0 ? `-${(100 - volumes[track.id]).toFixed(1)} dB` : '-inf'}
               </div>
             </div>
 
-            {/* Console Controls */}
-            <div className="p-4 border-t border-white/5 space-y-3 bg-secondary/10">
-              <div className="grid grid-cols-2 gap-2">
-                <Button variant="secondary" size="sm" className="h-7 text-[10px] font-bold border border-white/5 hover:bg-destructive/20 hover:text-destructive transition-colors">MUTE</Button>
-                <Button variant="secondary" size="sm" className="h-7 text-[10px] font-bold border border-white/5 hover:bg-primary/20 hover:text-primary transition-colors">SOLO</Button>
+            {/* Controls */}
+            <div className="p-6 border-t border-white/5 space-y-4 bg-secondary/10">
+              <div className="grid grid-cols-2 gap-3">
+                <Button variant="secondary" size="sm" className="h-10 text-[11px] font-black border border-white/5 hover:bg-destructive/20 hover:text-destructive transition-all uppercase">Mute</Button>
+                <Button variant="secondary" size="sm" className="h-10 text-[11px] font-black border border-white/5 hover:bg-primary/20 hover:text-primary transition-all uppercase">Solo</Button>
               </div>
-              <div className="h-12 bg-black/60 rounded flex flex-col items-center justify-center border border-white/10 overflow-hidden shadow-inner">
+              <div className="h-16 bg-black/60 rounded-[1.5rem] flex flex-col items-center justify-center border border-white/10 overflow-hidden shadow-inner">
                 <span className={cn(
-                  "text-[10px] font-mono leading-none uppercase truncate px-2 w-full text-center font-bold tracking-tighter",
+                  "text-[12px] font-black leading-none uppercase truncate px-2 w-full text-center tracking-tighter italic",
                   track.color === 'primary' ? 'text-primary' : 'text-accent'
                 )}>
                   {track.name}
                 </span>
-                <span className="text-[8px] text-muted-foreground font-mono mt-1 opacity-60">
+                <span className="text-[9px] text-muted-foreground font-mono mt-1 opacity-50 font-bold">
                   CH: {track.id < 10 ? `0${track.id}` : track.id}
                 </span>
               </div>
             </div>
           </div>
         ))}
-        {/* Fill empty space */}
-        <div className="flex-1 border-r border-white/5 bg-white/[0.01]" />
       </Card>
     </div>
   );

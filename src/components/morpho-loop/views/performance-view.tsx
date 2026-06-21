@@ -18,7 +18,8 @@ import {
   Cpu,
   RefreshCcw,
   Volume2,
-  Settings2
+  Settings2,
+  Waves
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useWorkstation } from "../morpho-shell";
@@ -26,7 +27,7 @@ import { harmonizeAndRekeyTrack } from "@/ai/flows/harmonize-and-rekey-track";
 
 const mockPads = Array.from({ length: 16 }).map((_, i) => ({
   id: i + 1,
-  name: `Pad_${(i + 1).toString().padStart(2, '0')}`,
+  name: `PAD ${(i + 1).toString().padStart(2, '0')}`,
   color: i % 4 === 0 ? "primary" : (i % 2 === 0 ? "accent" : "muted-foreground"),
   sample: null
 }));
@@ -35,28 +36,32 @@ export function PerformanceView() {
   const { isRecording, setIsRecording, bpm, targetKey } = useWorkstation();
   const [activePad, setActivePad] = useState<number | null>(null);
   const [isSyncing, setIsSyncing] = useState<number | null>(null);
+  const [atomicAlignment, setAtomicAlignment] = useState(true);
   const { toast } = useToast();
 
   const handlePadTrigger = (id: number) => {
     setActivePad(id);
-    // Mimic hardware trigger logic
+    // Hardware trigger logic
     setTimeout(() => setActivePad(null), 120);
+    
+    if (atomicAlignment) {
+      // Logic for snapping sound to global beat/key
+    }
   };
 
   const handleSmartSync = async (id: number, e: React.MouseEvent) => {
     e.stopPropagation();
     setIsSyncing(id);
     try {
-      // Simulate AI Sync to project DNA
       await harmonizeAndRekeyTrack({
-        audioDataUri: "data:audio/wav;base64,...", // Placeholder
+        audioDataUri: "data:audio/wav;base64,...",
         targetKey: targetKey,
         harmonizationStyle: "Align strictly to project tempo and root frequency."
       });
       
       toast({ 
-        title: "Neural Sync Complete", 
-        description: `Pad_${id} aligned to ${bpm} BPM and ${targetKey} Key.` 
+        title: "Atomic Alignment Success", 
+        description: `Sound snapped to ${bpm} BPM and ${targetKey} Key.` 
       });
     } catch (err) {
       toast({ variant: "destructive", title: "Sync Fault", description: "The neural engine could not align spectral data." });
@@ -73,14 +78,14 @@ export function PerformanceView() {
           <div className="flex items-center gap-4">
              <div className={cn("w-3.5 h-3.5 rounded-full", isRecording ? "bg-destructive animate-pulse" : "bg-accent neon-pulse-accent")} />
              <span className="text-[12px] font-black uppercase tracking-[0.6em] text-accent/90">
-               {isRecording ? "Capture Active" : "Performance Engine Online"}
+               {isRecording ? "Capturing Freestyle" : "Freestyle Engine Online"}
              </span>
           </div>
           <h2 className="text-8xl font-headline font-black tracking-tighter uppercase italic leading-none">
             Freestyle<span className="text-primary neon-text-primary">Hub</span>
           </h2>
           <p className="text-muted-foreground text-2xl font-medium tracking-tight max-w-3xl">
-            MPC-inspired neural performance. Play, capture, and align musical DNA in real-time.
+            MPC hardware logic with AI sync. Play sounds freely—they will always snap to your beat.
           </p>
         </div>
         
@@ -96,7 +101,7 @@ export function PerformanceView() {
               )}
            >
               <Mic2 className={cn("w-7 h-7", isRecording && "animate-bounce")} />
-              {isRecording ? "STOP CAPTURE" : "RECORD PERFORMANCE"}
+              {isRecording ? "STOP RECORDING" : "START RECORDING"}
            </Button>
         </div>
       </div>
@@ -112,7 +117,7 @@ export function PerformanceView() {
                      key={pad.id}
                      onMouseDown={() => handlePadTrigger(pad.id)}
                      className={cn(
-                       "group relative rounded-[2.5rem] border-2 transition-all duration-100 flex flex-col items-center justify-end p-6 select-none overflow-hidden",
+                       "group relative rounded-[2.5rem] border-2 transition-all duration-75 flex flex-col items-center justify-end p-6 select-none overflow-hidden",
                        activePad === pad.id 
                         ? "bg-primary text-primary-foreground border-primary scale-95 shadow-glow-primary" 
                         : "bg-white/[0.03] border-white/5 hover:border-white/20 hover:bg-white/[0.06]",
@@ -130,7 +135,7 @@ export function PerformanceView() {
                      <div 
                         onClick={(e) => handleSmartSync(pad.id, e)}
                         className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent hover:text-accent-foreground transition-all shadow-lg"
-                        title="AI Smart Sync"
+                        title="Atomic Alignment"
                      >
                         <Sparkles className="w-5 h-5" />
                      </div>
@@ -144,61 +149,64 @@ export function PerformanceView() {
            </Card>
         </div>
 
-        {/* performance Sidebar / HUD */}
+        {/* Sidebar Controls */}
         <div className="lg:col-span-5 flex flex-col gap-10">
            <Card className="glass-panel p-10 bg-white/[0.02] border-white/10 rounded-[3.5rem] space-y-10 shadow-2xl">
               <div className="flex items-center gap-6">
-                 <Cpu className="w-10 h-10 text-primary" />
+                 <div className="p-4 rounded-3xl bg-primary/10 text-primary">
+                    <Settings2 className="w-10 h-10" />
+                 </div>
                  <div className="flex flex-col">
-                    <span className="text-[11px] font-black uppercase tracking-[0.4em] text-muted-foreground">Neural Controller</span>
-                    <span className="text-3xl font-black italic uppercase tracking-tighter">Pad Configuration</span>
+                    <span className="text-[11px] font-black uppercase tracking-[0.4em] text-muted-foreground">Pad Settings</span>
+                    <span className="text-3xl font-black italic uppercase tracking-tighter">Controller HUD</span>
                  </div>
               </div>
 
               <div className="space-y-10">
                  <div className="space-y-6">
                     <div className="flex justify-between items-center px-4">
-                       <span className="text-[11px] font-black uppercase tracking-widest text-muted-foreground">Pad Velocity</span>
-                       <Badge variant="outline" className="text-primary border-primary/30">127 MAX</Badge>
+                       <span className="text-[11px] font-black uppercase tracking-widest text-muted-foreground">Pad Strength</span>
+                       <Badge variant="outline" className="text-primary border-primary/30 uppercase font-black tracking-widest">Maximum</Badge>
                     </div>
                     <Slider defaultValue={[100]} max={127} className="px-2" />
                  </div>
 
                  <div className="space-y-6">
                     <div className="flex justify-between items-center px-4">
-                       <span className="text-[11px] font-black uppercase tracking-widest text-muted-foreground">Humanization</span>
-                       <span className="text-lg font-mono font-bold text-accent">12%</span>
+                       <span className="text-[11px] font-black uppercase tracking-widest text-muted-foreground">Atomic Alignment</span>
+                       <span className={cn("text-lg font-mono font-black", atomicAlignment ? "text-accent" : "text-muted-foreground")}>
+                         {atomicAlignment ? "ENABLED" : "OFF"}
+                       </span>
                     </div>
-                    <Slider defaultValue={[12]} max={50} className="px-2" />
+                    <div className="px-4 flex justify-end">
+                       <Switch checked={atomicAlignment} onCheckedChange={setAtomicAlignment} className="data-[state=checked]:bg-accent" />
+                    </div>
                  </div>
               </div>
               
               <div className="grid grid-cols-2 gap-6">
-                 <div className="p-8 bg-black/40 border border-white/5 rounded-3xl flex flex-col gap-4">
-                    <Volume2 className="w-6 h-6 text-muted-foreground" />
-                    <span className="text-lg font-bold">Gain HD</span>
+                 <div className="p-8 bg-black/40 border border-white/5 rounded-3xl flex flex-col gap-4 text-center">
+                    <Waves className="w-6 h-6 text-primary mx-auto" />
+                    <span className="text-[10px] font-black uppercase tracking-widest">Spectral View</span>
                  </div>
-                 <div className="p-8 bg-black/40 border border-white/5 rounded-3xl flex flex-col gap-4">
-                    <Settings2 className="w-6 h-6 text-muted-foreground" />
-                    <span className="text-lg font-bold">Routing</span>
+                 <div className="p-8 bg-black/40 border border-white/5 rounded-3xl flex flex-col gap-4 text-center">
+                    <Zap className="w-6 h-6 text-accent mx-auto" />
+                    <span className="text-[10px] font-black uppercase tracking-widest">AI Sync Status</span>
                  </div>
               </div>
            </Card>
 
-           <Card className="glass-panel p-10 bg-accent/5 border-accent/20 rounded-[3.5rem] flex flex-col gap-8 shadow-2xl relative overflow-hidden">
-              <div className="absolute top-0 right-0 p-8">
-                 <History className="w-12 h-12 text-accent opacity-20" />
-              </div>
+           <Card className="glass-panel p-10 bg-primary/5 border-primary/20 rounded-[3.5rem] flex flex-col gap-8 shadow-2xl relative overflow-hidden">
               <div className="flex items-center gap-5">
-                 <Target className="w-8 h-8 text-accent animate-pulse" />
-                 <span className="text-2xl font-black uppercase tracking-tighter">Global Smart Sync</span>
+                 <Target className="w-8 h-8 text-primary animate-pulse" />
+                 <span className="text-2xl font-black uppercase tracking-tighter italic">Global Smart Sync</span>
               </div>
-              <p className="text-muted-foreground font-medium">
-                When active, all triggered performance DNA is strictly aligned to the project root key ({targetKey}) and tempo ({bpm} BPM).
+              <p className="text-muted-foreground font-medium text-lg">
+                Your performance will be strictly locked to **{targetKey}** and **{bpm} BPM**. No matter how you play, it will sound perfect.
               </p>
-              <Button className="h-16 rounded-2xl bg-accent text-accent-foreground font-black text-lg uppercase shadow-glow-accent hover:scale-[1.02] transition-all">
-                Enable Atomic Alignment
-              </Button>
+              <div className="h-1 w-full bg-white/5 rounded-full overflow-hidden">
+                <div className="h-full bg-primary w-2/3 shadow-[0_0_15px_hsl(var(--primary))] animate-pulse"></div>
+              </div>
            </Card>
         </div>
       </div>

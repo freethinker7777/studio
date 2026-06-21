@@ -37,6 +37,8 @@ interface WorkstationContextType {
   setProjectSource: (source: string | null) => void;
   recordedPerformance: RecordedNote[];
   setRecordedPerformance: React.Dispatch<React.SetStateAction<RecordedNote[]>>;
+  effortlessMode: boolean;
+  setEffortlessMode: (val: boolean) => void;
 }
 
 const WorkstationContext = createContext<WorkstationContextType | null>(null);
@@ -56,6 +58,7 @@ export function MorphoShell() {
   const [selectedSample, setSelectedSample] = useState<any | null>(null);
   const [projectSource, setProjectSource] = useState<string | null>(null);
   const [recordedPerformance, setRecordedPerformance] = useState<RecordedNote[]>([]);
+  const [effortlessMode, setEffortlessMode] = useState(true);
 
   const value = {
     bpm,
@@ -74,6 +77,8 @@ export function MorphoShell() {
     setProjectSource,
     recordedPerformance,
     setRecordedPerformance,
+    effortlessMode,
+    setEffortlessMode,
   };
 
   return (
