@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState } from "react";
@@ -30,8 +31,8 @@ export function AdaptiveRegenerator() {
   const { projectSource, bpm } = useWorkstation();
   const [isProcessing, setIsProcessing] = useState(false);
   const [variations, setVariations] = useState<any[]>([]);
-  const [genre, setGenre] = useState("Electronic Fusion");
-  const [prompt, setPrompt] = useState("Hyper-modern industrial rhythmic evolution with ethereal cyan textures");
+  const [genre, setGenre] = useState("Electronic");
+  const [prompt, setPrompt] = useState("Make it sound cooler and more futuristic");
   
   const { user } = useAuth();
   const db = useFirestore();
@@ -41,9 +42,9 @@ export function AdaptiveRegenerator() {
     setIsProcessing(true);
     try {
       const result = await generateLoopVariations({
-        loopDescription: `A high-fidelity ${genre} track. DNA Vibe: ${prompt}. Precise Tempo: ${bpm} BPM.`,
+        loopDescription: `A high-quality ${genre} track. Feel: ${prompt}. Speed: ${bpm} BPM.`,
         loopAudioDataUri: projectSource || undefined,
-        variationStyleDescription: `Architect 3 intentional mutations. Align strictly with the provided DNA signature while evolving rhythmic complexity.`
+        variationStyleDescription: `Create 3 new cool versions. Keep the main vibe but change the rhythm.`
       });
       
       setVariations(result.variations);
@@ -51,16 +52,16 @@ export function AdaptiveRegenerator() {
       if (user && db) {
         addDoc(collection(db, "users", user.uid, "history"), {
           userId: user.uid,
-          prompt: `Neural Evolution: ${genre} - ${prompt}`,
+          prompt: `Remix Idea: ${genre} - ${prompt}`,
           resultDescription: result.variations[0].description,
           contextGenre: genre,
           createdAt: serverTimestamp()
         });
       }
 
-      toast({ title: "DNA Evolution Success", description: "3 unique mutations architected using contextual project memory." });
+      toast({ title: "Remixes Ready!", description: "AI has created 3 new versions of your sound." });
     } catch (err: any) {
-      toast({ variant: "destructive", title: "Evolution Fault", description: "The neural engine encountered a spectral bottleneck." });
+      toast({ variant: "destructive", title: "Remix Error", description: "The AI is having trouble generating new ideas right now." });
     } finally {
       setIsProcessing(false);
     }
@@ -70,7 +71,7 @@ export function AdaptiveRegenerator() {
     if (!user || !db) return;
     try {
       await addDoc(collection(db, "users", user.uid, "samples"), {
-        name: `Neural Mutation (${genre})`,
+        name: `Remix Idea (${genre})`,
         userId: user.uid,
         audioData: v.audioDataUriPlaceholder,
         type: 'instrumental',
@@ -79,9 +80,9 @@ export function AdaptiveRegenerator() {
         key: "Auto",
         createdAt: serverTimestamp(),
       });
-      toast({ title: "Mutation Secured", description: "Musical DNA committed to Cloud Library." });
+      toast({ title: "Saved!", description: "New version added to your collection." });
     } catch (err) {
-      toast({ variant: "destructive", title: "Cloud Fault", description: "Failed to secure neural mutation." });
+      toast({ variant: "destructive", title: "Save Error", description: "Could not save this remix." });
     }
   };
 
@@ -92,11 +93,11 @@ export function AdaptiveRegenerator() {
           <div className="space-y-6">
             <div className="flex items-center gap-8 mb-2">
                <Wand2 className="w-16 h-16 text-accent neon-pulse-accent" />
-               <Badge variant="outline" className="bg-accent/15 text-accent border-accent/25 text-[12px] font-black tracking-[0.6em] px-12 py-5 rounded-full uppercase">Adaptive Evolution Core</Badge>
+               <Badge variant="outline" className="bg-accent/15 text-accent border-accent/25 text-[12px] font-black tracking-[0.6em] px-12 py-5 rounded-full uppercase">Remix Generator</Badge>
             </div>
-            <CardTitle className="text-7xl font-headline font-black tracking-tighter uppercase italic">Evolution Engine</CardTitle>
+            <CardTitle className="text-7xl font-headline font-black tracking-tighter uppercase italic">Remix Ideas</CardTitle>
             <CardDescription className="text-muted-foreground font-medium text-2xl max-w-2xl leading-relaxed">
-              Intentional music regeneration. Our adaptive model learns from your project DNA to architect purposeful variations.
+              Tell the AI what you want to change, and it will generate new, unique versions of your sound.
             </CardDescription>
           </div>
           
@@ -104,8 +105,8 @@ export function AdaptiveRegenerator() {
              <div className="flex items-center gap-8">
                 <Brain className="w-12 h-12 text-accent group-hover:scale-125 transition-transform duration-500" />
                 <div className="flex flex-col">
-                   <span className="text-[11px] font-black text-muted-foreground uppercase tracking-[0.4em] mb-1">Learning Model</span>
-                   <span className="text-2xl font-black text-accent tracking-tighter uppercase italic neon-text-accent">Morpho_v7.2 Aligned</span>
+                   <span className="text-[11px] font-black text-muted-foreground uppercase tracking-[0.4em] mb-1">AI Thinking</span>
+                   <span className="text-2xl font-black text-accent tracking-tighter uppercase italic neon-text-accent">Morpho Assistant Ready</span>
                 </div>
              </div>
           </div>
@@ -117,25 +118,25 @@ export function AdaptiveRegenerator() {
           <div className="space-y-6">
             <div className="flex items-center gap-5 ml-8">
                <Fingerprint className="w-6 h-6 text-muted-foreground opacity-60" />
-               <span className="text-[13px] font-black uppercase tracking-[0.6em] text-muted-foreground opacity-60">DNA Signature</span>
+               <span className="text-[13px] font-black uppercase tracking-[0.6em] text-muted-foreground opacity-60">Music Style</span>
             </div>
             <Input 
               value={genre} 
               onChange={(e) => setGenre(e.target.value)} 
               className="bg-white/5 border-white/15 text-2xl h-28 rounded-[3.5rem] focus:ring-accent/50 transition-all font-black uppercase tracking-widest px-12 shadow-inner group hover:border-accent/40" 
-              placeholder="Electronic Fusion"
+              placeholder="e.g. Pop, Rock, Hip Hop"
             />
           </div>
           <div className="md:col-span-2 space-y-6">
             <div className="flex items-center gap-5 ml-8">
                <Cpu className="w-6 h-6 text-muted-foreground opacity-60" />
-               <span className="text-[13px] font-black uppercase tracking-[0.6em] text-muted-foreground opacity-60">Mutation Directive</span>
+               <span className="text-[13px] font-black uppercase tracking-[0.6em] text-muted-foreground opacity-60">Change Instructions</span>
             </div>
             <Input 
               value={prompt} 
               onChange={(e) => setPrompt(e.target.value)} 
               className="bg-white/5 border-white/15 text-2xl h-28 rounded-[3.5rem] focus:ring-accent/50 transition-all font-black uppercase tracking-widest px-12 shadow-inner group hover:border-accent/40" 
-              placeholder="Describe the desired evolution..."
+              placeholder="e.g. Add more bass, make it dreamy..."
             />
           </div>
         </div>
@@ -151,7 +152,7 @@ export function AdaptiveRegenerator() {
           ) : (
             <Sparkles className="w-14 h-14 fill-current group-hover:animate-bounce" />
           )}
-          {isProcessing ? "Architecting DNA..." : "Execute Evolution"}
+          {isProcessing ? "AI is thinking..." : "Create Remixes"}
         </Button>
 
         {variations.length > 0 && (
@@ -160,7 +161,7 @@ export function AdaptiveRegenerator() {
               <Card key={i} className="bg-white/5 border-white/15 hover:border-accent/70 transition-all duration-500 group rounded-[5rem] p-16 shadow-[0_40px_100px_rgba(0,0,0,0.6)] hover:-translate-y-10 relative overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-tr from-accent/20 to-transparent pointer-events-none opacity-40" />
                 <div className="flex justify-between items-start mb-14 relative z-10">
-                  <Badge variant="outline" className="text-[13px] font-black bg-accent/15 border-accent/40 text-accent tracking-[0.5em] px-10 py-4 uppercase rounded-full">Mutation_0{i + 1}</Badge>
+                  <Badge variant="outline" className="text-[13px] font-black bg-accent/15 border-accent/40 text-accent tracking-[0.5em] px-10 py-4 uppercase rounded-full">New Option 0{i + 1}</Badge>
                   <Button 
                     variant="ghost" 
                     size="icon" 
@@ -173,7 +174,7 @@ export function AdaptiveRegenerator() {
                 <div className="space-y-12 relative z-10">
                   <p className="text-3xl text-foreground font-black leading-tight line-clamp-2 uppercase italic tracking-tighter neon-text-accent">{v.description}</p>
                   <div className="p-10 bg-black/80 rounded-[3.5rem] border border-white/10 shadow-inner group-hover:border-accent/30 transition-colors">
-                    <p className="text-[13px] text-muted-foreground font-mono leading-relaxed line-clamp-5 uppercase tracking-tighter opacity-95">{v.midiSequenceDescription}</p>
+                    <p className="text-[13px] text-muted-foreground font-mono leading-relaxed line-clamp-5 uppercase tracking-tighter opacity-95">Sound Details: {v.midiSequenceDescription}</p>
                   </div>
                   <div className="flex items-center gap-8 mt-12">
                     <div className="flex-1 h-4 bg-white/10 rounded-full overflow-hidden shadow-inner border border-white/5">
@@ -193,9 +194,9 @@ export function AdaptiveRegenerator() {
               <History className="w-20 h-20" />
             </div>
             <div className="space-y-6 text-center md:text-left">
-               <p className="text-4xl font-black text-accent tracking-tighter uppercase italic neon-text-accent">Freestyle DNA Standby</p>
+               <p className="text-4xl font-black text-accent tracking-tighter uppercase italic neon-text-accent">No Sound Loaded</p>
                <p className="text-xl text-muted-foreground leading-relaxed max-w-4xl font-medium">
-                 The Evolution Core is currently in generative freestyle mode. To enable high-fidelity track-conditioned mutation, upload a master source in the **Entry** tab to synchronize neural project DNA.
+                 The AI will create completely random ideas for now. To remix a specific song, add it in the **Add Sound** tab first.
                </p>
             </div>
           </div>

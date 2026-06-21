@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState } from "react";
@@ -65,14 +66,14 @@ export function StemSeparator() {
       setStems(result);
       
       toast({ 
-        title: "Neural Isolation Complete", 
-        description: "Spectral harmonics deconstructed into professional studio stems." 
+        title: "Instruments Separated!", 
+        description: "The song has been broken down into professional sound parts." 
       });
     } catch (err: any) {
       toast({ 
         variant: "destructive", 
-        title: "Isolation Bottleneck", 
-        description: "The neural engine encountered an unexpected pattern conflict." 
+        title: "AI Error", 
+        description: "Something went wrong while trying to split the instruments." 
       });
     } finally {
       setIsProcessing(false);
@@ -92,9 +93,9 @@ export function StemSeparator() {
         key: stems?.analysis?.key || "C Major",
         createdAt: serverTimestamp(),
       });
-      toast({ title: "Stem Committed", description: `${type.toUpperCase()} DNA secured in Universal Cloud Library.` });
+      toast({ title: "Saved to Library", description: `Your ${type} track is now saved in your collection.` });
     } catch (err: any) {
-      toast({ variant: "destructive", title: "Sync Failure", description: "Failed to secure neural stem in cloud." });
+      toast({ variant: "destructive", title: "Save Error", description: "Could not save this instrument part." });
     }
   };
 
@@ -105,11 +106,11 @@ export function StemSeparator() {
           <div className="space-y-6">
             <div className="flex items-center gap-6 mb-2">
                <Layers className="w-14 h-14 text-primary neon-pulse" />
-               <Badge variant="outline" className="bg-primary/15 text-primary border-primary/25 text-[12px] font-black tracking-[0.5em] px-10 py-4 rounded-full uppercase">Spectral Isolation Lab</Badge>
+               <Badge variant="outline" className="bg-primary/15 text-primary border-primary/25 text-[12px] font-black tracking-[0.5em] px-10 py-4 rounded-full uppercase">Instrument Splitter</Badge>
             </div>
-            <CardTitle className="text-7xl font-headline font-black tracking-tighter uppercase italic">Stem Separator</CardTitle>
+            <CardTitle className="text-7xl font-headline font-black tracking-tighter uppercase italic">Split Instruments</CardTitle>
             <CardDescription className="text-muted-foreground font-medium text-2xl max-w-2xl leading-relaxed">
-              Studio-grade neural deconstruction. Extract precise vocals, drums, and instruments with 32-bit float fidelity.
+              Use AI to break any song apart into clear, separate tracks for Vocals, Drums, Bass, and Music.
             </CardDescription>
           </div>
           
@@ -139,9 +140,9 @@ export function StemSeparator() {
               <Upload className="w-18 h-18 text-muted-foreground group-hover:text-primary transition-colors" />
             </div>
             <div className="text-center px-24 relative z-10">
-              <p className="text-5xl font-black uppercase tracking-tighter italic group-hover:neon-text-primary transition-all duration-700">Import Master Source</p>
+              <p className="text-5xl font-black uppercase tracking-tighter italic group-hover:neon-text-primary transition-all duration-700">Add Your Song</p>
               <p className="text-xl text-muted-foreground mt-8 max-w-md leading-relaxed font-medium mx-auto">
-                De-mix any track with neural precision. Optimized for high-resolution vocal and rhythmic isolation.
+                Upload any track to pull it apart. Great for getting clean vocals or drum loops.
               </p>
             </div>
             <Input type="file" accept="audio/*" className="absolute inset-0 opacity-0 cursor-pointer z-20" onChange={handleFileChange} />
@@ -157,13 +158,13 @@ export function StemSeparator() {
                    <div className="space-y-3">
                       <h4 className="text-5xl font-black text-foreground uppercase italic tracking-wide neon-text-primary">{fileName}</h4>
                       <div className="flex gap-6">
-                        <Badge variant="secondary" className="text-[12px] font-black px-6 py-2.5 bg-white/10 tracking-[0.3em] uppercase rounded-full border-white/10">Lossless 24-BIT</Badge>
-                        <Badge variant="secondary" className="text-[12px] font-black px-6 py-2.5 bg-white/10 tracking-[0.3em] uppercase rounded-full border-white/10">Neural Aligned</Badge>
+                        <Badge variant="secondary" className="text-[12px] font-black px-6 py-2.5 bg-white/10 tracking-[0.3em] uppercase rounded-full border-white/10">High Quality</Badge>
+                        <Badge variant="secondary" className="text-[12px] font-black px-6 py-2.5 bg-white/10 tracking-[0.3em] uppercase rounded-full border-white/10">AI Ready</Badge>
                       </div>
                    </div>
                 </div>
                 <Button variant="ghost" size="sm" onClick={() => {setOriginalUri(null); setStems(null);}} className="h-20 px-12 rounded-[2.5rem] text-[13px] font-black tracking-[0.3em] uppercase hover:bg-destructive/15 text-muted-foreground hover:text-destructive transition-all group/btn">
-                  <Trash2 className="w-7 h-7 mr-5 group-hover/btn:animate-bounce" /> Discard
+                  <Trash2 className="w-7 h-7 mr-5 group-hover/btn:animate-bounce" /> Remove
                 </Button>
               </div>
               
@@ -179,12 +180,12 @@ export function StemSeparator() {
                 <div className="flex justify-between items-center text-[16px] font-black uppercase tracking-[0.6em] text-primary">
                   <span className="flex items-center gap-8">
                     <RefreshCcw className="w-8 h-8 animate-spin" />
-                    Executing Neural Deconstruction...
+                    Splitting instruments apart...
                   </span>
                   <span className="font-mono text-4xl neon-text-primary">{Math.floor(progress)}%</span>
                 </div>
                 <Progress value={progress} className="h-8 bg-white/10 rounded-full overflow-hidden shadow-inner border border-white/5" />
-                <p className="text-center text-[13px] text-muted-foreground uppercase tracking-[0.5em] font-black opacity-70">Decoupling Spectral Harmonics & Percussive Transients</p>
+                <p className="text-center text-[13px] text-muted-foreground uppercase tracking-[0.5em] font-black opacity-70">Separating vocals, drums, and music tracks</p>
               </div>
             ) : !stems ? (
               <div className="flex justify-center">
@@ -194,7 +195,7 @@ export function StemSeparator() {
                 >
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
                   <Zap className="w-14 h-14 fill-current group-hover:animate-bounce" />
-                  Execute Isolation
+                  Start Splitting
                 </Button>
               </div>
             ) : (
@@ -203,7 +204,7 @@ export function StemSeparator() {
                   { id: 'vocals', label: 'Vocals', icon: Mic2, color: 'primary', data: stems.vocals },
                   { id: 'drums', label: 'Drums', icon: Disc, color: 'accent', data: stems.drums },
                   { id: 'bass', label: 'Bass', icon: Activity, color: 'foreground', data: stems.bass },
-                  { id: 'other', label: 'Other', icon: Music, color: 'muted-foreground', data: stems.other },
+                  { id: 'other', label: 'Music', icon: Music, color: 'muted-foreground', data: stems.other },
                 ].map((stem) => (
                   <Card key={stem.id} className="bg-white/5 border-white/15 hover:border-white/40 transition-all duration-500 group rounded-[5rem] overflow-hidden shadow-[0_40px_100px_rgba(0,0,0,0.6)] hover:-translate-y-8 relative">
                     <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/20 pointer-events-none" />
@@ -228,7 +229,7 @@ export function StemSeparator() {
                         <span className="text-[14px] font-black uppercase tracking-[0.5em] text-muted-foreground">{stem.label}</span>
                         <div className="flex items-center gap-5">
                            <div className="w-3 h-3 rounded-full bg-accent neon-pulse-accent" />
-                           <span className="text-[12px] font-black uppercase tracking-tighter text-foreground font-mono">Spectral Pure</span>
+                           <span className="text-[12px] font-black uppercase tracking-tighter text-foreground font-mono">Isolated Sound</span>
                         </div>
                       </div>
                     </CardHeader>
@@ -241,7 +242,7 @@ export function StemSeparator() {
                         />
                       </div>
                       <div className="mt-10 flex justify-between items-center px-6">
-                         <span className="text-[12px] font-mono text-muted-foreground uppercase opacity-50 font-black tracking-widest italic">HI-FI Isolated</span>
+                         <span className="text-[12px] font-mono text-muted-foreground uppercase opacity-50 font-black tracking-widest italic">Clear Part</span>
                          <Waves className="w-6 h-6 text-muted-foreground opacity-50 animate-pulse" />
                       </div>
                     </CardContent>
