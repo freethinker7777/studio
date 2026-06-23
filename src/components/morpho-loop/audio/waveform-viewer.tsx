@@ -36,14 +36,23 @@ export function WaveformViewer({
     
     const decodeAndCache = async () => {
       try {
-        const base64 = audioDataUri.split(",")[1];
-        const binaryString = window.atob(base64);
-        const bytes = new Uint8Array(binaryString.length);
-        for (let i = 0; i < binaryString.length; i++) {
-          bytes[i] = binaryString.charCodeAt(i);
+        let arrayBuffer: ArrayBuffer;
+        
+        // Check if it's a data URI or a standard URL
+        if (audioDataUri.startsWith('data:')) {
+          const base64 = audioDataUri.split(",")[1];
+          const binaryString = window.atob(base64);
+          const bytes = new Uint8Array(binaryString.length);
+          for (let i = 0; i < binaryString.length; i++) {
+            bytes[i] = binaryString.charCodeAt(i);
+          }
+          arrayBuffer = bytes.buffer;
+        } else {
+          const response = await fetch(audioDataUri);
+          arrayBuffer = await response.arrayBuffer();
         }
         
-        const audioBuffer = await audioContext.decodeAudioData(bytes.buffer);
+        const audioBuffer = await audioContext.decodeAudioData(arrayBuffer);
         audioDataRef.current = audioBuffer.getChannelData(0);
         render();
       } catch (err) {
@@ -106,3 +115,4 @@ export function WaveformViewer({
     </div>
   );
 }
+
