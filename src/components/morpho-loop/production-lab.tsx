@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from "react";
@@ -9,6 +8,7 @@ import { AdaptiveRegenerator } from "./tools/adaptive-regenerator";
 import { AudioReasoningTool } from "./tools/audio-reasoning-tool";
 import { NeuralSampler } from "./tools/neural-sampler";
 import { SynthesisDesigner } from "./tools/synthesis-designer";
+import { SequencerView } from "./views/sequencer-view";
 import { 
   FileAudio, 
   Layers, 
@@ -18,7 +18,8 @@ import {
   Activity,
   Zap,
   Waves,
-  Sparkles
+  Sparkles,
+  LayoutGrid
 } from "lucide-react";
 
 export function ProductionLab() {
@@ -35,13 +36,13 @@ export function ProductionLab() {
             Sound<span className="text-primary neon-text-primary">Lab</span>
           </h2>
           <p className="text-muted-foreground text-lg md:text-2xl font-medium tracking-tight max-w-3xl mx-auto lg:mx-0">
-            Import any track to split instruments, create remixes, and design unique sounds.
+            Import, isolate, remix, and program your musical DNA in one high-fidelity environment.
           </p>
         </div>
         
         <div className="hidden lg:flex gap-6">
            <div className="glass-panel px-12 py-8 rounded-[3.5rem] flex items-center gap-8 border-white/20 hover:border-accent/50 transition-all duration-700 group">
-              <Activity className="w-10 h-10 text-accent group-hover:animate-pulse" />
+              <Activity className="w-10 h-10 text-accent group-hover:scale-125 transition-transform duration-500" />
               <div className="flex flex-col">
                  <span className="text-[11px] font-black text-muted-foreground uppercase tracking-[0.3em] mb-1">Processing Quality</span>
                  <span className="text-2xl font-black font-mono neon-text-accent tracking-tighter">HD Neural Audio</span>
@@ -70,13 +71,17 @@ export function ProductionLab() {
               <Sparkles className="w-4 h-4 md:w-6 md:h-6 group-hover:scale-125 transition-transform duration-500" />
               <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.2em] md:tracking-[0.3em]">4. Alchemist</span>
             </TabsTrigger>
+            <TabsTrigger value="freestyle" className="gap-3 md:gap-5 px-6 md:px-10 py-4 md:py-6 rounded-full md:rounded-[3rem] data-[state=active]:bg-primary/20 data-[state=active]:text-primary transition-all group shrink-0">
+              <LayoutGrid className="w-4 h-4 md:w-6 md:h-6 group-hover:scale-125 transition-transform duration-500" />
+              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.2em] md:tracking-[0.3em]">5. Program</span>
+            </TabsTrigger>
             <TabsTrigger value="analyze" className="gap-3 md:gap-5 px-6 md:px-10 py-4 md:py-6 rounded-full md:rounded-[3rem] data-[state=active]:bg-white/10 transition-all group shrink-0">
               <Brain className="w-4 h-4 md:w-6 md:h-6 group-hover:scale-125 transition-transform duration-500" />
-              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.2em] md:tracking-[0.3em]">5. Report</span>
+              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.2em] md:tracking-[0.3em]">6. Report</span>
             </TabsTrigger>
             <TabsTrigger value="sampler" className="gap-3 md:gap-5 px-6 md:px-10 py-4 md:py-6 rounded-full md:rounded-[3rem] data-[state=active]:bg-white/10 transition-all group shrink-0">
               <Scissors className="w-4 h-4 md:w-6 md:h-6 group-hover:scale-125 transition-transform duration-500" />
-              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.2em] md:tracking-[0.3em]">6. Chop</span>
+              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.2em] md:tracking-[0.3em]">7. Chop</span>
             </TabsTrigger>
           </TabsList>
         </div>
@@ -98,6 +103,11 @@ export function ProductionLab() {
           <TabsContent value="alchemist" className="mt-0 h-full focus-visible:ring-0">
             <div className="max-w-5xl mx-auto">
               <SynthesisDesigner />
+            </div>
+          </TabsContent>
+          <TabsContent value="freestyle" className="mt-0 h-full focus-visible:ring-0">
+            <div className="max-w-7xl mx-auto">
+              <SequencerView />
             </div>
           </TabsContent>
           <TabsContent value="analyze" className="mt-0 h-full focus-visible:ring-0">
