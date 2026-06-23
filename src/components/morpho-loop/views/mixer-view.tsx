@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { Card } from "@/components/ui/card";
 import { Slider } from "@/components/ui/slider";
 import { Button } from "@/components/ui/button";
@@ -10,26 +10,35 @@ import { Radio, ArrowRightLeft, Volume2, Waves, Sparkles, Zap, Activity } from "
 import { cn } from "@/lib/utils";
 import { useWorkstation } from "../morpho-shell";
 
-const tracks = [
-  { id: 1, name: "KICK", type: "drum", color: "primary" },
-  { id: 2, name: "SNARE", type: "drum", color: "primary" },
-  { id: 3, name: "PERC", type: "perc", color: "accent" },
-  { id: 4, name: "BASS", type: "bass", color: "foreground" },
-  { id: 5, name: "PIANO", type: "synth", color: "primary" },
-  { id: 6, name: "VOCAL", type: "vocal", color: "accent" },
-  { id: 7, name: "GTR", type: "vocal", color: "accent" },
-  { id: 8, name: "MASTER", type: "master", color: "foreground" },
-];
-
 export function MixerView() {
-  const { isPlaying, effortlessMode, setEffortlessMode } = useWorkstation();
-  const [volumes, setVolumes] = useState<Record<number, number>>(
-    tracks.reduce((acc, t) => ({ ...acc, [t.id]: t.type === 'master' ? 100 : 80 }), {})
-  );
+  const { isPlaying, effortlessMode, setEffortlessMode, sessionStems } = useWorkstation();
 
-  const [meterLevels, setMeterLevels] = useState<Record<number, number>>(
-    tracks.reduce((acc, t) => ({ ...acc, [t.id]: 0 }), {})
-  );
+  const tracks = useMemo(() => {
+    const baseStems = sessionStems.length > 0 
+      ? sessionStems.map((s, idx) => ({ id: idx + 1, name: s.name.toUpperCase(), type: s.type, color: s.color }))
+      : [
+          { id: 1, name: "KICK", type: "drum", color: "primary" as const },
+          { id: 2, name: "SNARE", type: "drum", color: "primary" as const },
+          { id: 3, name: "PERC", type: "perc", color: "accent" as const },
+          { id: 4, name: "BASS", type: "bass", color: "foreground" as const },
+          { id: 5, name: "SYNTH", type: "synth", color: "primary" as const },
+          { id: 6, name: "VOCAL", type: "vocal", color: "accent" as const },
+        ];
+    
+    return [...baseStems, { id: 99, name: "MASTER", type: "master", color: "foreground" as const }];
+  }, [sessionStems]);
+
+  const [volumes, setVolumes] = useState<Record<number, number>>({});
+  const [meterLevels, setMeterLevels] = useState<Record<number, number>>({});
+
+  useEffect(() => {
+    // Initialize volumes if not already set
+    const initialVolumes: Record<number, number> = {};
+    tracks.forEach(t => {
+      initialVolumes[t.id] = t.type === 'master' ? 100 : 80;
+    });
+    setVolumes(prev => ({ ...initialVolumes, ...prev }));
+  }, [tracks]);
 
   useEffect(() => {
     let interval: any;
@@ -38,17 +47,19 @@ export function MixerView() {
         setMeterLevels(prev => {
           const next = { ...prev };
           tracks.forEach(t => {
-            const base = effortlessMode ? 75 + Math.random() * 10 : volumes[t.id];
+            const base = effortlessMode ? 75 + Math.random() * 10 : (volumes[t.id] || 80);
             next[t.id] = base * 0.6 + Math.random() * (base * 0.4);
           });
           return next;
         });
       }, 80);
     } else {
-      setMeterLevels(tracks.reduce((acc, t) => ({ ...acc, [t.id]: 0 }), {}));
+      const offLevels: Record<number, number> = {};
+      tracks.forEach(t => offLevels[t.id] = 0);
+      setMeterLevels(offLevels);
     }
     return () => clearInterval(interval);
-  }, [isPlaying, volumes, effortlessMode]);
+  }, [isPlaying, volumes, effortlessMode, tracks]);
 
   return (
     <div className="flex flex-col gap-6 md:gap-10 h-full animate-in slide-in-from-bottom-8 duration-500 pb-32">
@@ -62,7 +73,9 @@ export function MixerView() {
             Mixer<span className="text-accent neon-text-accent">Studio</span>
           </h2>
           <p className="text-muted-foreground text-lg md:text-2xl font-medium tracking-tight mx-auto lg:mx-0">
-            Professional balance. AI Effortless Mode for automatic pro-level sound.
+            {sessionStems.length > 0 
+              ? `${sessionStems.length} Neural Stems routed. Effortless Mode is active.` 
+              : "No active stems. Load a song in Sound Lab to route audio DNA."}
           </p>
         </div>
         
@@ -96,18 +109,18 @@ export function MixerView() {
                 <div 
                   className={cn(
                     "w-full transition-all duration-100 rounded-sm",
-                    track.color === 'primary' ? 'bg-primary' : 'bg-accent'
+                    track.color === 'primary' ? 'bg-primary' : (track.color === 'accent' ? 'bg-accent' : 'bg-foreground')
                   )} 
-                  style={{ height: `${meterLevels[track.id]}%` }} 
+                  style={{ height: `${meterLevels[track.id] || 0}%` }} 
                 />
               </div>
               <div className="flex-1 bg-black/40 rounded-sm overflow-hidden flex flex-col justify-end p-0.5 border border-white/5 opacity-50">
                 <div 
                    className={cn(
                     "w-full transition-all duration-150 rounded-sm",
-                    track.color === 'primary' ? 'bg-primary' : 'bg-accent'
+                    track.color === 'primary' ? 'bg-primary' : (track.color === 'accent' ? 'bg-accent' : 'bg-foreground')
                   )} 
-                  style={{ height: `${meterLevels[track.id] * 0.8}%` }} 
+                  style={{ height: `${(meterLevels[track.id] || 0) * 0.8}%` }} 
                 />
               </div>
             </div>
@@ -117,7 +130,7 @@ export function MixerView() {
               <div className="absolute inset-y-8 md:inset-y-12 left-1/2 -translate-x-1/2 w-px bg-white/10" />
               <Slider 
                 orientation="vertical" 
-                value={[volumes[track.id]]} 
+                value={[volumes[track.id] || (track.type === 'master' ? 100 : 80)]} 
                 max={100} 
                 step={0.5}
                 disabled={effortlessMode && track.type !== 'master'}
@@ -125,7 +138,7 @@ export function MixerView() {
                 onValueChange={(val) => setVolumes({...volumes, [track.id]: val[0]})}
               />
               <div className="mt-4 md:mt-6 text-[9px] md:text-[11px] font-mono font-black text-muted-foreground uppercase leading-none">
-                {volumes[track.id].toFixed(1)}
+                {(volumes[track.id] || (track.type === 'master' ? 100 : 80)).toFixed(1)}
               </div>
             </div>
 
@@ -138,7 +151,7 @@ export function MixerView() {
               <div className="h-12 md:h-16 bg-black/60 rounded-xl md:rounded-[1.5rem] flex flex-col items-center justify-center border border-white/10 shadow-inner overflow-hidden">
                 <span className={cn(
                   "text-[10px] md:text-[12px] font-black leading-none uppercase truncate px-2 w-full text-center tracking-tighter italic",
-                  track.color === 'primary' ? 'text-primary' : 'text-accent'
+                  track.color === 'primary' ? 'text-primary' : (track.color === 'accent' ? 'text-accent' : 'text-foreground')
                 )}>
                   {track.name}
                 </span>

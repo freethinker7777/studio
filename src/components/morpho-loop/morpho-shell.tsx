@@ -14,6 +14,14 @@ import { FirebaseErrorListener } from "@/components/FirebaseErrorListener";
 
 export type WorkstationWindow = "production" | "performance" | "mixing" | "mastering" | "library";
 
+interface SessionStem {
+  id: string;
+  name: string;
+  type: string;
+  audioData: string;
+  color: "primary" | "accent" | "foreground" | "muted-foreground";
+}
+
 interface RecordedNote {
   padId: number;
   time: number;
@@ -35,6 +43,8 @@ interface WorkstationContextType {
   setSelectedSample: (sample: any | null) => void;
   projectSource: string | null;
   setProjectSource: (source: string | null) => void;
+  sessionStems: SessionStem[];
+  setSessionStems: (stems: SessionStem[]) => void;
   recordedPerformance: RecordedNote[];
   setRecordedPerformance: React.Dispatch<React.SetStateAction<RecordedNote[]>>;
   effortlessMode: boolean;
@@ -57,6 +67,7 @@ export function MorphoShell() {
   const [isRecording, setIsRecording] = useState(false);
   const [selectedSample, setSelectedSample] = useState<any | null>(null);
   const [projectSource, setProjectSource] = useState<string | null>(null);
+  const [sessionStems, setSessionStems] = useState<SessionStem[]>([]);
   const [recordedPerformance, setRecordedPerformance] = useState<RecordedNote[]>([]);
   const [effortlessMode, setEffortlessMode] = useState(true);
 
@@ -75,6 +86,8 @@ export function MorphoShell() {
     setSelectedSample,
     projectSource,
     setProjectSource,
+    sessionStems,
+    setSessionStems,
     recordedPerformance,
     setRecordedPerformance,
     effortlessMode,

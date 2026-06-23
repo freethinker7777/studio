@@ -23,15 +23,18 @@ import {
   Sparkles,
   Piano,
   Music2,
-  Guitar
+  Guitar,
+  ArrowRight
 } from "lucide-react";
 import { isolateStems } from "@/ai/flows/isolate-stems";
 import { WaveformViewer } from "../audio/waveform-viewer";
 import { useAuth, useFirestore } from "@/firebase";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import { cn } from "@/lib/utils";
+import { useWorkstation } from "../morpho-shell";
 
 export function StemSeparator() {
+  const { setSessionStems, setActiveWindow } = useWorkstation();
   const [isProcessing, setIsProcessing] = useState(false);
   const [progress, setProgress] = useState(0);
   const [stems, setStems] = useState<any>(null);
@@ -67,10 +70,19 @@ export function StemSeparator() {
       clearInterval(interval);
       setProgress(100);
       setStems(result);
+
+      // Route stems to Mixer session
+      const routedStems = [
+        { id: 'vocals', name: 'Vocals', type: 'vocal', audioData: result.vocals, color: 'primary' as const },
+        { id: 'drums', name: 'Drums', type: 'drums', audioData: result.drums, color: 'accent' as const },
+        { id: 'bass', name: 'Bass', type: 'bass', audioData: result.bass, color: 'foreground' as const },
+        { id: 'other', name: 'Other', type: 'other', audioData: result.other, color: 'muted-foreground' as const },
+      ];
+      setSessionStems(routedStems);
       
       toast({ 
         title: "Instruments Separated!", 
-        description: "The song has been broken down into professional sound parts." 
+        description: "The tracks have been routed to the Studio Mixer." 
       });
     } catch (err: any) {
       toast({ 
@@ -113,23 +125,19 @@ export function StemSeparator() {
             </div>
             <CardTitle className="text-7xl font-headline font-black tracking-tighter uppercase italic">Split Instruments</CardTitle>
             <CardDescription className="text-muted-foreground font-medium text-2xl max-w-2xl leading-relaxed">
-              Use AI to break any song apart into clear, separate tracks for Vocals, Drums, Bass, and specialized parts like Piano or Guitar.
+              Use AI to break any song apart. All tracks will be automatically routed to the **Mixer Studio**.
             </CardDescription>
           </div>
           
           <div className="flex items-center gap-10">
              {stems && (
-               <div className="flex gap-10 p-10 rounded-[3.5rem] bg-black/60 border border-white/15 shadow-[0_30px_100px_rgba(0,0,0,0.6)] backdrop-blur-3xl animate-in zoom-in-95 duration-1000">
-                  <div className="text-right flex flex-col justify-center">
-                     <p className="text-[14px] font-black text-primary uppercase tracking-[0.4em] mb-1">{stems.analysis.bpm} BPM</p>
-                     <p className="text-4xl font-black tracking-tighter uppercase italic neon-text-primary">{stems.analysis.key}</p>
-                  </div>
-                  <div className="w-px h-20 bg-white/25" />
-                  <div className="flex flex-col justify-center">
-                     <span className="text-[14px] font-black text-accent uppercase tracking-[0.4em] leading-none mb-2">{stems.analysis.genre}</span>
-                     <span className="text-[13px] font-bold text-muted-foreground uppercase opacity-80 tracking-[0.3em] italic">{stems.analysis.mood}</span>
-                  </div>
-               </div>
+               <Button 
+                onClick={() => setActiveWindow('mixing')}
+                className="h-24 px-10 bg-accent text-accent-foreground font-black text-2xl rounded-full gap-4 hover:scale-105 transition-all shadow-glow-accent"
+               >
+                 <ArrowRight className="w-8 h-8" />
+                 Open Mixer
+               </Button>
              )}
           </div>
         </div>
@@ -145,7 +153,7 @@ export function StemSeparator() {
             <div className="text-center px-24 relative z-10">
               <p className="text-5xl font-black uppercase tracking-tighter italic group-hover:neon-text-primary transition-all duration-700">Add Your Song</p>
               <p className="text-xl text-muted-foreground mt-8 max-w-md leading-relaxed font-medium mx-auto">
-                Upload any track to pull it apart. The AI will find every individual sound.
+                Upload any track to pull it apart. The AI will find every individual sound and route it to the Mixer.
               </p>
             </div>
             <Input type="file" accept="audio/*" className="absolute inset-0 opacity-0 cursor-pointer z-20" onChange={handleFileChange} />
@@ -181,12 +189,12 @@ export function StemSeparator() {
                 <div className="flex justify-between items-center text-[16px] font-black uppercase tracking-[0.6em] text-primary">
                   <span className="flex items-center gap-8">
                     <RefreshCcw className="w-8 h-8 animate-spin" />
-                    Finding every instrument part...
+                    Extracting & Routing Stems...
                   </span>
                   <span className="font-mono text-4xl neon-text-primary">{Math.floor(progress)}%</span>
                 </div>
                 <Progress value={progress} className="h-8 bg-white/10 rounded-full overflow-hidden shadow-inner border border-white/5" />
-                <p className="text-center text-[13px] text-muted-foreground uppercase tracking-[0.5em] font-black opacity-70">Deep spectral scanning active</p>
+                <p className="text-center text-[13px] text-muted-foreground uppercase tracking-[0.5em] font-black opacity-70">Neural Bus Assignment Active</p>
               </div>
             ) : !stems ? (
               <div className="flex justify-center">
