@@ -9,7 +9,6 @@ import { AdaptiveRegenerator } from "./tools/adaptive-regenerator";
 import { AudioReasoningTool } from "./tools/audio-reasoning-tool";
 import { NeuralSampler } from "./tools/neural-sampler";
 import { SynthesisDesigner } from "./tools/synthesis-designer";
-import { SequencerView } from "./views/sequencer-view";
 import { 
   FileAudio, 
   Layers, 
@@ -17,16 +16,12 @@ import {
   Brain, 
   Scissors,
   Activity,
-  Zap,
-  Waves,
-  Sparkles,
-  LayoutGrid
+  Sparkles
 } from "lucide-react";
 
 export function ProductionLab() {
   return (
     <div className="flex flex-col gap-6 md:gap-10 h-full max-w-7xl mx-auto px-4 md:px-8">
-      {/* Dynamic Header */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 py-8 md:py-12 border-b border-white/10">
         <div className="space-y-4 text-center lg:text-left">
           <div className="flex items-center justify-center lg:justify-start gap-4">
@@ -37,7 +32,7 @@ export function ProductionLab() {
             Spectrum<span className="text-primary neon-text-primary">Lab</span>
           </h2>
           <p className="text-muted-foreground text-lg md:text-2xl font-medium tracking-tight max-w-3xl mx-auto lg:mx-0">
-            The heart of your neural studio. Follow the steps below to build your project DNA.
+            Build your project DNA. Follow the steps below to capture, split, and reinvent your sound.
           </p>
         </div>
         
@@ -53,7 +48,6 @@ export function ProductionLab() {
       </div>
 
       <Tabs defaultValue="source" className="w-full h-full flex flex-col">
-        {/* Simplified Mobile-Ready Steps */}
         <div className="flex justify-start md:justify-center mb-8 md:mb-16 overflow-x-auto no-scrollbar pb-4 -mx-4 px-4 md:mx-0 md:px-0">
           <TabsList className="bg-white/5 border border-white/15 p-2 rounded-full md:rounded-[3.5rem] shadow-2xl flex h-auto backdrop-blur-xl shrink-0">
             <TabsTrigger value="source" className="gap-3 px-6 md:px-10 py-4 md:py-6 rounded-full md:rounded-[3rem] data-[state=active]:bg-white/10 data-[state=active]:text-primary group shrink-0">
@@ -62,11 +56,11 @@ export function ProductionLab() {
             </TabsTrigger>
             <TabsTrigger value="isolate" className="gap-3 px-6 md:px-10 py-4 md:py-6 rounded-full md:rounded-[3rem] data-[state=active]:bg-primary/20 data-[state=active]:text-primary group shrink-0">
               <Layers className="w-4 h-4 md:w-6 md:h-6" />
-              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">2. Split</span>
+              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">2. Split Instruments</span>
             </TabsTrigger>
             <TabsTrigger value="evolve" className="gap-3 px-6 md:px-10 py-4 md:py-6 rounded-full md:rounded-[3rem] data-[state=active]:bg-accent/20 data-[state=active]:text-accent group shrink-0">
               <Wand2 className="w-4 h-4 md:w-6 md:h-6" />
-              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">3. Remix</span>
+              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">3. Remix Ideas</span>
             </TabsTrigger>
             <TabsTrigger value="alchemist" className="gap-3 px-6 md:px-10 py-4 md:py-6 rounded-full md:rounded-[3rem] data-[state=active]:bg-white/10 group shrink-0">
               <Sparkles className="w-4 h-4 md:w-6 md:h-6" />
@@ -74,7 +68,7 @@ export function ProductionLab() {
             </TabsTrigger>
             <TabsTrigger value="analyze" className="gap-3 px-6 md:px-10 py-4 md:py-6 rounded-full md:rounded-[3rem] data-[state=active]:bg-white/10 group shrink-0">
               <Brain className="w-4 h-4 md:w-6 md:h-6" />
-              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">5. Report</span>
+              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">5. Sound Report</span>
             </TabsTrigger>
             <TabsTrigger value="sampler" className="gap-3 px-6 md:px-10 py-4 md:py-6 rounded-full md:rounded-[3rem] data-[state=active]:bg-white/10 group shrink-0">
               <Scissors className="w-4 h-4 md:w-6 md:h-6" />
