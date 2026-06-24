@@ -31,32 +31,23 @@ import { WaveformViewer } from "../audio/waveform-viewer";
 import { useAuth, useFirestore } from "@/firebase";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import { cn } from "@/lib/utils";
-import { useWorkstation } from "../morpho-shell";
+import { useWorkstation, type SessionStem } from "../morpho-shell";
 
 export function StemSeparator() {
-  const { setSessionStems, setActiveWindow } = useWorkstation();
+  const { setSessionStems, setActiveWindow, projectSource } = useWorkstation();
   const [isProcessing, setIsProcessing] = useState(false);
   const [progress, setProgress] = useState(0);
   const [stems, setStems] = useState<any>(null);
-  const [originalUri, setOriginalUri] = useState<string | null>(null);
-  const [fileName, setFileName] = useState("");
   
   const { user } = useAuth();
   const db = useFirestore();
   const { toast } = useToast();
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const selectedFile = e.target.files?.[0];
-    if (selectedFile) {
-      setFileName(selectedFile.name.split('.')[0]);
-      const reader = new FileReader();
-      reader.onload = (e) => setOriginalUri(e.target?.result as string);
-      reader.readAsDataURL(selectedFile);
-    }
-  };
-
   const processStems = async () => {
-    if (!originalUri) return;
+    if (!projectSource) {
+      toast({ variant: "destructive", title: "No Sound", description: "Please add a sound first." });
+      return;
+    };
     setIsProcessing(true);
     setProgress(5);
     try {
@@ -65,30 +56,30 @@ export function StemSeparator() {
         return p + Math.random() * 8;
       }), 450);
       
-      const result = await isolateStems({ audioDataUri: originalUri });
+      const result = await isolateStems({ audioDataUri: projectSource });
       
       clearInterval(interval);
       setProgress(100);
       setStems(result);
 
-      // Route stems to Mixer session
-      const routedStems = [
-        { id: 'vocals', name: 'Vocals', type: 'vocal', audioData: result.vocals, color: 'primary' as const },
-        { id: 'drums', name: 'Drums', type: 'drums', audioData: result.drums, color: 'accent' as const },
-        { id: 'bass', name: 'Bass', type: 'bass', audioData: result.bass, color: 'foreground' as const },
-        { id: 'other', name: 'Other', type: 'other', audioData: result.other, color: 'muted-foreground' as const },
+      // Route stems to the Studio Session
+      const routedStems: SessionStem[] = [
+        { id: 'vocals', name: 'Vocals', type: 'vocal', audioData: result.vocals, color: 'primary' },
+        { id: 'drums', name: 'Drums', type: 'drums', audioData: result.drums, color: 'accent' },
+        { id: 'bass', name: 'Bass', type: 'bass', audioData: result.bass, color: 'foreground' },
+        { id: 'other', name: 'Piano & Synth', type: 'other', audioData: result.other, color: 'muted-foreground' },
       ];
       setSessionStems(routedStems);
       
       toast({ 
         title: "Instruments Separated!", 
-        description: "The tracks have been routed to the Studio Mixer." 
+        description: "Tracks have been routed to the Studio Mixer." 
       });
     } catch (err: any) {
       toast({ 
         variant: "destructive", 
-        title: "AI Error", 
-        description: "Something went wrong while trying to split the instruments." 
+        title: "Split Error", 
+        description: "The AI is having trouble separating this specific sound." 
       });
     } finally {
       setIsProcessing(false);
@@ -99,7 +90,7 @@ export function StemSeparator() {
     if (!user || !db) return;
     try {
       await addDoc(collection(db, "users", user.uid, "samples"), {
-        name: `${fileName} (${type.toUpperCase()})`,
+        name: `Isolated ${type.toUpperCase()}`,
         userId: user.uid,
         audioData: data,
         type: type === 'vocals' ? 'vocal' : 'instrumental',
@@ -108,24 +99,24 @@ export function StemSeparator() {
         key: stems?.analysis?.key || "C Major",
         createdAt: serverTimestamp(),
       });
-      toast({ title: "Saved to Library", description: `Your ${type} track is now saved in your collection.` });
+      toast({ title: "Saved!", description: `The ${type} track is now in your collection.` });
     } catch (err: any) {
-      toast({ variant: "destructive", title: "Save Error", description: "Could not save this instrument part." });
+      toast({ variant: "destructive", title: "Save Error", description: "Could not save this instrument." });
     }
   };
 
   return (
-    <Card className="glass-panel border-white/15 bg-white/[0.01] rounded-[4.5rem] overflow-hidden shadow-[0_60px_150px_rgba(0,0,0,0.8)] transition-all duration-700 hover:border-primary/40">
-      <CardHeader className="p-20 pb-12 bg-gradient-to-b from-white/[0.05] to-transparent">
+    <Card className="glass-panel border-white/15 bg-white/[0.01] rounded-[4.5rem] overflow-hidden shadow-2xl transition-all duration-700 hover:border-primary/40">
+      <CardHeader className="p-8 md:p-20 pb-12 bg-gradient-to-b from-white/[0.05] to-transparent">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-12">
           <div className="space-y-6">
             <div className="flex items-center gap-6 mb-2">
                <Layers className="w-14 h-14 text-primary neon-pulse" />
-               <Badge variant="outline" className="bg-primary/15 text-primary border-primary/25 text-[12px] font-black tracking-[0.5em] px-10 py-4 rounded-full uppercase">Instrument Splitter</Badge>
+               <Badge variant="outline" className="bg-primary/15 text-primary border-primary/25 text-[12px] font-black tracking-[0.5em] px-10 py-4 rounded-full uppercase">Neural Instrument Splitter</Badge>
             </div>
-            <CardTitle className="text-7xl font-headline font-black tracking-tighter uppercase italic">Split Instruments</CardTitle>
-            <CardDescription className="text-muted-foreground font-medium text-2xl max-w-2xl leading-relaxed">
-              Use AI to break any song apart. All tracks will be automatically routed to the **Mixer Studio**.
+            <CardTitle className="text-5xl md:text-7xl font-headline font-black tracking-tighter uppercase italic leading-none">Split Instruments</CardTitle>
+            <CardDescription className="text-muted-foreground font-medium text-xl md:text-2xl max-w-2xl leading-relaxed">
+              Use AI to pull a song apart. Every instrument will be sent to the **Mixer Studio** automatically.
             </CardDescription>
           </div>
           
@@ -133,118 +124,83 @@ export function StemSeparator() {
              {stems && (
                <Button 
                 onClick={() => setActiveWindow('mixing')}
-                className="h-24 px-10 bg-accent text-accent-foreground font-black text-2xl rounded-full gap-4 hover:scale-105 transition-all shadow-glow-accent"
+                className="h-20 px-10 bg-accent text-accent-foreground font-black text-xl rounded-full gap-4 hover:scale-105 transition-all shadow-glow-accent"
                >
                  <ArrowRight className="w-8 h-8" />
-                 Open Mixer
+                 View Mixer
                </Button>
              )}
           </div>
         </div>
       </CardHeader>
 
-      <CardContent className="p-20 pt-0 space-y-24">
-        {!originalUri ? (
-          <div className="group relative h-[550px] border-2 border-dashed border-white/15 rounded-[5.5rem] bg-white/[0.02] flex flex-col items-center justify-center gap-12 transition-all duration-700 hover:bg-white/[0.04] hover:border-primary/60 cursor-pointer overflow-hidden shadow-inner spectrum-grid">
-            <div className="absolute inset-0 bg-gradient-to-tr from-primary/15 via-transparent to-accent/15 opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
-            <div className="w-36 h-36 rounded-[4rem] bg-white/5 flex items-center justify-center group-hover:bg-primary/25 transition-all duration-700 shadow-2xl relative z-10 border border-white/15 group-hover:border-primary/50 group-hover:scale-110">
-              <Upload className="w-18 h-18 text-muted-foreground group-hover:text-primary transition-colors" />
-            </div>
-            <div className="text-center px-24 relative z-10">
-              <p className="text-5xl font-black uppercase tracking-tighter italic group-hover:neon-text-primary transition-all duration-700">Add Your Song</p>
-              <p className="text-xl text-muted-foreground mt-8 max-w-md leading-relaxed font-medium mx-auto">
-                Upload any track to pull it apart. The AI will find every individual sound and route it to the Mixer.
-              </p>
-            </div>
-            <Input type="file" accept="audio/*" className="absolute inset-0 opacity-0 cursor-pointer z-20" onChange={handleFileChange} />
+      <CardContent className="p-8 md:p-20 pt-0 space-y-16">
+        {!projectSource ? (
+          <div className="p-20 border-2 border-dashed border-white/10 rounded-[4rem] text-center space-y-8 bg-white/[0.02]">
+             <div className="w-24 h-24 rounded-full bg-white/5 mx-auto flex items-center justify-center opacity-30">
+                <Music className="w-10 h-10" />
+             </div>
+             <p className="text-2xl font-black uppercase tracking-widest opacity-40">No Sound Loaded Yet</p>
+             <Button onClick={() => setActiveWindow('production')} variant="outline" className="rounded-full h-14 px-10">Add a Sound First</Button>
           </div>
         ) : (
-          <div className="space-y-24">
-            <div className="p-20 bg-black/60 rounded-[6rem] border border-white/15 space-y-16 shadow-[0_50px_100px_rgba(0,0,0,0.7)] relative overflow-hidden transition-all duration-700 group hover:border-white/30">
-              <div className="flex items-center justify-between relative z-10">
-                <div className="flex items-center gap-10">
-                   <div className="w-28 h-28 rounded-[3.5rem] bg-white/5 flex items-center justify-center border border-white/15 shadow-2xl transition-all duration-500 group-hover:scale-110">
-                      <Music className="w-14 h-14 text-primary" />
-                   </div>
-                   <div className="space-y-3">
-                      <h4 className="text-5xl font-black text-foreground uppercase italic tracking-wide neon-text-primary">{fileName}</h4>
-                      <div className="flex gap-6">
-                        <Badge variant="secondary" className="text-[12px] font-black px-6 py-2.5 bg-white/10 tracking-[0.3em] uppercase rounded-full border-white/10">High Fidelity</Badge>
-                        <Badge variant="secondary" className="text-[12px] font-black px-6 py-2.5 bg-white/10 tracking-[0.3em] uppercase rounded-full border-white/10">Studio Sync</Badge>
-                      </div>
-                   </div>
-                </div>
-                <Button variant="ghost" size="sm" onClick={() => {setOriginalUri(null); setStems(null);}} className="h-20 px-12 rounded-[2.5rem] text-[13px] font-black tracking-[0.3em] uppercase hover:bg-destructive/15 text-muted-foreground hover:text-destructive transition-all group/btn">
-                  <Trash2 className="w-7 h-7 mr-5 group-hover/btn:animate-bounce" /> Remove
-                </Button>
-              </div>
-              
-              <div className="relative z-10 rounded-[4rem] overflow-hidden border border-white/10 bg-black/50 p-6 shadow-inner">
-                <WaveformViewer audioDataUri={originalUri} color="hsl(var(--muted-foreground) / 0.6)" height={280} />
-              </div>
-            </div>
-
+          <div className="space-y-16">
             {isProcessing ? (
-              <div className="space-y-12 px-20 py-24 bg-white/[0.03] rounded-[6rem] border border-white/15 animate-float shadow-[0_60px_120px_rgba(0,0,0,0.8)]">
+              <div className="space-y-12 px-10 md:px-20 py-16 md:py-24 bg-white/[0.03] rounded-[4rem] border border-white/15 animate-float shadow-2xl">
                 <div className="flex justify-between items-center text-[16px] font-black uppercase tracking-[0.6em] text-primary">
                   <span className="flex items-center gap-8">
                     <RefreshCcw className="w-8 h-8 animate-spin" />
-                    Extracting & Routing Stems...
+                    Splitting Tracks...
                   </span>
                   <span className="font-mono text-4xl neon-text-primary">{Math.floor(progress)}%</span>
                 </div>
-                <Progress value={progress} className="h-8 bg-white/10 rounded-full overflow-hidden shadow-inner border border-white/5" />
-                <p className="text-center text-[13px] text-muted-foreground uppercase tracking-[0.5em] font-black opacity-70">Neural Bus Assignment Active</p>
+                <Progress value={progress} className="h-6 bg-white/10 rounded-full" />
               </div>
             ) : !stems ? (
               <div className="flex justify-center">
                 <Button 
                   onClick={processStems} 
-                  className="w-full max-w-5xl h-36 text-5xl font-black bg-primary text-primary-foreground hover:scale-[1.03] transition-all shadow-[0_40px_120px_rgba(168,85,247,0.6)] rounded-[3.5rem] gap-10 group relative overflow-hidden"
+                  className="w-full max-w-5xl h-32 md:h-36 text-4xl md:text-5xl font-black bg-primary text-primary-foreground hover:scale-[1.03] transition-all shadow-glow-primary rounded-[3.5rem] gap-10 group relative overflow-hidden"
                 >
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
-                  <Zap className="w-14 h-14 fill-current group-hover:animate-bounce" />
+                  <Zap className="w-12 h-12 md:w-14 md:h-14 fill-current group-hover:animate-bounce" />
                   Split Instruments
                 </Button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 animate-in fade-in slide-in-from-bottom-24 duration-1000">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 animate-in fade-in slide-in-from-bottom-12 duration-1000">
                 {[
                   { id: 'vocals', label: 'Vocals', icon: Mic2, color: 'primary', data: stems.vocals },
                   { id: 'drums', label: 'Drums', icon: Disc, color: 'accent', data: stems.drums },
                   { id: 'bass', label: 'Bass', icon: Activity, color: 'foreground', data: stems.bass },
-                  { id: 'piano', label: 'Piano', icon: Piano, color: 'primary', data: stems.other },
-                  { id: 'guitar', label: 'Guitar', icon: Guitar, color: 'accent', data: stems.other },
-                  { id: 'other', label: 'Other', icon: Music2, color: 'muted-foreground', data: stems.other },
+                  { id: 'other', label: 'Music', icon: Piano, color: 'muted-foreground', data: stems.other },
                 ].map((stem) => (
-                  <Card key={stem.id} className="bg-white/5 border-white/15 hover:border-white/40 transition-all duration-500 group rounded-[5rem] overflow-hidden shadow-[0_40px_100px_rgba(0,0,0,0.6)] hover:-translate-y-8 relative">
-                    <CardHeader className="p-14 pb-10 relative z-10">
-                      <div className="flex items-center justify-between mb-12">
+                  <Card key={stem.id} className="bg-white/5 border-white/15 hover:border-white/40 transition-all duration-500 group rounded-[4rem] overflow-hidden shadow-2xl relative">
+                    <CardHeader className="p-10 pb-6 relative z-10">
+                      <div className="flex items-center justify-between mb-8">
                         <div className={cn(
-                          "p-10 rounded-[2.5rem] bg-black/70 shadow-2xl border border-white/10 group-hover:scale-110 transition-transform duration-500", 
-                          `text-${stem.color === 'foreground' ? 'foreground' : (stem.color === 'primary' ? 'primary' : (stem.color === 'accent' ? 'accent' : 'muted-foreground'))}`
+                          "p-8 rounded-[2rem] bg-black/70 border border-white/10 group-hover:scale-110 transition-transform", 
+                          stem.color === 'primary' ? 'text-primary' : (stem.color === 'accent' ? 'text-accent' : 'text-foreground')
                         )}>
-                          <stem.icon className="w-14 h-14" />
+                          <stem.icon className="w-10 h-10" />
                         </div>
                         <Button 
                           variant="ghost" 
                           size="icon" 
-                          className="h-20 w-20 hover:bg-white/15 rounded-full text-muted-foreground hover:text-foreground transition-all group/save"
+                          className="h-14 w-14 hover:bg-white/15 rounded-full"
                           onClick={() => saveStem(stem.id, stem.data)}
                         >
-                          <Save className="w-9 h-9 group-hover/save:scale-125 transition-transform" />
+                          <Save className="w-6 h-6" />
                         </Button>
                       </div>
-                      <div className="space-y-3">
-                        <span className="text-[14px] font-black uppercase tracking-[0.5em] text-muted-foreground">{stem.label}</span>
-                      </div>
+                      <span className="text-[14px] font-black uppercase tracking-[0.5em] text-muted-foreground">{stem.label}</span>
                     </CardHeader>
-                    <CardContent className="p-14 pt-0 relative z-10">
-                      <div className="rounded-[3rem] overflow-hidden bg-black/70 border border-white/10 p-3 shadow-inner">
+                    <CardContent className="p-10 pt-0 relative z-10">
+                      <div className="rounded-[2.5rem] overflow-hidden bg-black/70 border border-white/10 p-2">
                         <WaveformViewer 
                           audioDataUri={stem.data} 
-                          height={120} 
-                          color={`hsl(var(--${stem.color === 'foreground' ? 'foreground' : (stem.color === 'primary' ? 'primary' : (stem.color === 'accent' ? 'accent' : 'muted-foreground'))}))`} 
+                          height={100} 
+                          color={`hsl(var(--${stem.color}))`} 
                         />
                       </div>
                     </CardContent>

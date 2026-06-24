@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useState, createContext, useContext } from "react";
+import React, { useState, createContext, useContext, useEffect } from "react";
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import { MorphoSidebar } from "./morpho-sidebar";
 import { ProductionLab } from "./production-lab";
@@ -14,7 +14,7 @@ import { FirebaseErrorListener } from "@/components/FirebaseErrorListener";
 
 export type WorkstationWindow = "production" | "performance" | "mixing" | "mastering" | "library";
 
-interface SessionStem {
+export interface SessionStem {
   id: string;
   name: string;
   type: string;
@@ -101,7 +101,7 @@ export function MorphoShell() {
           <MorphoSidebar activeWindow={activeWindow} setActiveWindow={setActiveWindow} />
           <SidebarInset className="flex flex-col flex-1 overflow-hidden">
             <TopBar />
-            <div className="flex-1 overflow-auto px-6 py-8">
+            <div className="flex-1 overflow-auto">
               {activeWindow === "production" && <ProductionLab />}
               {activeWindow === "performance" && <PerformanceView />}
               {activeWindow === "mixing" && <MixerView />}

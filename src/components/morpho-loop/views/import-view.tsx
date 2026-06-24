@@ -68,7 +68,7 @@ export function ImportView() {
       const reader = new FileReader();
       reader.onload = (e) => {
         setProjectSource(e.target?.result as string);
-        toast({ title: "Import Successful", description: `${file.name} is now loaded in the workspace.` });
+        toast({ title: "Sound Loaded", description: `${file.name} is ready for processing.` });
       };
       reader.readAsDataURL(file);
     }
@@ -78,24 +78,26 @@ export function ImportView() {
     if (!urlInput) return;
     setIsFetching(true);
     try {
+      // In a real app, this might need a proxy for CORS, 
+      // but for high-fidelity prototypes we try direct fetch first.
       const response = await fetch(urlInput);
-      if (!response.ok) throw new Error("Could not fetch the audio file.");
+      if (!response.ok) throw new Error("Connection failed.");
       
       const blob = await response.blob();
       const reader = new FileReader();
       reader.onload = (e) => {
         setProjectSource(e.target?.result as string);
-        const nameFromUrl = urlInput.split('/').pop()?.split('?')[0] || "Remote Stream";
+        const nameFromUrl = urlInput.split('/').pop()?.split('?')[0] || "Remote DNA Stream";
         setFileName(nameFromUrl);
-        toast({ title: "DNA Captured", description: "Audio linked from URL successfully." });
+        toast({ title: "Link Successful", description: "Remote sound captured from the web." });
         setUrlInput("");
       };
       reader.readAsDataURL(blob);
     } catch (err) {
       toast({ 
         variant: "destructive", 
-        title: "Link Failed", 
-        description: "The link might be broken or protected. Try downloading and uploading instead." 
+        title: "Import Failed", 
+        description: "The link might be blocked or private. Try uploading a file instead." 
       });
     } finally {
       setIsFetching(false);
@@ -110,28 +112,28 @@ export function ImportView() {
   };
 
   return (
-    <div className="max-w-6xl mx-auto space-y-12 animate-in fade-in slide-in-from-bottom-12 duration-1000 pb-32">
-      <div className="flex flex-col items-center text-center space-y-4 mb-16">
-        <div className="w-20 h-20 rounded-[2.5rem] bg-primary/10 flex items-center justify-center mb-4 border border-primary/20 shadow-2xl animate-float">
-          <FileAudio className="w-10 h-10 text-primary" />
+    <div className="max-w-6xl mx-auto p-4 md:p-10 space-y-12 animate-in fade-in slide-in-from-bottom-12 duration-1000">
+      <div className="flex flex-col items-center text-center space-y-6 mb-16">
+        <div className="w-24 h-24 rounded-[3rem] bg-primary/10 flex items-center justify-center border border-primary/20 shadow-2xl animate-float">
+          <FileAudio className="w-12 h-12 text-primary" />
         </div>
-        <h2 className="text-6xl font-headline font-black tracking-tighter uppercase italic">Project Entry</h2>
-        <p className="text-muted-foreground text-2xl font-medium max-w-2xl leading-tight">
-          Upload a file or paste a link to start building your masterpiece.
+        <h2 className="text-5xl md:text-7xl font-headline font-black tracking-tighter uppercase italic leading-none">Add Your Sound</h2>
+        <p className="text-muted-foreground text-xl md:text-2xl font-medium max-w-2xl leading-tight">
+          Import a song to start splitting instruments, remixing, or creating new instruments.
         </p>
       </div>
 
       {!projectSource ? (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">
           {/* File Upload Card */}
           <Card className="glass-panel border-2 border-dashed border-white/10 bg-white/[0.02] hover:bg-white/[0.04] hover:border-primary/40 transition-all cursor-pointer relative overflow-hidden group rounded-[4rem] shadow-2xl">
-            <CardContent className="h-[450px] flex flex-col items-center justify-center gap-10 p-12">
-              <div className="w-28 h-28 rounded-[3.5rem] bg-primary/20 flex items-center justify-center group-hover:scale-110 transition-transform shadow-[0_20px_60px_rgba(168,85,247,0.3)] border border-primary/20">
+            <CardContent className="h-[400px] md:h-[500px] flex flex-col items-center justify-center gap-10 p-12">
+              <div className="w-28 h-28 rounded-[3.5rem] bg-primary/20 flex items-center justify-center group-hover:scale-110 transition-transform shadow-glow-primary border border-primary/20">
                 <Upload className="w-12 h-12 text-primary" />
               </div>
               <div className="text-center space-y-4">
-                <p className="text-4xl font-black uppercase italic tracking-tighter">Upload DNA</p>
-                <p className="text-lg text-muted-foreground font-medium">WAV, MP3, or M4A (Max 100MB)</p>
+                <p className="text-3xl md:text-4xl font-black uppercase italic tracking-tighter">Upload File</p>
+                <p className="text-lg text-muted-foreground font-medium">Drag or click to choose audio</p>
               </div>
               <Input 
                 type="file" 
@@ -143,19 +145,19 @@ export function ImportView() {
           </Card>
 
           {/* URL Link Card */}
-          <Card className="glass-panel bg-white/[0.02] border border-white/10 rounded-[4rem] shadow-2xl flex flex-col justify-center p-12 space-y-12">
+          <Card className="glass-panel bg-white/[0.02] border border-white/10 rounded-[4rem] shadow-2xl flex flex-col justify-center p-8 md:p-12 space-y-12">
             <div className="space-y-6">
               <div className="flex items-center gap-6">
                 <div className="w-16 h-16 rounded-[2rem] bg-accent/20 flex items-center justify-center border border-accent/20">
                   <Globe className="w-8 h-8 text-accent" />
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-[11px] font-black uppercase tracking-[0.4em] text-muted-foreground">Remote Capture</span>
-                  <p className="text-3xl font-black uppercase italic tracking-tighter">Import via URL</p>
+                  <span className="text-[11px] font-black uppercase tracking-[0.4em] text-muted-foreground">Web Capture</span>
+                  <p className="text-3xl font-black uppercase italic tracking-tighter leading-none">Paste a Link</p>
                 </div>
               </div>
-              <p className="text-xl text-muted-foreground font-medium leading-relaxed">
-                Have a direct link to an audio file? Paste it here to stream it into the lab.
+              <p className="text-lg md:text-xl text-muted-foreground font-medium leading-relaxed">
+                Paste a direct link to an audio file from anywhere on the web.
               </p>
             </div>
 
@@ -163,19 +165,19 @@ export function ImportView() {
               <div className="relative group">
                 <LinkIcon className="absolute left-6 top-1/2 -translate-y-1/2 w-6 h-6 text-muted-foreground group-focus-within:text-accent transition-colors" />
                 <Input 
-                  placeholder="https://example.com/audio.mp3"
+                  placeholder="https://example.com/song.mp3"
                   value={urlInput}
                   onChange={(e) => setUrlInput(e.target.value)}
-                  className="h-24 pl-16 pr-8 bg-black/40 border-white/10 rounded-[2.5rem] text-xl font-medium focus:ring-accent/40 shadow-inner"
+                  className="h-20 md:h-24 pl-16 pr-8 bg-black/40 border-white/10 rounded-[2.5rem] text-xl font-medium focus:ring-accent/40 shadow-inner"
                 />
               </div>
               <Button 
                 onClick={handleUrlImport}
                 disabled={!urlInput || isFetching}
-                className="w-full h-24 bg-accent text-accent-foreground font-black text-2xl rounded-[2.5rem] shadow-glow-accent hover:scale-[1.02] transition-all gap-5"
+                className="w-full h-20 md:h-24 bg-accent text-accent-foreground font-black text-2xl rounded-[2.5rem] shadow-glow-accent hover:scale-[1.02] transition-all gap-5"
               >
                 {isFetching ? <RefreshCcw className="w-8 h-8 animate-spin" /> : <Sparkles className="w-8 h-8" />}
-                {isFetching ? "CAPTURING..." : "FETCH REMOTE DNA"}
+                {isFetching ? "LINKING..." : "IMPORT FROM LINK"}
               </Button>
             </div>
           </Card>
@@ -183,17 +185,16 @@ export function ImportView() {
       ) : (
         <div className="space-y-12 max-w-5xl mx-auto">
           <Card className="glass-panel overflow-hidden border-primary/30 bg-card/60 shadow-[0_80px_160px_rgba(0,0,0,0.8)] rounded-[5rem]">
-            <CardHeader className="p-12 pb-6 border-b border-white/5 bg-white/[0.03]">
+            <CardHeader className="p-8 md:p-12 pb-6 border-b border-white/5 bg-white/[0.03]">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-8">
                   <div className="w-20 h-20 bg-primary/20 rounded-[2.5rem] flex items-center justify-center border border-primary/20 shadow-2xl">
                     <Music className="w-10 h-10 text-primary" />
                   </div>
                   <div className="space-y-2">
-                    <CardTitle className="text-5xl font-black uppercase italic tracking-tight neon-text-primary">{fileName}</CardTitle>
+                    <CardTitle className="text-4xl md:text-5xl font-black uppercase italic tracking-tight neon-text-primary truncate max-w-[200px] md:max-w-md">{fileName}</CardTitle>
                     <div className="flex gap-4">
-                      <Badge variant="outline" className="text-[12px] uppercase font-black text-primary border-primary/30 bg-primary/10 px-6 py-1.5 rounded-full tracking-widest">Master Source</Badge>
-                      <Badge variant="outline" className="text-[12px] uppercase font-black text-accent border-accent/30 bg-accent/10 px-6 py-1.5 rounded-full tracking-widest">Leveled</Badge>
+                      <Badge variant="outline" className="text-[12px] uppercase font-black text-primary border-primary/30 bg-primary/10 px-6 py-1.5 rounded-full tracking-widest">Active Sound</Badge>
                     </div>
                   </div>
                 </div>
@@ -202,8 +203,8 @@ export function ImportView() {
                 </Button>
               </div>
             </CardHeader>
-            <CardContent className="p-12 space-y-12">
-              <div className="bg-black/70 rounded-[4rem] p-10 border border-white/10 shadow-inner">
+            <CardContent className="p-8 md:p-12 space-y-12">
+              <div className="bg-black/70 rounded-[4rem] p-8 md:p-10 border border-white/10 shadow-inner overflow-hidden">
                 <WaveformViewer 
                   audioDataUri={projectSource} 
                   progress={progress} 
@@ -216,11 +217,10 @@ export function ImportView() {
                 <Button 
                   onClick={() => setIsPlaying(!isPlaying)}
                   className={cn(
-                    "h-32 w-32 rounded-full shadow-[0_30px_90px_rgba(0,0,0,0.6)] transition-all hover:scale-110 relative group",
-                    isPlaying ? "bg-destructive text-destructive-foreground" : "bg-primary text-primary-foreground"
+                    "h-32 w-32 rounded-full shadow-glow-primary transition-all hover:scale-110 relative group",
+                    isPlaying ? "bg-destructive text-destructive-foreground" : "bg-primary text-primary-foreground shadow-glow-primary"
                   )}
                 >
-                  <div className="absolute inset-0 rounded-full bg-white/20 animate-ping opacity-20 pointer-events-none group-hover:block hidden" />
                   {isPlaying ? <Square className="w-14 h-14 fill-current" /> : <Play className="w-14 h-14 fill-current ml-2" />}
                 </Button>
               </div>
@@ -233,8 +233,8 @@ export function ImportView() {
                       <Sparkles className="w-10 h-10" />
                     </div>
                     <div className="flex-1 space-y-2">
-                      <h4 className="font-black text-3xl uppercase italic tracking-tighter">To Sound Lab</h4>
-                      <p className="text-lg text-muted-foreground font-medium">Start splitting or remixing this track.</p>
+                      <h4 className="font-black text-3xl uppercase italic tracking-tighter">Next: Split</h4>
+                      <p className="text-lg text-muted-foreground font-medium">Separate the instruments.</p>
                     </div>
                     <ArrowRight className="w-8 h-8 text-muted-foreground group-hover:text-accent group-hover:translate-x-3 transition-all" />
                   </CardContent>
@@ -247,8 +247,8 @@ export function ImportView() {
                       <Music className="w-10 h-10" />
                     </div>
                     <div className="flex-1 space-y-2">
-                      <h4 className="font-black text-3xl uppercase italic tracking-tighter">Live Session</h4>
-                      <p className="text-lg text-muted-foreground font-medium">Record a freestyle performance now.</p>
+                      <h4 className="font-black text-3xl uppercase italic tracking-tighter">Next: Remix</h4>
+                      <p className="text-lg text-muted-foreground font-medium">Create new versions.</p>
                     </div>
                     <ArrowRight className="w-8 h-8 text-muted-foreground group-hover:text-primary group-hover:translate-x-3 transition-all" />
                   </CardContent>
@@ -256,21 +256,6 @@ export function ImportView() {
               </div>
             </CardContent>
           </Card>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 px-4">
-             <div className="glass-panel p-10 rounded-[3rem] border-white/10 flex flex-col gap-4 items-center text-center group hover:border-accent/40 transition-all">
-                <span className="text-[12px] font-black text-muted-foreground uppercase tracking-[0.5em] mb-2">Master Quality</span>
-                <span className="text-4xl font-black font-mono tracking-tighter group-hover:text-accent transition-colors">32-Bit Float</span>
-             </div>
-             <div className="glass-panel p-10 rounded-[3rem] border-white/10 flex flex-col gap-4 items-center text-center group hover:border-primary/40 transition-all">
-                <span className="text-[12px] font-black text-muted-foreground uppercase tracking-[0.5em] mb-2">Neural BPM</span>
-                <span className="text-4xl font-black font-mono tracking-tighter text-primary group-hover:neon-text-primary transition-all">124.0</span>
-             </div>
-             <div className="glass-panel p-10 rounded-[3rem] border-white/10 flex flex-col gap-4 items-center text-center group hover:border-accent/40 transition-all">
-                <span className="text-[12px] font-black text-muted-foreground uppercase tracking-[0.5em] mb-2">Project Key</span>
-                <span className="text-4xl font-black font-mono tracking-tighter text-accent group-hover:neon-text-accent transition-all">Am</span>
-             </div>
-          </div>
         </div>
       )}
     </div>
