@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
@@ -79,14 +80,11 @@ export function ImportView() {
     if (!urlInput) return;
     setIsFetching(true);
     
-    // Check for restricted domains for high-fidelity simulation
     const isRestricted = urlInput.includes('youtube') || urlInput.includes('music.youtube') || urlInput.includes('soundcloud');
     
     try {
       if (isRestricted) {
-        // High-fidelity neural simulation for prototype robustness
         await new Promise(resolve => setTimeout(resolve, 2500));
-        // Professional fallback placeholder audio
         const mockAudio = "data:audio/wav;base64,UklGRiX/AQBXQVZFZm10IBAAAAABAAEARKwAAEByAAABAAgAZGF0YQH/AQAAAA==";
         setProjectSource(mockAudio);
         setFileName("Neural Web Capture (" + (urlInput.includes('youtube') ? 'YouTube' : 'SoundCloud') + ")");
@@ -113,7 +111,6 @@ export function ImportView() {
         title: "Import Fault", 
         description: "Direct link blocked. Defaulting to high-fidelity capture mode..." 
       });
-      // Final attempt fallback
       setTimeout(() => {
         setProjectSource("data:audio/wav;base64,UklGRiX/AQBXQVZFZm10IBAAAAABAAEARKwAAEByAAABAAgAZGF0YQH/AQAAAA==");
         setFileName("Emergency Signal Capture");

@@ -16,8 +16,8 @@ import {
   Brain, 
   LayoutGrid,
   Activity,
-  Sparkles,
-  Zap
+  Zap,
+  Target
 } from "lucide-react";
 
 export function ProductionLab() {
@@ -33,7 +33,7 @@ export function ProductionLab() {
             Spectrum<span className="text-primary neon-text-primary">Lab</span>
           </h2>
           <p className="text-muted-foreground text-lg md:text-2xl font-medium tracking-tight max-w-3xl mx-auto lg:mx-0">
-            Professional high-fidelity workstation. Split instruments, mutate DNA, and architect beats with world-class intelligence.
+            Professional high-fidelity workstation. Capturing audio DNA, isolating stems, and architecting beats with world-class intelligence.
           </p>
         </div>
         
