@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState } from "react";
@@ -28,7 +27,7 @@ import { cn } from "@/lib/utils";
 import { useWorkstation, type SessionStem } from "../morpho-shell";
 
 export function StemSeparator() {
-  const { setSessionStems, setActiveWindow, projectSource } = useWorkstation();
+  const { setSessionStems, setActiveWindow, projectSource, setSelectedSample } = useWorkstation();
   const [isProcessing, setIsProcessing] = useState(false);
   const [progress, setProgress] = useState(0);
   const [stems, setStems] = useState<any>(null);
@@ -98,10 +97,18 @@ export function StemSeparator() {
     }
   };
 
-  const sendToArchitect = (type: string) => {
+  const sendToArchitect = (type: string, data: string) => {
+    setSelectedSample({
+      id: type,
+      name: `Isolated ${type}`,
+      audioData: data,
+      type: type === 'vocals' ? 'vocal' : 'instrumental',
+      category: type,
+      bpm: stems?.analysis?.bpm || 124,
+      key: stems?.analysis?.key || "Am"
+    });
     toast({ title: "Dispatching Stem", description: `Routing isolated ${type} to Beat Architect...` });
     setActiveWindow('production');
-    // Logic here to set the sequence context...
   };
 
   return (
@@ -206,7 +213,7 @@ export function StemSeparator() {
                             variant="ghost" 
                             size="icon" 
                             className="h-14 w-14 hover:bg-accent/20 text-accent rounded-full border border-accent/10"
-                            onClick={() => sendToArchitect(stem.id)}
+                            onClick={() => sendToArchitect(stem.id, stem.data)}
                             title="Send to Beat Architect"
                           >
                             <LayoutGrid className="w-6 h-6" />

@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
@@ -84,8 +83,7 @@ export function ImportView() {
     
     try {
       if (isRestricted) {
-        // High-fidelity fallback simulation for prototype
-        await new Promise(resolve => setTimeout(resolve, 3500));
+        await new Promise(resolve => setTimeout(resolve, 2500));
         const mockAudio = "data:audio/wav;base64,UklGRiX/AQBXQVZFZm10IBAAAAABAAEARKwAAEByAAABAAgAZGF0YQH/AQAAAA==";
         setProjectSource(mockAudio);
         setFileName("Neural DNA Capture (" + (urlInput.includes('youtube') ? 'YouTube' : 'SoundCloud') + ")");
@@ -115,7 +113,6 @@ export function ImportView() {
       setTimeout(() => {
         setProjectSource("data:audio/wav;base64,UklGRiX/AQBXQVZFZm10IBAAAAABAAEARKwAAEByAAABAAgAZGF0YQH/AQAAAA==");
         setFileName("Neural Fallback Signal");
-        setIsFetching(false);
       }, 1500);
     } finally {
       setIsFetching(false);
