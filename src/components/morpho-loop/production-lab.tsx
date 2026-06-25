@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from "react";
@@ -6,7 +7,7 @@ import { ImportView } from "./views/import-view";
 import { StemSeparator } from "./tools/stem-separator";
 import { AdaptiveRegenerator } from "./tools/adaptive-regenerator";
 import { AudioReasoningTool } from "./tools/audio-reasoning-tool";
-import { NeuralComposer } from "./tools/neural-composer";
+import { NeuralSampler } from "./tools/neural-sampler";
 import { SynthesisDesigner } from "./tools/synthesis-designer";
 import { SequencerView } from "./views/sequencer-view";
 import { 
@@ -14,10 +15,11 @@ import {
   Layers, 
   Wand2, 
   Brain, 
+  Scissors,
+  Activity,
   Sparkles,
   LayoutGrid,
-  Activity,
-  Music
+  Mic2
 } from "lucide-react";
 
 export function ProductionLab() {
@@ -27,13 +29,13 @@ export function ProductionLab() {
         <div className="space-y-4 text-center lg:text-left">
           <div className="flex items-center justify-center lg:justify-start gap-4">
              <div className="w-2.5 h-2.5 rounded-full bg-accent neon-pulse-accent" />
-             <span className="text-[10px] md:text-[12px] font-black uppercase tracking-[0.4em] text-accent/90">Sound Laboratory</span>
+             <span className="text-[10px] md:text-[12px] font-black uppercase tracking-[0.4em] text-accent/90">Signal Laboratory</span>
           </div>
           <h2 className="text-5xl md:text-8xl font-headline font-black tracking-tighter uppercase italic leading-none">
             Spectrum<span className="text-primary neon-text-primary">Lab</span>
           </h2>
           <p className="text-muted-foreground text-lg md:text-2xl font-medium tracking-tight max-w-3xl mx-auto lg:mx-0">
-            Build your project DNA. Follow the steps below to capture, split, and reinvent your sound.
+            Build your project DNA. Capture, split, and generate high-fidelity audio with professional neural intelligence.
           </p>
         </div>
         
@@ -55,29 +57,21 @@ export function ProductionLab() {
               <FileAudio className="w-4 h-4 md:w-6 md:h-6" />
               <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">1. Add Sound</span>
             </TabsTrigger>
-            <TabsTrigger value="compose" className="gap-3 px-6 md:px-10 py-4 md:py-6 rounded-full md:rounded-[3rem] data-[state=active]:bg-primary/20 data-[state=active]:text-primary group shrink-0">
-              <Music className="w-4 h-4 md:w-6 md:h-6" />
-              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">2. Compose AI</span>
-            </TabsTrigger>
             <TabsTrigger value="isolate" className="gap-3 px-6 md:px-10 py-4 md:py-6 rounded-full md:rounded-[3rem] data-[state=active]:bg-primary/20 data-[state=active]:text-primary group shrink-0">
               <Layers className="w-4 h-4 md:w-6 md:h-6" />
-              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">3. Split instruments</span>
+              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">2. Split Instruments</span>
             </TabsTrigger>
-            <TabsTrigger value="evolve" className="gap-3 px-6 md:px-10 py-4 md:py-6 rounded-full md:rounded-[3rem] data-[state=active]:bg-accent/20 data-[state=active]:text-accent group shrink-0">
+            <TabsTrigger value="alchemist" className="gap-3 px-6 md:px-10 py-4 md:py-6 rounded-full md:rounded-[3rem] data-[state=active]:bg-accent/20 data-[state=active]:text-accent group shrink-0">
               <Wand2 className="w-4 h-4 md:w-6 md:h-6" />
-              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">4. Remix Ideas</span>
-            </TabsTrigger>
-            <TabsTrigger value="alchemist" className="gap-3 px-6 md:px-10 py-4 md:py-6 rounded-full md:rounded-[3rem] data-[state=active]:bg-white/10 group shrink-0">
-              <Sparkles className="w-4 h-4 md:w-6 md:h-6" />
-              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">5. Alchemist</span>
+              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">3. AI Generator</span>
             </TabsTrigger>
             <TabsTrigger value="sequence" className="gap-3 px-6 md:px-10 py-4 md:py-6 rounded-full md:rounded-[3rem] data-[state=active]:bg-white/10 group shrink-0">
               <LayoutGrid className="w-4 h-4 md:w-6 md:h-6" />
-              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">6. Program Beats</span>
+              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">4. Beat Architect</span>
             </TabsTrigger>
             <TabsTrigger value="analyze" className="gap-3 px-6 md:px-10 py-4 md:py-6 rounded-full md:rounded-[3rem] data-[state=active]:bg-white/10 group shrink-0">
               <Brain className="w-4 h-4 md:w-6 md:h-6" />
-              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">7. AI Report</span>
+              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">5. AI Report</span>
             </TabsTrigger>
           </TabsList>
         </div>
@@ -86,23 +80,13 @@ export function ProductionLab() {
           <TabsContent value="source" className="mt-0 h-full focus-visible:ring-0">
             <ImportView />
           </TabsContent>
-          <TabsContent value="compose" className="mt-0 h-full focus-visible:ring-0">
-            <div className="max-w-6xl mx-auto">
-              <NeuralComposer />
-            </div>
-          </TabsContent>
           <TabsContent value="isolate" className="mt-0 h-full focus-visible:ring-0">
             <div className="max-w-6xl mx-auto">
               <StemSeparator />
             </div>
           </TabsContent>
-          <TabsContent value="evolve" className="mt-0 h-full focus-visible:ring-0">
-            <div className="max-w-6xl mx-auto">
-              <AdaptiveRegenerator />
-            </div>
-          </TabsContent>
           <TabsContent value="alchemist" className="mt-0 h-full focus-visible:ring-0">
-            <div className="max-w-5xl mx-auto">
+            <div className="max-w-6xl mx-auto">
               <SynthesisDesigner />
             </div>
           </TabsContent>
