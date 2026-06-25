@@ -59,20 +59,16 @@ export function StemSeparator() {
         { id: 'vocals', name: 'Vocals', type: 'vocal', audioData: result.vocals, color: 'primary' },
         { id: 'drums', name: 'Drums', type: 'drums', audioData: result.drums, color: 'accent' },
         { id: 'bass', name: 'Bass', type: 'bass', audioData: result.bass, color: 'foreground' },
-        { id: 'other', name: 'Music (Instrumental)', type: 'other', audioData: result.other, color: 'muted-foreground' },
+        { id: 'other', name: 'Music', type: 'other', audioData: result.other, color: 'muted-foreground' },
       ];
       setSessionStems(routedStems);
       
       toast({ 
-        title: "Instruments Separated!", 
-        description: "Tracks have been routed to the Studio Mixer and Arrangement Canvas." 
+        title: "Signal Separated!", 
+        description: "Stems routed to Arrangement and Mixer racks." 
       });
     } catch (err: any) {
-      toast({ 
-        variant: "destructive", 
-        title: "Split Error", 
-        description: "The AI is having trouble separating this sound." 
-      });
+      toast({ variant: "destructive", title: "Split Error", description: "Isolation failed." });
     } finally {
       setIsProcessing(false);
     }
@@ -91,9 +87,9 @@ export function StemSeparator() {
         key: stems?.analysis?.key || "C Major",
         createdAt: serverTimestamp(),
       });
-      toast({ title: "Saved!", description: `The ${type} track is now in your collection.` });
-    } catch (err: any) {
-      toast({ variant: "destructive", title: "Save Error", description: "Could not save this instrument." });
+      toast({ title: "Saved!", description: `${type} track added to collection.` });
+    } catch (err) {
+      toast({ variant: "destructive", title: "Save Error", description: "Could not save stem." });
     }
   };
 
@@ -107,7 +103,7 @@ export function StemSeparator() {
       bpm: stems?.analysis?.bpm || 124,
       key: stems?.analysis?.key || "Am"
     });
-    toast({ title: "Dispatching Stem", description: `Routing isolated ${type} to Beat Architect...` });
+    toast({ title: "Dispatching Stem", description: `Loading ${type} into Beat Architect...` });
     setActiveWindow('production');
   };
 
@@ -122,31 +118,21 @@ export function StemSeparator() {
             </div>
             <CardTitle className="text-5xl md:text-7xl font-headline font-black tracking-tighter uppercase italic leading-none">Split Instruments</CardTitle>
             <CardDescription className="text-muted-foreground font-medium text-xl md:text-2xl max-w-2xl leading-relaxed">
-              World-class separation. Isolate Vocals, Drums, Bass, and Melodic elements. Stems are routed to the **Mixer** and **Arrangement** automatically.
+              World-class separation. Stems are routed to the **Arrangement** and **Mixer** automatically.
             </CardDescription>
           </div>
           
-          <div className="flex items-center gap-10">
-             {stems && (
-               <div className="flex gap-4">
-                 <Button 
-                  onClick={() => setActiveWindow('mixing')}
-                  className="h-20 px-10 bg-accent text-accent-foreground font-black text-xl rounded-full gap-4 hover:scale-105 transition-all shadow-glow-accent"
-                 >
-                   <ArrowRight className="w-8 h-8" />
-                   Mixer
-                 </Button>
-                 <Button 
-                  variant="outline"
-                  onClick={() => setActiveWindow('production')}
-                  className="h-20 px-10 border-white/10 text-foreground font-black text-xl rounded-full gap-4 hover:bg-white/5 transition-all"
-                 >
-                   <LayoutGrid className="w-8 h-8" />
-                   Arrange
-                 </Button>
-               </div>
-             )}
-          </div>
+          {stems && (
+            <div className="flex gap-4">
+              <Button 
+                onClick={() => setActiveWindow('mixing')}
+                className="h-20 px-10 bg-accent text-accent-foreground font-black text-xl rounded-full gap-4 hover:scale-105 transition-all shadow-glow-accent"
+              >
+                <ArrowRight className="w-8 h-8" />
+                Mixer
+              </Button>
+            </div>
+          )}
         </div>
       </CardHeader>
 
@@ -157,7 +143,7 @@ export function StemSeparator() {
                 <Music className="w-10 h-10" />
              </div>
              <p className="text-2xl font-black uppercase tracking-widest opacity-40">No Sound Loaded</p>
-             <Button onClick={() => setActiveWindow('production')} variant="outline" className="rounded-full h-14 px-10">Add a Sound First</Button>
+             <Button onClick={() => setActiveWindow('production')} variant="outline" className="rounded-full h-14 px-10">Add Sound First</Button>
           </div>
         ) : (
           <div className="space-y-16">

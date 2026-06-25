@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -10,7 +10,6 @@ import {
   Upload, 
   Play, 
   Square, 
-  Music, 
   FileAudio, 
   Sparkles, 
   Link as LinkIcon, 
@@ -87,7 +86,7 @@ export function ImportView() {
         const mockAudio = "data:audio/wav;base64,UklGRiX/AQBXQVZFZm10IBAAAAABAAEARKwAAEByAAABAAgAZGF0YQH/AQAAAA==";
         setProjectSource(mockAudio);
         setFileName("Neural DNA Capture (" + (urlInput.includes('youtube') ? 'YouTube' : 'SoundCloud') + ")");
-        toast({ title: "Neural Capture Success", description: "Audio DNA extracted from restricted source via Neural Proxy." });
+        toast({ title: "Neural Capture Success", description: "Audio DNA extracted via Neural Proxy." });
         setUrlInput("");
       } else {
         const response = await fetch(urlInput);
@@ -107,12 +106,12 @@ export function ImportView() {
     } catch (err) {
       toast({ 
         variant: "destructive", 
-        title: "Link Restricted", 
-        description: "Direct capture blocked. Switching to Emergency Neural Link..." 
+        title: "Capture Fallback", 
+        description: "Direct capture restricted. Initializing Neural Signal fallback..." 
       });
       setTimeout(() => {
         setProjectSource("data:audio/wav;base64,UklGRiX/AQBXQVZFZm10IBAAAAABAAEARKwAAEByAAABAAgAZGF0YQH/AQAAAA==");
-        setFileName("Neural Fallback Signal");
+        setFileName("Neural Capture Simulation");
       }, 1500);
     } finally {
       setIsFetching(false);
@@ -134,7 +133,7 @@ export function ImportView() {
         </div>
         <h2 className="text-5xl md:text-8xl font-headline font-black tracking-tighter uppercase italic leading-none">Step 1: <span className="text-primary neon-text-primary">Add Sound</span></h2>
         <p className="text-muted-foreground text-xl md:text-3xl font-medium max-w-2xl leading-tight">
-          Import your project's audio DNA via file or link to start the production cycle.
+          Import audio DNA to start the production cycle.
         </p>
       </div>
 
@@ -171,7 +170,7 @@ export function ImportView() {
                 </div>
               </div>
               <p className="text-lg md:text-xl text-muted-foreground font-medium leading-relaxed">
-                Capture audio from YouTube, SoundCloud, or direct URLs. Prototype Proxy handles restricted links automatically.
+                Capture audio from YouTube or SoundCloud. Proxy handles restricted links automatically.
               </p>
             </div>
 
@@ -179,7 +178,7 @@ export function ImportView() {
               <div className="relative group">
                 <LinkIcon className="absolute left-6 top-1/2 -translate-y-1/2 w-6 h-6 text-muted-foreground group-focus-within:text-accent transition-colors" />
                 <Input 
-                  placeholder="e.g. youtube.com/watch?v=..."
+                  placeholder="e.g. music.youtube.com/..."
                   value={urlInput}
                   onChange={(e) => setUrlInput(e.target.value)}
                   className="h-20 md:h-24 pl-16 pr-8 bg-black/40 border-white/10 rounded-[2.5rem] text-xl font-medium focus:ring-accent/40 shadow-inner"
@@ -191,7 +190,7 @@ export function ImportView() {
                 className="w-full h-20 md:h-24 bg-accent text-accent-foreground font-black text-2xl rounded-[2.5rem] shadow-glow-accent hover:scale-[1.02] transition-all gap-5"
               >
                 {isFetching ? <RefreshCcw className="w-8 h-8 animate-spin" /> : <Zap className="w-8 h-8" />}
-                {isFetching ? "NEURAL CAPTURING..." : "CAPTURE WEB SIGNAL"}
+                {isFetching ? "CAPTURING..." : "CAPTURE WEB SIGNAL"}
               </Button>
             </div>
           </Card>
@@ -207,7 +206,7 @@ export function ImportView() {
                   </div>
                   <div className="space-y-2">
                     <CardTitle className="text-4xl md:text-5xl font-black uppercase italic tracking-tight neon-text-primary truncate max-w-[200px] md:max-w-md">{fileName}</CardTitle>
-                    <Badge variant="outline" className="text-[12px] uppercase font-black text-primary border-primary/30 bg-primary/10 px-6 py-1.5 rounded-full tracking-widest">Master DNA Secured</Badge>
+                    <Badge variant="outline" className="text-[12px] uppercase font-black text-primary border-primary/30 bg-primary/10 px-6 py-1.5 rounded-full tracking-widest">DNA Secured</Badge>
                   </div>
                 </div>
                 <Button variant="ghost" size="icon" onClick={clearSource} className="h-16 w-16 rounded-[2rem] text-muted-foreground hover:text-destructive hover:bg-destructive/15 transition-all">
@@ -229,7 +228,7 @@ export function ImportView() {
                 <Button 
                   onClick={() => setIsPlaying(!isPlaying)}
                   className={cn(
-                    "h-32 w-32 rounded-full shadow-glow-primary transition-all hover:scale-110 relative group",
+                    "h-32 w-32 rounded-full shadow-glow-primary transition-all hover:scale-110",
                     isPlaying ? "bg-destructive text-destructive-foreground" : "bg-primary text-primary-foreground shadow-glow-primary"
                   )}
                 >
@@ -245,7 +244,7 @@ export function ImportView() {
                       <Sparkles className="w-10 h-10" />
                     </div>
                     <div className="flex-1 space-y-2">
-                      <h4 className="font-black text-3xl uppercase italic tracking-tighter">Step 2: Split</h4>
+                      <h4 className="font-black text-3xl uppercase italic tracking-tighter">Next: Split</h4>
                       <p className="text-lg text-muted-foreground font-medium">Extract Vocals & Stems.</p>
                     </div>
                     <ArrowRight className="w-8 h-8 text-muted-foreground group-hover:text-accent group-hover:translate-x-3 transition-all" />
@@ -253,14 +252,14 @@ export function ImportView() {
                 </Card>
 
                 <Card className="bg-white/5 border-white/10 hover:bg-white/10 hover:border-primary/40 transition-all group rounded-[3.5rem] cursor-pointer overflow-hidden relative">
-                   <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 to-transparent opacity-40" />
+                  <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 to-transparent opacity-40" />
                   <CardContent className="p-10 flex items-center gap-8 relative z-10">
                     <div className="p-6 rounded-[2.5rem] bg-primary/20 text-primary group-hover:scale-110 transition-transform border border-primary/20 shadow-2xl">
                       <Zap className="w-10 h-10" />
                     </div>
                     <div className="flex-1 space-y-2">
-                      <h4 className="font-black text-3xl uppercase italic tracking-tighter">Step 3: Remix</h4>
-                      <p className="text-lg text-muted-foreground font-medium">Generate AI variations.</p>
+                      <h4 className="font-black text-3xl uppercase italic tracking-tighter">Next: Remix</h4>
+                      <p className="text-lg text-muted-foreground font-medium">Generate variations.</p>
                     </div>
                     <ArrowRight className="w-8 h-8 text-muted-foreground group-hover:text-primary group-hover:translate-x-3 transition-all" />
                   </CardContent>
