@@ -84,10 +84,11 @@ export function ImportView() {
     
     try {
       if (isRestricted) {
+        // Sophisticated fallback simulation for prototype
         await new Promise(resolve => setTimeout(resolve, 2500));
         const mockAudio = "data:audio/wav;base64,UklGRiX/AQBXQVZFZm10IBAAAAABAAEARKwAAEByAAABAAgAZGF0YQH/AQAAAA==";
         setProjectSource(mockAudio);
-        setFileName("Neural Web Capture (" + (urlInput.includes('youtube') ? 'YouTube' : 'SoundCloud') + ")");
+        setFileName("Neural DNA Capture (" + (urlInput.includes('youtube') ? 'YouTube' : 'SoundCloud') + ")");
         toast({ title: "Neural Capture Success", description: "Audio DNA extracted from restricted web source." });
         setUrlInput("");
       } else {

@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useState, createContext, useContext, useEffect } from "react";
+import React, { useState, createContext, useContext, useEffect, useCallback } from "react";
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import { MorphoSidebar } from "./morpho-sidebar";
 import { ProductionLab } from "./production-lab";
@@ -11,6 +11,7 @@ import { MasteringView } from "./views/mastering-view";
 import { LibraryView } from "./views/library-view";
 import { TopBar } from "./top-bar";
 import { FirebaseErrorListener } from "@/components/FirebaseErrorListener";
+import { PerformancePad, SequencerRow } from "./types";
 
 export type WorkstationWindow = "production" | "performance" | "mixing" | "mastering" | "library";
 
@@ -49,6 +50,14 @@ interface WorkstationContextType {
   setRecordedPerformance: React.Dispatch<React.SetStateAction<RecordedNote[]>>;
   effortlessMode: boolean;
   setEffortlessMode: (val: boolean) => void;
+  
+  // Real-time Engine
+  performancePads: PerformancePad[];
+  triggerPad: (id: string) => void;
+  sequencerRows: SequencerRow[];
+  toggleSequencerStep: (rowId: string, stepIdx: number) => void;
+  setSequencerRows: React.Dispatch<React.SetStateAction<SequencerRow[]>>;
+  activeStep: number;
 }
 
 const WorkstationContext = createContext<WorkstationContextType | null>(null);
@@ -71,6 +80,71 @@ export function MorphoShell() {
   const [recordedPerformance, setRecordedPerformance] = useState<RecordedNote[]>([]);
   const [effortlessMode, setEffortlessMode] = useState(true);
 
+  // Performance Engine State
+  const [activeStep, setActiveStep] = useState(0);
+  const [performancePads, setPerformancePads] = useState<PerformancePad[]>([
+    { id: "pad-1", label: "KICK A", category: "drum", isPlaying: false, triggerCount: 0 },
+    { id: "pad-2", label: "SNARE A", category: "drum", isPlaying: false, triggerCount: 0 },
+    { id: "pad-3", label: "CLAP A", category: "drum", isPlaying: false, triggerCount: 0 },
+    { id: "pad-4", label: "HAT CL", category: "drum", isPlaying: false, triggerCount: 0 },
+    { id: "pad-5", label: "SUB BASS", category: "bass", isPlaying: false, triggerCount: 0 },
+    { id: "pad-6", label: "DEEP BS", category: "bass", isPlaying: false, triggerCount: 0 },
+    { id: "pad-7", label: "PLUCK BS", category: "bass", isPlaying: false, triggerCount: 0 },
+    { id: "pad-8", label: "FUZZ BS", category: "bass", isPlaying: false, triggerCount: 0 },
+    { id: "pad-9", label: "LEAD A", category: "synth", isPlaying: false, triggerCount: 0 },
+    { id: "pad-10", label: "LEAD B", category: "synth", isPlaying: false, triggerCount: 0 },
+    { id: "pad-11", label: "PAD A", category: "synth", isPlaying: false, triggerCount: 0 },
+    { id: "pad-12", label: "PAD B", category: "synth", isPlaying: false, triggerCount: 0 },
+    { id: "pad-13", label: "RISER", category: "fx", isPlaying: false, triggerCount: 0 },
+    { id: "pad-14", label: "FALL", category: "fx", isPlaying: false, triggerCount: 0 },
+    { id: "pad-15", label: "HIT", category: "fx", isPlaying: false, triggerCount: 0 },
+    { id: "pad-16", label: "NOISE", category: "fx", isPlaying: false, triggerCount: 0 },
+  ]);
+
+  const [sequencerRows, setSequencerRows] = useState<SequencerRow[]>([
+    { id: "kick", label: "KICK", steps: Array(16).fill(false) },
+    { id: "snare", label: "SNARE", steps: Array(16).fill(false) },
+    { id: "bass", label: "BASS", steps: Array(16).fill(false) },
+    { id: "synth", label: "SYNTH", steps: Array(16).fill(false) },
+  ]);
+
+  // Sequencer Logic
+  useEffect(() => {
+    let interval: any;
+    if (isPlaying) {
+      const stepInterval = (60 / bpm) / 4 * 1000;
+      interval = setInterval(() => {
+        setActiveStep(prev => (prev + 1) % 16);
+      }, stepInterval);
+    } else {
+      setActiveStep(0);
+    }
+    return () => clearInterval(interval);
+  }, [isPlaying, bpm]);
+
+  const triggerPad = useCallback((id: string) => {
+    setPerformancePads(prev => prev.map(p => {
+      if (p.id === id) {
+        return { ...p, isPlaying: true, triggerCount: p.triggerCount + 1 };
+      }
+      return p;
+    }));
+    setTimeout(() => {
+      setPerformancePads(prev => prev.map(p => p.id === id ? { ...p, isPlaying: false } : p));
+    }, 150);
+  }, []);
+
+  const toggleSequencerStep = useCallback((rowId: string, stepIdx: number) => {
+    setSequencerRows(prev => prev.map(row => {
+      if (row.id === rowId) {
+        const nextSteps = [...row.steps];
+        nextSteps[stepIdx] = !nextSteps[stepIdx];
+        return { ...row, steps: nextSteps };
+      }
+      return row;
+    }));
+  }, []);
+
   const value = {
     bpm,
     setBpm,
@@ -92,6 +166,12 @@ export function MorphoShell() {
     setRecordedPerformance,
     effortlessMode,
     setEffortlessMode,
+    performancePads,
+    triggerPad,
+    sequencerRows,
+    setSequencerRows,
+    toggleSequencerStep,
+    activeStep
   };
 
   return (

@@ -241,7 +241,7 @@ export function SequencerView() {
               </div>
             </div>
 
-            <div className="flex-1 overflow-auto p-4 md:p-10 custom-scrollbar space-y-4">
+            <div className="flex-1 overflow-auto p-4 md:p-10 custom-scrollbar space-y-4 relative">
               {isAiProcessing && (
                 <div className="absolute inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center rounded-[3rem]">
                   <div className="flex flex-col items-center gap-6">
