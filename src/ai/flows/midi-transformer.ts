@@ -1,7 +1,7 @@
 'use server';
 /**
- * @fileOverview A professional MIDI mutation engine.
- * Handles advanced transformations like Inversion (Flip), Reversal, Quantization, and Humanization.
+ * @fileOverview A professional MIDI mutation engine based on Advanced MIDI Renderer logic.
+ * Handles transformations like Inversion, Reversal, Quantization, and Humanization.
  */
 
 import {ai} from '@/ai/genkit';
@@ -22,14 +22,15 @@ const MIDITransformerInputSchema = z.object({
     'Snap to Beat (Quantize)',
     'Add Feel (Humanize)',
     'Fix Harmony (Repair Chords)',
-    'Piano Summary'
+    'Repair Durations',
+    'Solo Piano Summary'
   ]).describe("The musical transformation to apply."),
 });
 export type MIDITransformerInput = z.infer<typeof MIDITransformerInputSchema>;
 
 const MIDITransformerOutputSchema = z.object({
   transformedNotes: z.array(MIDIEventSchema),
-  description: z.string().describe("A layman's explanation of what was changed."),
+  description: z.string().describe("A professional layman's explanation of what was changed."),
 });
 export type MIDITransformerOutput = z.infer<typeof MIDITransformerOutputSchema>;
 
@@ -42,16 +43,17 @@ export async function transformMIDI(input: MIDITransformerInput): Promise<MIDITr
     
     Transform the provided MIDI notes based on the operation: {{{operation}}}.
     
-    Operations Guide:
-    - Flip (Invert): Mirror the pitches around the average pitch.
-    - Reverse: Keep pitches the same but play them in backward order.
-    - Snap to Beat: Align start times to the nearest 16th note grid.
-    - Add Feel: Slightly randomize velocities and timings for a human groove.
-    - Fix Harmony: Adjust notes in a chord to be perfectly aligned and harmonically sound.
+    Operations Guide (Layman Terms):
+    - Flip (Invert): Mirror the pitches (make high notes low and low notes high).
+    - Reverse: Play the sequence backward.
+    - Snap to Beat: Align all notes perfectly to a 16th note grid.
+    - Add Feel: Slightly randomize volume and timing for a more human, groovy feel.
+    - Fix Harmony: Align and repair chords for perfect harmony.
+    - Repair Durations: Even out note lengths for a cleaner performance.
     
     Input Notes: {{notes}}
     
-    Return the new notes and a friendly explanation of the musical result.`,
+    Return the transformed notes and a friendly explanation of the musical result.`,
   });
 
   const {output} = await prompt(input);

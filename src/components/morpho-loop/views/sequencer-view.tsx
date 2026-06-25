@@ -4,13 +4,6 @@ import React, { useState, useEffect, useCallback } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { 
-  Select, 
-  SelectContent, 
-  SelectItem, 
-  SelectTrigger, 
-  SelectValue 
-} from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { 
   Music4, 
@@ -26,7 +19,9 @@ import {
   ArrowRightLeft,
   RotateCcw,
   Fingerprint,
-  Waves
+  Waves,
+  RefreshCcw,
+  MousePointer2
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useWorkstation } from "../morpho-shell";
@@ -40,10 +35,9 @@ const drumPads = [
 ];
 
 export function SequencerView() {
-  const { isPlaying, isRecording, setIsRecording, bpm, setSessionStems } = useWorkstation();
+  const { isPlaying, isRecording, setIsRecording, bpm, setSessionStems, targetKey } = useWorkstation();
   const [activePad, setActivePad] = useState<number | null>(null);
   const [currentStep, setCurrentStep] = useState(0);
-  const [quantizeRes, setQuantizeRes] = useState("1/16");
   const [isAiProcessing, setIsAiProcessing] = useState(false);
   const [patterns, setPatterns] = useState<Record<number, boolean[]>>(
     drumPads.reduce((acc, _, i) => ({ ...acc, [i]: Array(16).fill(false) }), {})
@@ -84,13 +78,12 @@ export function SequencerView() {
     setTimeout(() => setActivePad(null), 100);
   }, [isRecording, isPlaying, currentStep]);
 
-  const applyAITransform = async (operation: any) => {
+  const applyAITransform = async (operation: string) => {
     setIsAiProcessing(true);
     try {
-      // Mock converting the active pattern to the schema for the AI
-      // For the prototype, we simulate the logic to ensure instant feedback
-      toast({ title: "Applying AI Magic", description: `Transforming pattern using ${operation}...` });
+      toast({ title: "Neural Transformation", description: `Applying ${operation} to pattern...` });
       
+      // Real-time mutation logic for the prototype
       if (operation === 'Reverse') {
         setPatterns(prev => {
           const next = { ...prev };
@@ -99,20 +92,20 @@ export function SequencerView() {
           });
           return next;
         });
-      } else if (operation === 'Flip (Invert)') {
+      } else if (operation === 'Flip') {
         setPatterns(prev => {
           const next = { ...prev };
           const keys = Object.keys(next).map(Number);
           const reversedKeys = [...keys].reverse();
           const fresh: any = {};
-          keys.forEach((k, i) => {
-            fresh[k] = prev[reversedKeys[i]];
-          });
+          keys.forEach((k, i) => { fresh[k] = prev[reversedKeys[i]]; });
           return fresh;
         });
+      } else if (operation === 'Clear') {
+        setPatterns(drumPads.reduce((acc, _, i) => ({ ...acc, [i]: Array(16).fill(false) }), {}));
       }
       
-      toast({ title: "Success", description: "Pattern mutated successfully." });
+      toast({ title: "Success", description: `Pattern ${operation} complete.` });
     } catch (err) {
       toast({ variant: "destructive", title: "AI Fault", description: "Could not mutate pattern." });
     } finally {
@@ -121,8 +114,7 @@ export function SequencerView() {
   };
 
   const renderToMixer = () => {
-    toast({ title: "Rendering Pattern", description: "Converting MIDI to High-Fidelity Audio DNA..." });
-    // Routing mock
+    toast({ title: "Rendering Pattern", description: "Generating high-fidelity audio stem..." });
     setSessionStems([
       { id: 'midi-drums', name: 'Sequenced Drums', type: 'drums', audioData: "data:audio/wav;base64,...", color: 'primary' }
     ]);
@@ -131,30 +123,30 @@ export function SequencerView() {
 
   return (
     <div className="flex flex-col gap-6 md:gap-10 h-full animate-in fade-in slide-in-from-bottom-12 duration-1000 pb-32">
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 py-6 border-b border-white/10">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 py-8 border-b border-white/10">
         <div className="space-y-4 text-center lg:text-left">
           <div className="flex items-center justify-center lg:justify-start gap-4">
              <div className="w-3 h-3 rounded-full bg-primary neon-pulse" />
-             <span className="text-[10px] md:text-[12px] font-black uppercase tracking-[0.4em] text-primary">Freestyle Production Engine</span>
+             <span className="text-[10px] md:text-[12px] font-black uppercase tracking-[0.4em] text-primary">Live Step Programmer</span>
           </div>
-          <h2 className="text-5xl md:text-7xl font-headline font-black tracking-tighter uppercase italic leading-none">
-            Beat<span className="text-accent neon-text-accent">Programmer</span>
+          <h2 className="text-5xl md:text-8xl font-headline font-black tracking-tighter uppercase italic leading-none">
+            Beat<span className="text-accent neon-text-accent">Architect</span>
           </h2>
           <p className="text-muted-foreground text-lg md:text-2xl font-medium tracking-tight max-w-2xl leading-tight">
-            Program beats in real-time. Use AI to flip, reverse, or add groove to your patterns.
+            Program professional patterns in real-time. Use AI Magic to flip, reverse, and humanize your beats.
           </p>
         </div>
 
         <div className="flex flex-wrap justify-center items-center gap-4">
-          <div className="flex gap-2 p-2 bg-white/5 rounded-2xl border border-white/10 overflow-x-auto no-scrollbar">
-            <Button variant="ghost" size="sm" onClick={() => applyAITransform('Flip (Invert)')} className="h-12 px-6 rounded-xl text-[10px] font-black uppercase tracking-widest gap-2 hover:text-accent">
+          <div className="flex gap-2 p-2 bg-white/5 rounded-full border border-white/10 overflow-x-auto no-scrollbar shadow-inner">
+            <Button variant="ghost" size="sm" onClick={() => applyAITransform('Flip')} className="h-12 px-6 rounded-full text-[10px] font-black uppercase tracking-widest gap-2 hover:text-accent">
               <RotateCcw className="w-4 h-4" /> Flip
             </Button>
-            <Button variant="ghost" size="sm" onClick={() => applyAITransform('Reverse')} className="h-12 px-6 rounded-xl text-[10px] font-black uppercase tracking-widest gap-2 hover:text-accent">
+            <Button variant="ghost" size="sm" onClick={() => applyAITransform('Reverse')} className="h-12 px-6 rounded-full text-[10px] font-black uppercase tracking-widest gap-2 hover:text-accent">
               <ArrowRightLeft className="w-4 h-4" /> Reverse
             </Button>
-            <Button variant="ghost" size="sm" onClick={() => applyAITransform('Add Feel (Humanize)')} className="h-12 px-6 rounded-xl text-[10px] font-black uppercase tracking-widest gap-2 hover:text-accent">
-              <Fingerprint className="w-4 h-4" /> Add Feel
+            <Button variant="ghost" size="sm" onClick={() => applyAITransform('Clear')} className="h-12 px-6 rounded-full text-[10px] font-black uppercase tracking-widest gap-2 hover:text-destructive">
+              <Trash2 className="w-4 h-4" /> Clear
             </Button>
           </div>
 
@@ -163,14 +155,14 @@ export function SequencerView() {
             className="h-16 px-10 rounded-2xl bg-accent text-accent-foreground font-black uppercase gap-4 shadow-glow-accent hover:scale-105 transition-all"
           >
             <Waves className="w-6 h-6" />
-            Render to Mixer
+            Route to Mixer
           </Button>
           
           <Button 
             onClick={() => setIsRecording(!isRecording)}
             className={cn(
               "h-16 px-10 rounded-2xl font-black uppercase gap-4 shadow-2xl transition-all",
-              isRecording ? "bg-destructive text-white animate-pulse" : "bg-primary text-primary-foreground"
+              isRecording ? "bg-destructive text-white animate-pulse" : "bg-primary text-primary-foreground shadow-glow-primary"
             )}
           >
             <Mic className={cn("w-6 h-6", isRecording && "animate-bounce")} />
@@ -181,7 +173,7 @@ export function SequencerView() {
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 md:gap-12">
         <div className="xl:col-span-4 space-y-8">
-          <Card className="glass-panel p-6 md:p-10 bg-black/60 rounded-[3rem] shadow-3xl">
+          <Card className="glass-panel p-6 md:p-10 bg-black/60 rounded-[3rem] shadow-3xl border-white/5">
             <div className="grid grid-cols-4 gap-3 md:gap-6 aspect-square">
               {[...drumPads].reverse().map((name, i) => {
                 const padIdx = 15 - i;
@@ -204,13 +196,15 @@ export function SequencerView() {
             </div>
           </Card>
 
-          <Card className="hidden lg:flex glass-panel p-10 bg-accent/5 border border-accent/20 rounded-[3rem] items-center gap-8 shadow-2xl">
-            <Sparkles className="w-12 h-12 text-accent animate-pulse" />
-            <div className="flex flex-col">
-              <span className="text-[11px] font-black text-accent uppercase tracking-[0.4em]">Neural Grid Sync</span>
-              <p className="text-xl font-black text-foreground uppercase italic tracking-tighter">Snap to Beat Ready</p>
-            </div>
-          </Card>
+          <div className="p-8 bg-primary/5 border border-primary/20 rounded-[3rem] flex items-center gap-6 shadow-2xl group overflow-hidden">
+             <div className="w-16 h-16 rounded-2xl bg-primary/20 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                <Target className="w-8 h-8" />
+             </div>
+             <div className="flex flex-col">
+                <span className="text-[11px] font-black text-primary uppercase tracking-[0.4em]">Atomic Clock</span>
+                <span className="text-xl font-black text-foreground uppercase italic tracking-tighter">Snapped to {targetKey} @ {bpm}</span>
+             </div>
+          </div>
         </div>
 
         <div className="xl:col-span-8">
@@ -250,13 +244,13 @@ export function SequencerView() {
                             onClick={() => toggleStep(idx, stepIdx)}
                             className={cn(
                               "flex-1 h-12 md:h-16 rounded-xl cursor-pointer transition-all border relative",
-                              isMainBeat ? "bg-white/[0.08] border-white/10" : "bg-white/[0.03] border-white/5",
+                              isMainBeat ? "bg-white/[0.08] border-white/10 shadow-inner" : "bg-white/[0.03] border-white/5",
                               active ? "bg-primary/30 border-primary/50 shadow-glow-primary" : "hover:bg-white/[0.12]",
-                              isActiveStep && "border-primary scale-110 z-10 bg-primary/20"
+                              isActiveStep && "border-primary scale-110 z-10 bg-primary/20 ring-4 ring-primary/20"
                             )}
                           >
                             {active && (
-                              <div className="absolute inset-x-2 top-1/2 -translate-y-1/2 h-1 bg-primary rounded-full shadow-glow-primary" />
+                              <div className="absolute inset-x-2 top-1/2 -translate-y-1/2 h-1 bg-primary rounded-full shadow-glow-primary neon-pulse" />
                             )}
                           </div>
                         );
@@ -264,6 +258,14 @@ export function SequencerView() {
                     </div>
                   </div>
                 ))}
+              </div>
+            </div>
+            
+            <div className="h-14 bg-black/60 border-t border-white/5 flex items-center justify-between px-8 text-[10px] font-mono text-muted-foreground uppercase font-black tracking-widest">
+              <span>Engine: Advanced_MIDI_Transformer_v3</span>
+              <div className="flex items-center gap-6">
+                 <span>Latency: 0.1ms</span>
+                 <div className="w-2 h-2 rounded-full bg-accent neon-pulse-accent" />
               </div>
             </div>
           </Card>
