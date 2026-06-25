@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from "react";
@@ -9,6 +8,7 @@ import { AdaptiveRegenerator } from "./tools/adaptive-regenerator";
 import { AudioReasoningTool } from "./tools/audio-reasoning-tool";
 import { NeuralSampler } from "./tools/neural-sampler";
 import { SynthesisDesigner } from "./tools/synthesis-designer";
+import { SequencerView } from "./views/sequencer-view";
 import { 
   FileAudio, 
   Layers, 
@@ -16,7 +16,8 @@ import {
   Brain, 
   Scissors,
   Activity,
-  Sparkles
+  Sparkles,
+  LayoutGrid
 } from "lucide-react";
 
 export function ProductionLab() {
@@ -66,13 +67,13 @@ export function ProductionLab() {
               <Sparkles className="w-4 h-4 md:w-6 md:h-6" />
               <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">4. Alchemist</span>
             </TabsTrigger>
+            <TabsTrigger value="sequence" className="gap-3 px-6 md:px-10 py-4 md:py-6 rounded-full md:rounded-[3rem] data-[state=active]:bg-white/10 group shrink-0">
+              <LayoutGrid className="w-4 h-4 md:w-6 md:h-6" />
+              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">5. Program Beats</span>
+            </TabsTrigger>
             <TabsTrigger value="analyze" className="gap-3 px-6 md:px-10 py-4 md:py-6 rounded-full md:rounded-[3rem] data-[state=active]:bg-white/10 group shrink-0">
               <Brain className="w-4 h-4 md:w-6 md:h-6" />
-              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">5. Sound Report</span>
-            </TabsTrigger>
-            <TabsTrigger value="sampler" className="gap-3 px-6 md:px-10 py-4 md:py-6 rounded-full md:rounded-[3rem] data-[state=active]:bg-white/10 group shrink-0">
-              <Scissors className="w-4 h-4 md:w-6 md:h-6" />
-              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">6. Beat Slicer</span>
+              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">6. AI Report</span>
             </TabsTrigger>
           </TabsList>
         </div>
@@ -96,14 +97,12 @@ export function ProductionLab() {
               <SynthesisDesigner />
             </div>
           </TabsContent>
+          <TabsContent value="sequence" className="mt-0 h-full focus-visible:ring-0">
+            <SequencerView />
+          </TabsContent>
           <TabsContent value="analyze" className="mt-0 h-full focus-visible:ring-0">
             <div className="max-w-5xl mx-auto">
               <AudioReasoningTool />
-            </div>
-          </TabsContent>
-          <TabsContent value="sampler" className="mt-0 h-full focus-visible:ring-0">
-            <div className="max-w-7xl mx-auto">
-              <NeuralSampler />
             </div>
           </TabsContent>
         </div>
