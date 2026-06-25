@@ -6,7 +6,7 @@ import { ImportView } from "./views/import-view";
 import { StemSeparator } from "./tools/stem-separator";
 import { AdaptiveRegenerator } from "./tools/adaptive-regenerator";
 import { AudioReasoningTool } from "./tools/audio-reasoning-tool";
-import { NeuralSampler } from "./tools/neural-sampler";
+import { NeuralComposer } from "./tools/neural-composer";
 import { SynthesisDesigner } from "./tools/synthesis-designer";
 import { SequencerView } from "./views/sequencer-view";
 import { 
@@ -14,10 +14,10 @@ import {
   Layers, 
   Wand2, 
   Brain, 
-  Scissors,
-  Activity,
   Sparkles,
-  LayoutGrid
+  LayoutGrid,
+  Activity,
+  Music
 } from "lucide-react";
 
 export function ProductionLab() {
@@ -55,25 +55,29 @@ export function ProductionLab() {
               <FileAudio className="w-4 h-4 md:w-6 md:h-6" />
               <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">1. Add Sound</span>
             </TabsTrigger>
+            <TabsTrigger value="compose" className="gap-3 px-6 md:px-10 py-4 md:py-6 rounded-full md:rounded-[3rem] data-[state=active]:bg-primary/20 data-[state=active]:text-primary group shrink-0">
+              <Music className="w-4 h-4 md:w-6 md:h-6" />
+              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">2. Compose AI</span>
+            </TabsTrigger>
             <TabsTrigger value="isolate" className="gap-3 px-6 md:px-10 py-4 md:py-6 rounded-full md:rounded-[3rem] data-[state=active]:bg-primary/20 data-[state=active]:text-primary group shrink-0">
               <Layers className="w-4 h-4 md:w-6 md:h-6" />
-              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">2. Split Instruments</span>
+              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">3. Split instruments</span>
             </TabsTrigger>
             <TabsTrigger value="evolve" className="gap-3 px-6 md:px-10 py-4 md:py-6 rounded-full md:rounded-[3rem] data-[state=active]:bg-accent/20 data-[state=active]:text-accent group shrink-0">
               <Wand2 className="w-4 h-4 md:w-6 md:h-6" />
-              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">3. Remix Ideas</span>
+              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">4. Remix Ideas</span>
             </TabsTrigger>
             <TabsTrigger value="alchemist" className="gap-3 px-6 md:px-10 py-4 md:py-6 rounded-full md:rounded-[3rem] data-[state=active]:bg-white/10 group shrink-0">
               <Sparkles className="w-4 h-4 md:w-6 md:h-6" />
-              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">4. Alchemist</span>
+              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">5. Alchemist</span>
             </TabsTrigger>
             <TabsTrigger value="sequence" className="gap-3 px-6 md:px-10 py-4 md:py-6 rounded-full md:rounded-[3rem] data-[state=active]:bg-white/10 group shrink-0">
               <LayoutGrid className="w-4 h-4 md:w-6 md:h-6" />
-              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">5. Program Beats</span>
+              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">6. Program Beats</span>
             </TabsTrigger>
             <TabsTrigger value="analyze" className="gap-3 px-6 md:px-10 py-4 md:py-6 rounded-full md:rounded-[3rem] data-[state=active]:bg-white/10 group shrink-0">
               <Brain className="w-4 h-4 md:w-6 md:h-6" />
-              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">6. AI Report</span>
+              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">7. AI Report</span>
             </TabsTrigger>
           </TabsList>
         </div>
@@ -81,6 +85,11 @@ export function ProductionLab() {
         <div className="flex-1 animate-in fade-in slide-in-from-bottom-12 duration-1000 pb-32">
           <TabsContent value="source" className="mt-0 h-full focus-visible:ring-0">
             <ImportView />
+          </TabsContent>
+          <TabsContent value="compose" className="mt-0 h-full focus-visible:ring-0">
+            <div className="max-w-6xl mx-auto">
+              <NeuralComposer />
+            </div>
           </TabsContent>
           <TabsContent value="isolate" className="mt-0 h-full focus-visible:ring-0">
             <div className="max-w-6xl mx-auto">
