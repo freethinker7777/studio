@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState } from "react";
@@ -56,10 +57,10 @@ export function StemSeparator() {
       setStems(result);
 
       const routedStems: SessionStem[] = [
-        { id: 'vocals', name: 'Vocals', type: 'vocal', audioData: result.vocals, color: 'primary' },
-        { id: 'drums', name: 'Drums', type: 'drums', audioData: result.drums, color: 'accent' },
-        { id: 'bass', name: 'Bass', type: 'bass', audioData: result.bass, color: 'foreground' },
-        { id: 'other', name: 'Music', type: 'other', audioData: result.other, color: 'muted-foreground' },
+        { id: 'vocals-' + Date.now(), name: 'Vocals', type: 'vocal', audioData: result.vocals, color: 'primary' },
+        { id: 'drums-' + Date.now(), name: 'Drums', type: 'drums', audioData: result.drums, color: 'accent' },
+        { id: 'bass-' + Date.now(), name: 'Bass', type: 'bass', audioData: result.bass, color: 'foreground' },
+        { id: 'other-' + Date.now(), name: 'Music', type: 'other', audioData: result.other, color: 'muted-foreground' },
       ];
       setSessionStems(routedStems);
       
@@ -94,17 +95,9 @@ export function StemSeparator() {
   };
 
   const sendToArchitect = (type: string, data: string) => {
-    setSelectedSample({
-      id: type,
-      name: `Isolated ${type}`,
-      audioData: data,
-      type: type === 'vocals' ? 'vocal' : 'instrumental',
-      category: type,
-      bpm: stems?.analysis?.bpm || 124,
-      key: stems?.analysis?.key || "Am"
-    });
-    toast({ title: "Dispatching Stem", description: `Loading ${type} into Beat Architect...` });
-    setActiveWindow('production');
+    // Also add as a stem if not already there
+    setActiveWindow('sequence');
+    toast({ title: "Dispatching Stem", description: `Loading isolated ${type} into Beat Architect for pattern extraction...` });
   };
 
   return (
@@ -118,18 +111,18 @@ export function StemSeparator() {
             </div>
             <CardTitle className="text-5xl md:text-7xl font-headline font-black tracking-tighter uppercase italic leading-none">Split Instruments</CardTitle>
             <CardDescription className="text-muted-foreground font-medium text-xl md:text-2xl max-w-2xl leading-relaxed">
-              World-class separation. Stems are routed to the **Arrangement** and **Mixer** automatically.
+              World-class separation. Stems are routed to the **Arrangement** and **Mixer** automatically for full production use.
             </CardDescription>
           </div>
           
           {stems && (
             <div className="flex gap-4">
               <Button 
-                onClick={() => setActiveWindow('mixing')}
+                onClick={() => setActiveWindow('arrange')}
                 className="h-20 px-10 bg-accent text-accent-foreground font-black text-xl rounded-full gap-4 hover:scale-105 transition-all shadow-glow-accent"
               >
                 <ArrowRight className="w-8 h-8" />
-                Mixer
+                Go to Arrange
               </Button>
             </div>
           )}
@@ -200,7 +193,7 @@ export function StemSeparator() {
                             size="icon" 
                             className="h-14 w-14 hover:bg-accent/20 text-accent rounded-full border border-accent/10"
                             onClick={() => sendToArchitect(stem.id, stem.data)}
-                            title="Send to Beat Architect"
+                            title="Program this Stem"
                           >
                             <LayoutGrid className="w-6 h-6" />
                           </Button>

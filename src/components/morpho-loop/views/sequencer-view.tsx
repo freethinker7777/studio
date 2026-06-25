@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -20,11 +20,21 @@ import {
   Smile,
   Hammer,
   Waves,
-  Mic
+  Mic,
+  ArrowDownCircle,
+  FileAudio
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useWorkstation } from "../morpho-shell";
 import { transformMIDI } from "@/ai/flows/midi-transformer";
+import { extractDrumPatternToMIDI } from "@/ai/flows/extract-drum-pattern-to-midi";
+import { 
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 const drumPads = [
   "Kick 1", "Snare 1", "Clap", "Hat Closed",
@@ -34,15 +44,21 @@ const drumPads = [
 ];
 
 export function SequencerView() {
-  const { isPlaying, isRecording, setIsRecording, bpm, setSessionStems, targetKey } = useWorkstation();
+  const { isPlaying, isRecording, setIsRecording, bpm, setSessionStems, targetKey, sessionStems } = useWorkstation();
   const [activePad, setActivePad] = useState<number | null>(null);
   const [currentStep, setCurrentStep] = useState(0);
   const [isAiProcessing, setIsAiProcessing] = useState(false);
+  const [selectedStemId, setSelectedStemId] = useState<string | null>(null);
+  
   const [patterns, setPatterns] = useState<Record<number, boolean[]>>(
     drumPads.reduce((acc, _, i) => ({ ...acc, [i]: Array(16).fill(false) }), {})
   );
   
   const { toast } = useToast();
+
+  const drumStems = useMemo(() => {
+    return sessionStems.filter(s => s.type === 'drums' || s.type === 'other');
+  }, [sessionStems]);
 
   useEffect(() => {
     let interval: any;
@@ -76,6 +92,44 @@ export function SequencerView() {
     }
     setTimeout(() => setActivePad(null), 100);
   }, [isRecording, isPlaying, currentStep]);
+
+  const handleExtractPattern = async () => {
+    const stem = sessionStems.find(s => s.id === selectedStemId);
+    if (!stem) return;
+
+    setIsAiProcessing(true);
+    try {
+      const result = await extractDrumPatternToMIDI({ 
+        audioDataUri: stem.audioData as any
+      });
+
+      const newPatterns = drumPads.reduce((acc, _, i) => ({ ...acc, [i]: Array(16).fill(false) }), {} as any);
+      
+      result.midiEvents.forEach(event => {
+        // Simple mapping of labels to indices for prototype
+        let padIdx = 0;
+        const sound = event.drumSound.toLowerCase();
+        if (sound.includes('kick')) padIdx = 0;
+        else if (sound.includes('snare')) padIdx = 1;
+        else if (sound.includes('clap')) padIdx = 2;
+        else if (sound.includes('hat') && sound.includes('closed')) padIdx = 3;
+        else if (sound.includes('rim')) padIdx = 6;
+        else if (sound.includes('hat') && sound.includes('open')) padIdx = 7;
+        
+        const stepIdx = Math.floor(event.beat * 4) % 16;
+        if (newPatterns[padIdx]) {
+          newPatterns[padIdx][stepIdx] = true;
+        }
+      });
+
+      setPatterns(newPatterns);
+      toast({ title: "Neural Programming Complete", description: `Extracted ${result.midiEvents.length} events from ${stem.name}.` });
+    } catch (err: any) {
+      toast({ variant: "destructive", title: "Extraction Error", description: "Failed to reprogram the stem rhythm." });
+    } finally {
+      setIsAiProcessing(false);
+    }
+  };
 
   const applyAITransform = async (operation: any) => {
     setIsAiProcessing(true);
@@ -126,7 +180,8 @@ export function SequencerView() {
   const renderToMixer = () => {
     toast({ title: "Rendering Signal", description: "Generating high-fidelity 44.1kHz audio..." });
     setSessionStems([
-      { id: 'midi-drums', name: 'AI Rhythm', type: 'drums', audioData: "data:audio/wav;base64,UklGRiX/AQBXQVZFZm10IBAAAAABAAEARKwAAEByAAABAAgAZGF0YQH/AQAAAA==", color: 'primary' }
+      ...sessionStems,
+      { id: 'midi-drums-' + Date.now(), name: 'AI Rhythm', type: 'drums', audioData: "data:audio/wav;base64,UklGRiX/AQBXQVZFZm10IBAAAAABAAEARKwAAEByAAABAAgAZGF0YQH/AQAAAA==", color: 'primary' }
     ]);
     toast({ title: "Session Routed", description: "The rhythm is now in the Studio Mixer." });
   };
@@ -143,11 +198,33 @@ export function SequencerView() {
             Beat<span className="text-accent neon-text-accent">Architect</span>
           </h2>
           <p className="text-muted-foreground text-lg md:text-2xl font-medium tracking-tight max-w-2xl leading-tight">
-            Program world-class rhythms in real-time. Use Advanced Mutation logic to Flip, Reverse, and Humanize your patterns with one click.
+            Program world-class rhythms. Use Neural Extraction to reprogram isolated instruments or create from scratch.
           </p>
         </div>
 
         <div className="flex flex-wrap justify-center items-center gap-4">
+          {drumStems.length > 0 && (
+            <div className="flex items-center gap-3 bg-white/5 p-2 rounded-2xl border border-white/10 shadow-inner">
+               <Select value={selectedStemId || ""} onValueChange={setSelectedStemId}>
+                  <SelectTrigger className="w-[180px] bg-transparent border-none font-bold uppercase text-[10px]">
+                    <SelectValue placeholder="Select Stem" />
+                  </SelectTrigger>
+                  <SelectContent className="bg-card/90 backdrop-blur-xl border-white/10">
+                    {drumStems.map(s => (
+                      <SelectItem key={s.id} value={s.id} className="font-bold uppercase text-[10px]">{s.name}</SelectItem>
+                    ))}
+                  </SelectContent>
+               </Select>
+               <Button 
+                onClick={handleExtractPattern} 
+                disabled={!selectedStemId || isAiProcessing}
+                className="h-12 bg-primary/20 text-primary hover:bg-primary/30 font-black uppercase text-[10px] gap-2 rounded-xl"
+               >
+                 <ArrowDownCircle className="w-4 h-4" /> Extract Pattern
+               </Button>
+            </div>
+          )}
+
           <div className="flex gap-2 p-2 bg-white/5 rounded-full border border-white/10 overflow-x-auto no-scrollbar shadow-inner">
             <Button variant="ghost" size="sm" onClick={() => applyAITransform('Flip (Invert)')} disabled={isAiProcessing} className="h-12 px-6 rounded-full text-[10px] font-black uppercase tracking-widest gap-2 hover:text-accent">
               <RotateCcw className="w-4 h-4" /> Flip
@@ -157,9 +234,6 @@ export function SequencerView() {
             </Button>
             <Button variant="ghost" size="sm" onClick={() => applyAITransform('Add Feel (Humanize)')} disabled={isAiProcessing} className="h-12 px-6 rounded-full text-[10px] font-black uppercase tracking-widest gap-2 hover:text-accent">
               <Smile className="w-4 h-4" /> Add Feel
-            </Button>
-            <Button variant="ghost" size="sm" onClick={() => applyAITransform('Snap to Beat (Quantize)')} disabled={isAiProcessing} className="h-12 px-6 rounded-full text-[10px] font-black uppercase tracking-widest gap-2 hover:text-accent">
-              <Hammer className="w-4 h-4" /> Snap to Beat
             </Button>
             <Button variant="ghost" size="sm" onClick={() => setPatterns(drumPads.reduce((acc, _, i) => ({ ...acc, [i]: Array(16).fill(false) }), {}))} className="h-12 px-6 rounded-full text-[10px] font-black uppercase tracking-widest gap-2 hover:text-destructive">
               <Trash2 className="w-4 h-4" /> Clear
@@ -172,17 +246,6 @@ export function SequencerView() {
           >
             <Waves className="w-6 h-6" />
             Route to Mixer
-          </Button>
-          
-          <Button 
-            onClick={() => setIsRecording(!isRecording)}
-            className={cn(
-              "h-16 px-10 rounded-2xl font-black uppercase gap-4 shadow-2xl transition-all",
-              isRecording ? "bg-destructive text-white animate-pulse" : "bg-primary text-primary-foreground shadow-glow-primary"
-            )}
-          >
-            <Mic className={cn("w-6 h-6", isRecording && "animate-bounce")} />
-            {isRecording ? "STOP RECORDING" : "LIVE CAPTURE"}
           </Button>
         </div>
       </div>

@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
@@ -237,33 +238,29 @@ export function ImportView() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8">
-                <Card className="bg-white/5 border-white/10 hover:bg-white/10 hover:border-accent/40 transition-all group rounded-[3.5rem] cursor-pointer overflow-hidden relative">
+                <div className="bg-white/5 border-white/10 hover:bg-white/10 hover:border-accent/40 transition-all group rounded-[3.5rem] cursor-pointer overflow-hidden relative border p-10 flex items-center gap-8 shadow-2xl">
                   <div className="absolute inset-0 bg-gradient-to-tr from-accent/10 to-transparent opacity-40" />
-                  <CardContent className="p-10 flex items-center gap-8 relative z-10">
-                    <div className="p-6 rounded-[2.5rem] bg-accent/20 text-accent group-hover:scale-110 transition-transform border border-accent/20 shadow-2xl">
-                      <Sparkles className="w-10 h-10" />
-                    </div>
-                    <div className="flex-1 space-y-2">
-                      <h4 className="font-black text-3xl uppercase italic tracking-tighter">Next: Split</h4>
-                      <p className="text-lg text-muted-foreground font-medium">Extract Vocals & Stems.</p>
-                    </div>
-                    <ArrowRight className="w-8 h-8 text-muted-foreground group-hover:text-accent group-hover:translate-x-3 transition-all" />
-                  </CardContent>
-                </Card>
+                  <div className="p-6 rounded-[2.5rem] bg-accent/20 text-accent group-hover:scale-110 transition-transform border border-accent/20 shadow-2xl relative z-10">
+                    <Sparkles className="w-10 h-10" />
+                  </div>
+                  <div className="flex-1 space-y-2 relative z-10">
+                    <h4 className="font-black text-3xl uppercase italic tracking-tighter">Next: Split</h4>
+                    <p className="text-lg text-muted-foreground font-medium">Extract Vocals & Stems.</p>
+                  </div>
+                  <ArrowRight className="w-8 h-8 text-muted-foreground group-hover:text-accent group-hover:translate-x-3 transition-all relative z-10" />
+                </div>
 
-                <Card className="bg-white/5 border-white/10 hover:bg-white/10 hover:border-primary/40 transition-all group rounded-[3.5rem] cursor-pointer overflow-hidden relative">
+                <div className="bg-white/5 border-white/10 hover:bg-white/10 hover:border-primary/40 transition-all group rounded-[3.5rem] cursor-pointer overflow-hidden relative border p-10 flex items-center gap-8 shadow-2xl">
                   <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 to-transparent opacity-40" />
-                  <CardContent className="p-10 flex items-center gap-8 relative z-10">
-                    <div className="p-6 rounded-[2.5rem] bg-primary/20 text-primary group-hover:scale-110 transition-transform border border-primary/20 shadow-2xl">
-                      <Zap className="w-10 h-10" />
-                    </div>
-                    <div className="flex-1 space-y-2">
-                      <h4 className="font-black text-3xl uppercase italic tracking-tighter">Next: Remix</h4>
-                      <p className="text-lg text-muted-foreground font-medium">Generate variations.</p>
-                    </div>
-                    <ArrowRight className="w-8 h-8 text-muted-foreground group-hover:text-primary group-hover:translate-x-3 transition-all" />
-                  </CardContent>
-                </Card>
+                  <div className="p-6 rounded-[2.5rem] bg-primary/20 text-primary group-hover:scale-110 transition-transform border border-primary/20 shadow-2xl relative z-10">
+                    <Zap className="w-10 h-10" />
+                  </div>
+                  <div className="flex-1 space-y-2 relative z-10">
+                    <h4 className="font-black text-3xl uppercase italic tracking-tighter">Next: Remix</h4>
+                    <p className="text-lg text-muted-foreground font-medium">Generate variations.</p>
+                  </div>
+                  <ArrowRight className="w-8 h-8 text-muted-foreground group-hover:text-primary group-hover:translate-x-3 transition-all relative z-10" />
+                </div>
               </div>
             </CardContent>
           </Card>
