@@ -9,6 +9,7 @@ import { AdaptiveRegenerator } from "./tools/adaptive-regenerator";
 import { AudioReasoningTool } from "./tools/audio-reasoning-tool";
 import { SynthesisDesigner } from "./tools/synthesis-designer";
 import { SequencerView } from "./views/sequencer-view";
+import { CanvasView } from "./views/canvas-view";
 import { 
   FileAudio, 
   Layers, 
@@ -17,7 +18,7 @@ import {
   LayoutGrid,
   Activity,
   Zap,
-  Target
+  Layout
 } from "lucide-react";
 
 export function ProductionLab() {
@@ -59,13 +60,13 @@ export function ProductionLab() {
               <Layers className="w-4 h-4 md:w-6 md:h-6" />
               <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">2. Split</span>
             </TabsTrigger>
-            <TabsTrigger value="remix" className="gap-3 px-6 md:px-10 py-4 md:py-6 rounded-full md:rounded-[3rem] data-[state=active]:bg-accent/20 data-[state=active]:text-accent group shrink-0">
-              <Wand2 className="w-4 h-4 md:w-6 md:h-6" />
-              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">3. Remix</span>
+            <TabsTrigger value="arrange" className="gap-3 px-6 md:px-10 py-4 md:py-6 rounded-full md:rounded-[3rem] data-[state=active]:bg-accent/20 data-[state=active]:text-accent group shrink-0">
+              <Layout className="w-4 h-4 md:w-6 md:h-6" />
+              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">3. Arrange</span>
             </TabsTrigger>
-            <TabsTrigger value="generate" className="gap-3 px-6 md:px-10 py-4 md:py-6 rounded-full md:rounded-[3rem] data-[state=active]:bg-primary/10 group shrink-0">
-              <Zap className="w-4 h-4 md:w-6 md:h-6" />
-              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">4. Create</span>
+            <TabsTrigger value="remix" className="gap-3 px-6 md:px-10 py-4 md:py-6 rounded-full md:rounded-[3rem] data-[state=active]:bg-primary/10 group shrink-0">
+              <Wand2 className="w-4 h-4 md:w-6 md:h-6" />
+              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">4. Remix</span>
             </TabsTrigger>
             <TabsTrigger value="sequence" className="gap-3 px-6 md:px-10 py-4 md:py-6 rounded-full md:rounded-[3rem] data-[state=active]:bg-white/10 group shrink-0">
               <LayoutGrid className="w-4 h-4 md:w-6 md:h-6" />
@@ -87,14 +88,12 @@ export function ProductionLab() {
               <StemSeparator />
             </div>
           </TabsContent>
+          <TabsContent value="arrange" className="mt-0 h-full focus-visible:ring-0">
+            <CanvasView />
+          </TabsContent>
           <TabsContent value="remix" className="mt-0 h-full focus-visible:ring-0">
             <div className="max-w-6xl mx-auto">
               <AdaptiveRegenerator />
-            </div>
-          </TabsContent>
-          <TabsContent value="generate" className="mt-0 h-full focus-visible:ring-0">
-            <div className="max-w-6xl mx-auto">
-              <SynthesisDesigner />
             </div>
           </TabsContent>
           <TabsContent value="sequence" className="mt-0 h-full focus-visible:ring-0">

@@ -17,7 +17,8 @@ import {
   Zap,
   RefreshCcw,
   Piano,
-  ArrowRight
+  ArrowRight,
+  LayoutGrid
 } from "lucide-react";
 import { isolateStems } from "@/ai/flows/isolate-stems";
 import { WaveformViewer } from "../audio/waveform-viewer";
@@ -65,7 +66,7 @@ export function StemSeparator() {
       
       toast({ 
         title: "Instruments Separated!", 
-        description: "Tracks have been routed to the Studio Mixer." 
+        description: "Tracks have been routed to the Studio Mixer and Arrangement Canvas." 
       });
     } catch (err: any) {
       toast({ 
@@ -97,6 +98,12 @@ export function StemSeparator() {
     }
   };
 
+  const sendToArchitect = (type: string) => {
+    toast({ title: "Dispatching Stem", description: `Routing isolated ${type} to Beat Architect...` });
+    setActiveWindow('production');
+    // Logic here to set the sequence context...
+  };
+
   return (
     <Card className="glass-panel border-white/15 bg-white/[0.01] rounded-[4.5rem] overflow-hidden shadow-2xl transition-all duration-700 hover:border-primary/40">
       <CardHeader className="p-8 md:p-20 pb-12 bg-gradient-to-b from-white/[0.05] to-transparent">
@@ -108,19 +115,29 @@ export function StemSeparator() {
             </div>
             <CardTitle className="text-5xl md:text-7xl font-headline font-black tracking-tighter uppercase italic leading-none">Split Instruments</CardTitle>
             <CardDescription className="text-muted-foreground font-medium text-xl md:text-2xl max-w-2xl leading-relaxed">
-              World-class separation. Isolate Vocals, Drums, Bass, and Melodic elements with high-fidelity precision. Stems are routed to the **Mixer** automatically.
+              World-class separation. Isolate Vocals, Drums, Bass, and Melodic elements. Stems are routed to the **Mixer** and **Arrangement** automatically.
             </CardDescription>
           </div>
           
           <div className="flex items-center gap-10">
              {stems && (
-               <Button 
-                onClick={() => setActiveWindow('mixing')}
-                className="h-20 px-10 bg-accent text-accent-foreground font-black text-xl rounded-full gap-4 hover:scale-105 transition-all shadow-glow-accent"
-               >
-                 <ArrowRight className="w-8 h-8" />
-                 Open Mixer
-               </Button>
+               <div className="flex gap-4">
+                 <Button 
+                  onClick={() => setActiveWindow('mixing')}
+                  className="h-20 px-10 bg-accent text-accent-foreground font-black text-xl rounded-full gap-4 hover:scale-105 transition-all shadow-glow-accent"
+                 >
+                   <ArrowRight className="w-8 h-8" />
+                   Mixer
+                 </Button>
+                 <Button 
+                  variant="outline"
+                  onClick={() => setActiveWindow('production')}
+                  className="h-20 px-10 border-white/10 text-foreground font-black text-xl rounded-full gap-4 hover:bg-white/5 transition-all"
+                 >
+                   <LayoutGrid className="w-8 h-8" />
+                   Arrange
+                 </Button>
+               </div>
              )}
           </div>
         </div>
@@ -176,14 +193,25 @@ export function StemSeparator() {
                         )}>
                           <stem.icon className="w-10 h-10" />
                         </div>
-                        <Button 
-                          variant="ghost" 
-                          size="icon" 
-                          className="h-14 w-14 hover:bg-white/15 rounded-full"
-                          onClick={() => saveStem(stem.id, stem.data)}
-                        >
-                          <Save className="w-6 h-6" />
-                        </Button>
+                        <div className="flex flex-col gap-3">
+                           <Button 
+                            variant="ghost" 
+                            size="icon" 
+                            className="h-14 w-14 hover:bg-white/15 rounded-full"
+                            onClick={() => saveStem(stem.id, stem.data)}
+                          >
+                            <Save className="w-6 h-6" />
+                          </Button>
+                          <Button 
+                            variant="ghost" 
+                            size="icon" 
+                            className="h-14 w-14 hover:bg-accent/20 text-accent rounded-full border border-accent/10"
+                            onClick={() => sendToArchitect(stem.id)}
+                            title="Send to Beat Architect"
+                          >
+                            <LayoutGrid className="w-6 h-6" />
+                          </Button>
+                        </div>
                       </div>
                       <span className="text-[14px] font-black uppercase tracking-[0.5em] text-muted-foreground">{stem.label}</span>
                     </CardHeader>
