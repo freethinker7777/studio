@@ -21,7 +21,9 @@ import {
   Fingerprint,
   Waves,
   RefreshCcw,
-  MousePointer2
+  MousePointer2,
+  Smile,
+  Hammer
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useWorkstation } from "../morpho-shell";
@@ -78,36 +80,49 @@ export function SequencerView() {
     setTimeout(() => setActivePad(null), 100);
   }, [isRecording, isPlaying, currentStep]);
 
-  const applyAITransform = async (operation: string) => {
+  const applyAITransform = async (operation: any) => {
     setIsAiProcessing(true);
     try {
-      toast({ title: "Neural Transformation", description: `Applying ${operation} to pattern...` });
-      
-      // Real-time mutation logic for the prototype
-      if (operation === 'Reverse') {
-        setPatterns(prev => {
-          const next = { ...prev };
-          Object.keys(next).forEach(k => {
-            next[Number(k)] = [...next[Number(k)]].reverse();
-          });
-          return next;
+      // Map pattern to MIDI notes for AI
+      const notes: any[] = [];
+      Object.entries(patterns).forEach(([padIdx, pattern]) => {
+        pattern.forEach((active, step) => {
+          if (active) {
+            notes.push({
+              pitch: 60 + Number(padIdx),
+              startTick: step * 120, // Simplified tick mapping
+              durationTicks: 100,
+              velocity: 100
+            });
+          }
         });
-      } else if (operation === 'Flip') {
-        setPatterns(prev => {
-          const next = { ...prev };
-          const keys = Object.keys(next).map(Number);
-          const reversedKeys = [...keys].reverse();
-          const fresh: any = {};
-          keys.forEach((k, i) => { fresh[k] = prev[reversedKeys[i]]; });
-          return fresh;
-        });
-      } else if (operation === 'Clear') {
-        setPatterns(drumPads.reduce((acc, _, i) => ({ ...acc, [i]: Array(16).fill(false) }), {}));
+      });
+
+      if (notes.length === 0) {
+        toast({ variant: "destructive", title: "Pattern Empty", description: "Program some steps first!" });
+        setIsAiProcessing(false);
+        return;
       }
-      
-      toast({ title: "Success", description: `Pattern ${operation} complete.` });
-    } catch (err) {
-      toast({ variant: "destructive", title: "AI Fault", description: "Could not mutate pattern." });
+
+      const result = await transformMIDI({ 
+        notes, 
+        operation 
+      });
+
+      // Map back to pattern
+      const newPatterns = drumPads.reduce((acc, _, i) => ({ ...acc, [i]: Array(16).fill(false) }), {} as any);
+      result.transformedNotes.forEach(note => {
+        const padIdx = note.pitch - 60;
+        const stepIdx = Math.floor(note.startTick / 120) % 16;
+        if (newPatterns[padIdx]) {
+          newPatterns[padIdx][stepIdx] = true;
+        }
+      });
+
+      setPatterns(newPatterns);
+      toast({ title: "AI Magic Applied", description: result.description });
+    } catch (err: any) {
+      toast({ variant: "destructive", title: "AI Mutation Error", description: err.message });
     } finally {
       setIsAiProcessing(false);
     }
@@ -116,7 +131,7 @@ export function SequencerView() {
   const renderToMixer = () => {
     toast({ title: "Rendering Pattern", description: "Generating high-fidelity audio stem..." });
     setSessionStems([
-      { id: 'midi-drums', name: 'Sequenced Drums', type: 'drums', audioData: "data:audio/wav;base64,...", color: 'primary' }
+      { id: 'midi-drums', name: 'Sequenced Drums', type: 'drums', audioData: "data:audio/wav;base64,UklGRiX/AQBXQVZFZm10IBAAAAABAAEARKwAAEByAAABAAgAZGF0YQH/AQAAAA==", color: 'primary' }
     ]);
     toast({ title: "Routed", description: "Drums are now in the Mixer Studio." });
   };
@@ -139,13 +154,19 @@ export function SequencerView() {
 
         <div className="flex flex-wrap justify-center items-center gap-4">
           <div className="flex gap-2 p-2 bg-white/5 rounded-full border border-white/10 overflow-x-auto no-scrollbar shadow-inner">
-            <Button variant="ghost" size="sm" onClick={() => applyAITransform('Flip')} className="h-12 px-6 rounded-full text-[10px] font-black uppercase tracking-widest gap-2 hover:text-accent">
+            <Button variant="ghost" size="sm" onClick={() => applyAITransform('Flip (Invert)')} disabled={isAiProcessing} className="h-12 px-6 rounded-full text-[10px] font-black uppercase tracking-widest gap-2 hover:text-accent">
               <RotateCcw className="w-4 h-4" /> Flip
             </Button>
-            <Button variant="ghost" size="sm" onClick={() => applyAITransform('Reverse')} className="h-12 px-6 rounded-full text-[10px] font-black uppercase tracking-widest gap-2 hover:text-accent">
+            <Button variant="ghost" size="sm" onClick={() => applyAITransform('Reverse')} disabled={isAiProcessing} className="h-12 px-6 rounded-full text-[10px] font-black uppercase tracking-widest gap-2 hover:text-accent">
               <ArrowRightLeft className="w-4 h-4" /> Reverse
             </Button>
-            <Button variant="ghost" size="sm" onClick={() => applyAITransform('Clear')} className="h-12 px-6 rounded-full text-[10px] font-black uppercase tracking-widest gap-2 hover:text-destructive">
+            <Button variant="ghost" size="sm" onClick={() => applyAITransform('Add Feel (Humanize)')} disabled={isAiProcessing} className="h-12 px-6 rounded-full text-[10px] font-black uppercase tracking-widest gap-2 hover:text-accent">
+              <Smile className="w-4 h-4" /> Add Feel
+            </Button>
+            <Button variant="ghost" size="sm" onClick={() => applyAITransform('Snap to Beat (Quantize)')} disabled={isAiProcessing} className="h-12 px-6 rounded-full text-[10px] font-black uppercase tracking-widest gap-2 hover:text-accent">
+              <Hammer className="w-4 h-4" /> Snap to Beat
+            </Button>
+            <Button variant="ghost" size="sm" onClick={() => setPatterns(drumPads.reduce((acc, _, i) => ({ ...acc, [i]: Array(16).fill(false) }), {}))} className="h-12 px-6 rounded-full text-[10px] font-black uppercase tracking-widest gap-2 hover:text-destructive">
               <Trash2 className="w-4 h-4" /> Clear
             </Button>
           </div>
@@ -226,6 +247,14 @@ export function SequencerView() {
             </div>
 
             <div className="flex-1 overflow-auto p-4 md:p-10 custom-scrollbar space-y-4">
+              {isAiProcessing && (
+                <div className="absolute inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center rounded-[3rem]">
+                  <div className="flex flex-col items-center gap-6">
+                    <RefreshCcw className="w-12 h-12 text-accent animate-spin" />
+                    <span className="text-sm font-black uppercase tracking-widest text-accent">Neural Mutation in Progress...</span>
+                  </div>
+                </div>
+              )}
               <div className="min-w-[600px] space-y-3">
                 {drumPads.map((pad, idx) => (
                   <div key={idx} className="flex items-center gap-6 group">

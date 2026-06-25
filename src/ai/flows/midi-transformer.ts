@@ -8,10 +8,10 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const MIDIEventSchema = z.object({
-  pitch: z.number(),
-  startTick: z.number(),
-  durationTicks: z.number(),
-  velocity: z.number(),
+  pitch: z.number().describe("MIDI pitch (0-127)"),
+  startTick: z.number().describe("Timing tick for the start of the note"),
+  durationTicks: z.number().describe("Length of the note in ticks"),
+  velocity: z.number().describe("Volume of the note (0-127)"),
 });
 
 const MIDITransformerInputSchema = z.object({
@@ -43,17 +43,18 @@ export async function transformMIDI(input: MIDITransformerInput): Promise<MIDITr
     
     Transform the provided MIDI notes based on the operation: {{{operation}}}.
     
-    Operations Guide (Layman Terms):
-    - Flip (Invert): Mirror the pitches (make high notes low and low notes high).
-    - Reverse: Play the sequence backward.
-    - Snap to Beat: Align all notes perfectly to a 16th note grid.
-    - Add Feel: Slightly randomize volume and timing for a more human, groovy feel.
-    - Fix Harmony: Align and repair chords for perfect harmony.
-    - Repair Durations: Even out note lengths for a cleaner performance.
+    Operations Guide:
+    - Flip (Invert): Mirror the pitches across the vertical center of the sequence.
+    - Reverse: Reverse the sequence in time so the last note plays first.
+    - Snap to Beat: Align all start ticks to a 16th note grid (assuming 480 ticks per quarter note).
+    - Add Feel: Slightly randomize velocity (+/- 10) and start times for a human, groovy feel.
+    - Fix Harmony: Detect and repair chord misalignments.
+    - Repair Durations: Standardize note lengths for a cleaner performance.
+    - Solo Piano Summary: Consolidate multiple voices into a single melodic line.
     
     Input Notes: {{notes}}
     
-    Return the transformed notes and a friendly explanation of the musical result.`,
+    Return the transformed notes and a friendly, encouraging explanation of the musical result in layman's terms.`,
   });
 
   const {output} = await prompt(input);
