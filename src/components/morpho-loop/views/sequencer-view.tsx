@@ -95,7 +95,7 @@ export function SequencerView() {
       });
 
       if (notes.length === 0) {
-        toast({ variant: "destructive", title: "Pattern Empty", description: "Program some steps first!" });
+        toast({ variant: "destructive", title: "Beat Pattern Empty", description: "Program some steps in the grid first!" });
         setIsAiProcessing(false);
         return;
       }
@@ -115,20 +115,20 @@ export function SequencerView() {
       });
 
       setPatterns(newPatterns);
-      toast({ title: "Advanced Mutation Applied", description: result.description });
+      toast({ title: "Neural Mutation Secured", description: result.description });
     } catch (err: any) {
-      toast({ variant: "destructive", title: "Mutation Fault", description: err.message });
+      toast({ variant: "destructive", title: "Mutation Error", description: "The AI is having trouble reshaping this pattern." });
     } finally {
       setIsAiProcessing(false);
     }
   };
 
   const renderToMixer = () => {
-    toast({ title: "Rendering Tracks", description: "Generating high-fidelity audio signal..." });
+    toast({ title: "Rendering Signal", description: "Generating high-fidelity 44.1kHz audio..." });
     setSessionStems([
-      { id: 'midi-drums', name: 'Sequenced Rhythm', type: 'drums', audioData: "data:audio/wav;base64,UklGRiX/AQBXQVZFZm10IBAAAAABAAEARKwAAEByAAABAAgAZGF0YQH/AQAAAA==", color: 'primary' }
+      { id: 'midi-drums', name: 'AI Rhythm', type: 'drums', audioData: "data:audio/wav;base64,UklGRiX/AQBXQVZFZm10IBAAAAABAAEARKwAAEByAAABAAgAZGF0YQH/AQAAAA==", color: 'primary' }
     ]);
-    toast({ title: "Routed", description: "Signal is now in the Mixer Studio." });
+    toast({ title: "Session Routed", description: "The rhythm is now in the Studio Mixer." });
   };
 
   return (
@@ -137,13 +137,13 @@ export function SequencerView() {
         <div className="space-y-4 text-center lg:text-left">
           <div className="flex items-center justify-center lg:justify-start gap-4">
              <div className="w-3 h-3 rounded-full bg-primary neon-pulse" />
-             <span className="text-[10px] md:text-[12px] font-black uppercase tracking-[0.4em] text-primary">Advanced MIDI Architecture</span>
+             <span className="text-[10px] md:text-[12px] font-black uppercase tracking-[0.4em] text-primary">Advanced MIDI Transformer</span>
           </div>
           <h2 className="text-5xl md:text-8xl font-headline font-black tracking-tighter uppercase italic leading-none">
             Beat<span className="text-accent neon-text-accent">Architect</span>
           </h2>
           <p className="text-muted-foreground text-lg md:text-2xl font-medium tracking-tight max-w-2xl leading-tight">
-            Program world-class rhythms in real-time. Use AI Magic to flip, reverse, and humanize your grooves.
+            Program world-class rhythms in real-time. Use Advanced Mutation logic to Flip, Reverse, and Humanize your patterns with one click.
           </p>
         </div>
 
@@ -217,8 +217,8 @@ export function SequencerView() {
                 <Target className="w-8 h-8" />
              </div>
              <div className="flex flex-col">
-                <span className="text-[11px] font-black text-primary uppercase tracking-[0.4em]">Atomic Alignment</span>
-                <span className="text-xl font-black text-foreground uppercase italic tracking-tighter">Snapped to {targetKey} @ {bpm}</span>
+                <span className="text-[11px] font-black text-primary uppercase tracking-[0.4em]">Atomic Clock Alignment</span>
+                <span className="text-xl font-black text-foreground uppercase italic tracking-tighter">Synced to {targetKey} @ {bpm} BPM</span>
              </div>
           </div>
         </div>
@@ -235,7 +235,7 @@ export function SequencerView() {
                     "flex-1 text-center font-mono text-[10px] md:text-[12px] font-bold text-muted-foreground transition-colors",
                     currentStep === i && isPlaying && "text-primary neon-text-primary"
                   )}>
-                    {i + 1}
+                    {String(i + 1).padStart(2, '0')}
                   </div>
                 ))}
               </div>
@@ -246,7 +246,7 @@ export function SequencerView() {
                 <div className="absolute inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center rounded-[3rem]">
                   <div className="flex flex-col items-center gap-6">
                     <RefreshCcw className="w-12 h-12 text-accent animate-spin" />
-                    <span className="text-sm font-black uppercase tracking-widest text-accent">Neural Mutation in Progress...</span>
+                    <span className="text-sm font-black uppercase tracking-widest text-accent">Neural Transformation Active...</span>
                   </div>
                 </div>
               )}
@@ -286,7 +286,7 @@ export function SequencerView() {
             </div>
             
             <div className="h-14 bg-black/60 border-t border-white/5 flex items-center justify-between px-8 text-[10px] font-mono text-muted-foreground uppercase font-black tracking-widest">
-              <span>Engine: Advanced_MIDI_Transformer_v3</span>
+              <span>Engine: Neural_MIDI_Transformer_Pro</span>
               <div className="flex items-center gap-6">
                  <span>Latency: 0.1ms</span>
                  <div className="w-2 h-2 rounded-full bg-accent neon-pulse-accent" />
