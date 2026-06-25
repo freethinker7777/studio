@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
@@ -8,22 +9,18 @@ import { useToast } from "@/hooks/use-toast";
 import { 
   Music4, 
   Target,
-  Cpu,
-  Mic,
   Activity,
   Trash2,
   Sparkles,
   Zap,
   Timer,
-  LayoutGrid,
   ArrowRightLeft,
   RotateCcw,
-  Fingerprint,
-  Waves,
   RefreshCcw,
-  MousePointer2,
   Smile,
-  Hammer
+  Hammer,
+  Waves,
+  Mic
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useWorkstation } from "../morpho-shell";
@@ -83,14 +80,13 @@ export function SequencerView() {
   const applyAITransform = async (operation: any) => {
     setIsAiProcessing(true);
     try {
-      // Map pattern to MIDI notes for AI
       const notes: any[] = [];
       Object.entries(patterns).forEach(([padIdx, pattern]) => {
         pattern.forEach((active, step) => {
           if (active) {
             notes.push({
               pitch: 60 + Number(padIdx),
-              startTick: step * 120, // Simplified tick mapping
+              startTick: step * 120,
               durationTicks: 100,
               velocity: 100
             });
@@ -109,7 +105,6 @@ export function SequencerView() {
         operation 
       });
 
-      // Map back to pattern
       const newPatterns = drumPads.reduce((acc, _, i) => ({ ...acc, [i]: Array(16).fill(false) }), {} as any);
       result.transformedNotes.forEach(note => {
         const padIdx = note.pitch - 60;
@@ -120,20 +115,20 @@ export function SequencerView() {
       });
 
       setPatterns(newPatterns);
-      toast({ title: "AI Magic Applied", description: result.description });
+      toast({ title: "Advanced Mutation Applied", description: result.description });
     } catch (err: any) {
-      toast({ variant: "destructive", title: "AI Mutation Error", description: err.message });
+      toast({ variant: "destructive", title: "Mutation Fault", description: err.message });
     } finally {
       setIsAiProcessing(false);
     }
   };
 
   const renderToMixer = () => {
-    toast({ title: "Rendering Pattern", description: "Generating high-fidelity audio stem..." });
+    toast({ title: "Rendering Tracks", description: "Generating high-fidelity audio signal..." });
     setSessionStems([
-      { id: 'midi-drums', name: 'Sequenced Drums', type: 'drums', audioData: "data:audio/wav;base64,UklGRiX/AQBXQVZFZm10IBAAAAABAAEARKwAAEByAAABAAgAZGF0YQH/AQAAAA==", color: 'primary' }
+      { id: 'midi-drums', name: 'Sequenced Rhythm', type: 'drums', audioData: "data:audio/wav;base64,UklGRiX/AQBXQVZFZm10IBAAAAABAAEARKwAAEByAAABAAgAZGF0YQH/AQAAAA==", color: 'primary' }
     ]);
-    toast({ title: "Routed", description: "Drums are now in the Mixer Studio." });
+    toast({ title: "Routed", description: "Signal is now in the Mixer Studio." });
   };
 
   return (
@@ -142,13 +137,13 @@ export function SequencerView() {
         <div className="space-y-4 text-center lg:text-left">
           <div className="flex items-center justify-center lg:justify-start gap-4">
              <div className="w-3 h-3 rounded-full bg-primary neon-pulse" />
-             <span className="text-[10px] md:text-[12px] font-black uppercase tracking-[0.4em] text-primary">Live Step Programmer</span>
+             <span className="text-[10px] md:text-[12px] font-black uppercase tracking-[0.4em] text-primary">Advanced MIDI Architecture</span>
           </div>
           <h2 className="text-5xl md:text-8xl font-headline font-black tracking-tighter uppercase italic leading-none">
             Beat<span className="text-accent neon-text-accent">Architect</span>
           </h2>
           <p className="text-muted-foreground text-lg md:text-2xl font-medium tracking-tight max-w-2xl leading-tight">
-            Program professional patterns in real-time. Use AI Magic to flip, reverse, and humanize your beats.
+            Program world-class rhythms in real-time. Use AI Magic to flip, reverse, and humanize your grooves.
           </p>
         </div>
 
@@ -187,7 +182,7 @@ export function SequencerView() {
             )}
           >
             <Mic className={cn("w-6 h-6", isRecording && "animate-bounce")} />
-            {isRecording ? "RECORDING" : "LIVE CAPTURE"}
+            {isRecording ? "STOP RECORDING" : "LIVE CAPTURE"}
           </Button>
         </div>
       </div>
@@ -222,7 +217,7 @@ export function SequencerView() {
                 <Target className="w-8 h-8" />
              </div>
              <div className="flex flex-col">
-                <span className="text-[11px] font-black text-primary uppercase tracking-[0.4em]">Atomic Clock</span>
+                <span className="text-[11px] font-black text-primary uppercase tracking-[0.4em]">Atomic Alignment</span>
                 <span className="text-xl font-black text-foreground uppercase italic tracking-tighter">Snapped to {targetKey} @ {bpm}</span>
              </div>
           </div>

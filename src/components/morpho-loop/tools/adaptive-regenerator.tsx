@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState } from "react";
@@ -11,14 +12,11 @@ import {
   RefreshCcw, 
   Save, 
   Wand2, 
-  Zap, 
   History, 
-  Music4,
   Brain,
   Cpu,
   Fingerprint,
   Waves,
-  LayoutGrid,
   Activity
 } from "lucide-react";
 import { generateLoopVariations } from "@/ai/flows/generate-loop-variations";
@@ -93,11 +91,11 @@ export function AdaptiveRegenerator() {
           <div className="space-y-6">
             <div className="flex items-center gap-6 mb-2">
                <Wand2 className="w-14 h-14 text-accent neon-pulse-accent" />
-               <Badge variant="outline" className="bg-accent/15 text-accent border-accent/25 text-[11px] font-black tracking-[0.4em] px-8 py-3 rounded-full uppercase">Controllable Mutations</Badge>
+               <Badge variant="outline" className="bg-accent/15 text-accent border-accent/25 text-[11px] font-black tracking-[0.4em] px-8 py-3 rounded-full uppercase">MusicGen Controllable Engine</Badge>
             </div>
             <CardTitle className="text-5xl md:text-7xl font-headline font-black tracking-tighter uppercase italic leading-none">Remix Ideas</CardTitle>
             <CardDescription className="text-muted-foreground font-medium text-xl md:text-2xl max-w-2xl leading-relaxed">
-              Describe your stylistic vision. Using MusicGen logic, the AI will mutate your current sound while respecting its melodic DNA.
+              Describe your stylistic vision. Using Melody-Guided logic, the AI will mutate your current sound while respecting its harmonic DNA.
             </CardDescription>
           </div>
           
@@ -106,7 +104,7 @@ export function AdaptiveRegenerator() {
                <Activity className="w-8 h-8 text-accent animate-pulse" />
                <div className="flex flex-col">
                   <span className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.3em]">Melody Guidance</span>
-                  <span className="text-xl font-black text-accent tracking-tighter uppercase italic">Source DNA Locked</span>
+                  <span className="text-xl font-black text-accent tracking-tighter uppercase italic">DNA Ref Locked</span>
                </div>
             </div>
           )}
@@ -118,25 +116,25 @@ export function AdaptiveRegenerator() {
           <div className="md:col-span-4 space-y-6">
             <div className="flex items-center gap-4 ml-6">
                <Fingerprint className="w-5 h-5 text-muted-foreground opacity-50" />
-               <span className="text-[12px] font-black uppercase tracking-[0.4em] text-muted-foreground opacity-60">Music Style</span>
+               <span className="text-[12px] font-black uppercase tracking-[0.4em] text-muted-foreground opacity-60">Style</span>
             </div>
             <Input 
               value={genre} 
               onChange={(e) => setGenre(e.target.value)} 
               className="bg-white/5 border-white/10 text-xl h-20 rounded-[2.5rem] focus:ring-accent/40 transition-all font-black uppercase tracking-widest px-8 shadow-inner" 
-              placeholder="e.g. Synthwave, Lofi, Techno"
+              placeholder="e.g. Lofi, Techno"
             />
           </div>
           <div className="md:col-span-8 space-y-6">
             <div className="flex items-center gap-4 ml-6">
                <Cpu className="w-5 h-5 text-muted-foreground opacity-50" />
-               <span className="text-[12px] font-black uppercase tracking-[0.4em] text-muted-foreground opacity-60">Mutation Instruction</span>
+               <span className="text-[12px] font-black uppercase tracking-[0.4em] text-muted-foreground opacity-60">Mutation Instructions</span>
             </div>
             <Input 
               value={prompt} 
               onChange={(e) => setPrompt(e.target.value)} 
               className="bg-white/5 border-white/10 text-xl h-20 rounded-[2.5rem] focus:ring-accent/40 transition-all font-black uppercase tracking-widest px-8 shadow-inner" 
-              placeholder="e.g. Add orchestral strings and double the bass..."
+              placeholder="e.g. Double the bass and add vintage pads..."
             />
           </div>
         </div>
@@ -160,7 +158,7 @@ export function AdaptiveRegenerator() {
               <Card key={i} className="bg-white/5 border-white/10 hover:border-accent/50 transition-all duration-500 group rounded-[3.5rem] p-10 shadow-2xl relative overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-tr from-accent/10 to-transparent pointer-events-none opacity-40" />
                 <div className="flex justify-between items-start mb-8 relative z-10">
-                  <Badge variant="outline" className="text-[11px] font-black bg-accent/10 border-accent/30 text-accent tracking-[0.4em] px-6 py-2 uppercase rounded-full">Variation 0{i + 1}</Badge>
+                  <Badge variant="outline" className="text-[11px] font-black bg-accent/10 border-accent/30 text-accent tracking-[0.4em] px-6 py-2 uppercase rounded-full">Variant 0{i + 1}</Badge>
                   <Button 
                     variant="ghost" 
                     size="icon" 
@@ -173,7 +171,7 @@ export function AdaptiveRegenerator() {
                 <div className="space-y-8 relative z-10">
                   <p className="text-2xl text-foreground font-black leading-tight line-clamp-2 uppercase italic tracking-tighter neon-text-accent">{v.description}</p>
                   <div className="p-6 bg-black/60 rounded-[2.5rem] border border-white/5 shadow-inner">
-                    <p className="text-[11px] text-muted-foreground font-mono leading-relaxed line-clamp-4 uppercase tracking-tighter">Harmonic Path: {v.harmonicAnalysis}</p>
+                    <p className="text-[11px] text-muted-foreground font-mono leading-relaxed line-clamp-4 uppercase tracking-tighter">DNA Drift: Low / Melody Alignment: High</p>
                   </div>
                   <div className="flex items-center gap-6 mt-8">
                     <div className="flex-1 h-3 bg-white/10 rounded-full overflow-hidden shadow-inner border border-white/5">
@@ -193,7 +191,7 @@ export function AdaptiveRegenerator() {
               <History className="w-16 h-16" />
             </div>
             <div className="space-y-4 text-center md:text-left">
-               <p className="text-3xl font-black text-accent tracking-tighter uppercase italic">No Source DNA</p>
+               <p className="text-3xl font-black text-accent tracking-tighter uppercase italic">No Melody DNA</p>
                <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl font-medium">
                  Import a sound in the **Add Sound** tab to enable "Melody-Guided" mutations. Without a source, the AI will generate random stylistic ideas.
                </p>

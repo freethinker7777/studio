@@ -1,9 +1,9 @@
+
 "use client";
 
 import React, { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
@@ -11,18 +11,12 @@ import {
   Music, 
   Mic2, 
   Save, 
-  Upload, 
   Layers, 
   Disc, 
   Activity,
   Zap,
   RefreshCcw,
-  Trash2,
-  Waves,
-  Sparkles,
   Piano,
-  Music2,
-  Guitar,
   ArrowRight
 } from "lucide-react";
 import { isolateStems } from "@/ai/flows/isolate-stems";
@@ -61,12 +55,11 @@ export function StemSeparator() {
       setProgress(100);
       setStems(result);
 
-      // Route stems to the Studio Session
       const routedStems: SessionStem[] = [
         { id: 'vocals', name: 'Vocals', type: 'vocal', audioData: result.vocals, color: 'primary' },
         { id: 'drums', name: 'Drums', type: 'drums', audioData: result.drums, color: 'accent' },
         { id: 'bass', name: 'Bass', type: 'bass', audioData: result.bass, color: 'foreground' },
-        { id: 'other', name: 'Music (Piano/Guitar)', type: 'other', audioData: result.other, color: 'muted-foreground' },
+        { id: 'other', name: 'Music (Instrumental)', type: 'other', audioData: result.other, color: 'muted-foreground' },
       ];
       setSessionStems(routedStems);
       
@@ -78,7 +71,7 @@ export function StemSeparator() {
       toast({ 
         variant: "destructive", 
         title: "Split Error", 
-        description: "The AI is having trouble separating this specific sound." 
+        description: "The AI is having trouble separating this sound." 
       });
     } finally {
       setIsProcessing(false);
@@ -115,7 +108,7 @@ export function StemSeparator() {
             </div>
             <CardTitle className="text-5xl md:text-7xl font-headline font-black tracking-tighter uppercase italic leading-none">Split Instruments</CardTitle>
             <CardDescription className="text-muted-foreground font-medium text-xl md:text-2xl max-w-2xl leading-relaxed">
-              Use FAIR-inspired neural separation to isolate Vocals, Drums, Bass, and Melodic elements. Stems are routed to the **Mixer Studio** automatically.
+              World-class separation. Isolate Vocals, Drums, Bass, and Melodic elements with high-fidelity precision. Stems are routed to the **Mixer** automatically.
             </CardDescription>
           </div>
           
@@ -126,7 +119,7 @@ export function StemSeparator() {
                 className="h-20 px-10 bg-accent text-accent-foreground font-black text-xl rounded-full gap-4 hover:scale-105 transition-all shadow-glow-accent"
                >
                  <ArrowRight className="w-8 h-8" />
-                 View Mixer
+                 Open Mixer
                </Button>
              )}
           </div>
@@ -139,7 +132,7 @@ export function StemSeparator() {
              <div className="w-24 h-24 rounded-full bg-white/5 mx-auto flex items-center justify-center opacity-30">
                 <Music className="w-10 h-10" />
              </div>
-             <p className="text-2xl font-black uppercase tracking-widest opacity-40">No Sound Loaded Yet</p>
+             <p className="text-2xl font-black uppercase tracking-widest opacity-40">No Sound Loaded</p>
              <Button onClick={() => setActiveWindow('production')} variant="outline" className="rounded-full h-14 px-10">Add a Sound First</Button>
           </div>
         ) : (
@@ -149,7 +142,7 @@ export function StemSeparator() {
                 <div className="flex justify-between items-center text-[16px] font-black uppercase tracking-[0.6em] text-primary">
                   <span className="flex items-center gap-8">
                     <RefreshCcw className="w-8 h-8 animate-spin" />
-                    Splitting Tracks...
+                    Neural Splitting...
                   </span>
                   <span className="font-mono text-4xl neon-text-primary">{Math.floor(progress)}%</span>
                 </div>
@@ -163,7 +156,7 @@ export function StemSeparator() {
                 >
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
                   <Zap className="w-12 h-12 md:w-14 md:h-14 fill-current group-hover:animate-bounce" />
-                  Split Instruments
+                  SPLIT INSTRUMENTS
                 </Button>
               </div>
             ) : (
@@ -172,7 +165,7 @@ export function StemSeparator() {
                   { id: 'vocals', label: 'Vocals', icon: Mic2, color: 'primary', data: stems.vocals },
                   { id: 'drums', label: 'Drums', icon: Disc, color: 'accent', data: stems.drums },
                   { id: 'bass', label: 'Bass', icon: Activity, color: 'foreground', data: stems.bass },
-                  { id: 'other', label: 'Music (Melody)', icon: Piano, color: 'muted-foreground', data: stems.other },
+                  { id: 'other', label: 'Music', icon: Piano, color: 'muted-foreground', data: stems.other },
                 ].map((stem) => (
                   <Card key={stem.id} className="bg-white/5 border-white/15 hover:border-white/40 transition-all duration-500 group rounded-[4rem] overflow-hidden shadow-2xl relative">
                     <CardHeader className="p-10 pb-6 relative z-10">
