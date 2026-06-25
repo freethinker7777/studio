@@ -2,7 +2,7 @@
 /**
  * @fileOverview This file implements a Genkit flow that generates stylistic and rhythmic variations of a given audio loop.
  * Inspired by controllable music generation models like MusicGen.
- *
+ * 
  * - generateLoopVariations - A function that generates variations of a musical loop.
  */
 
@@ -41,21 +41,23 @@ const generateVariationsPrompt = ai.definePrompt({
   name: 'generateLoopVariationsPrompt',
   input: { schema: GenerateLoopVariationsInputSchema },
   output: { schema: GenerateLoopVariationsOutputSchema },
-  prompt: `You are a generative AI music engine inspired by MusicGen. Your task is to architect multiple distinct stylistic and rhythmic variations.
+  prompt: `You are a controllable generative AI music engine inspired by MusicGen (FAIR Meta AI). 
 
-**Controllable Generation:**
-- Use the provided loop description as the primary prompt.
-- If an audio reference is provided, ensure the variations respect its melodic or rhythmic DNA.
-- Apply industry-standard chord naming conventions:
+Your task is to architect 3 distinct stylistic and rhythmic variations based on the original audio DNA.
+
+**Controllable Generation Principles:**
+- **Melody Guidance:** If an audio reference is provided, you must respect its melodic structure (Chroma similarity).
+- **Stylistic Mutation:** Apply the user's instructions using high-parameter neural reasoning (simulating 3.3B parameter transformer models).
+- **Professional Notation:** Apply industry-standard chord naming conventions:
 {{#each chordNamingConventions}}
 - {{name}}: {{#each alternates}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
 {{/each}}
 
 Original Context: {{{loopDescription}}}
-Style Evolution: {{{variationStyleDescription}}}
-{{#if loopAudioDataUri}}Reference Audio Provided: {{media url=loopAudioDataUri}}{{/if}}
+Mutation Instructions: {{{variationStyleDescription}}}
+{{#if loopAudioDataUri}}Reference Melody DNA Provided: {{media url=loopAudioDataUri}}{{/if}}
 
-Generate exactly 3 high-fidelity variations. Ensure each has a unique sonic character.`,
+Output exactly 3 variations. For each, provide a description of the mutation, a textual sequence breakdown, and a placeholder for high-fidelity audio.`,
 });
 
 const generateLoopVariationsFlow = ai.defineFlow(

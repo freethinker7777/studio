@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState } from "react";
@@ -67,7 +66,7 @@ export function StemSeparator() {
         { id: 'vocals', name: 'Vocals', type: 'vocal', audioData: result.vocals, color: 'primary' },
         { id: 'drums', name: 'Drums', type: 'drums', audioData: result.drums, color: 'accent' },
         { id: 'bass', name: 'Bass', type: 'bass', audioData: result.bass, color: 'foreground' },
-        { id: 'other', name: 'Piano & Synth', type: 'other', audioData: result.other, color: 'muted-foreground' },
+        { id: 'other', name: 'Music (Piano/Guitar)', type: 'other', audioData: result.other, color: 'muted-foreground' },
       ];
       setSessionStems(routedStems);
       
@@ -116,7 +115,7 @@ export function StemSeparator() {
             </div>
             <CardTitle className="text-5xl md:text-7xl font-headline font-black tracking-tighter uppercase italic leading-none">Split Instruments</CardTitle>
             <CardDescription className="text-muted-foreground font-medium text-xl md:text-2xl max-w-2xl leading-relaxed">
-              Use AI to pull a song apart. Every instrument will be sent to the **Mixer Studio** automatically.
+              Use FAIR-inspired neural separation to isolate Vocals, Drums, Bass, and Melodic elements. Stems are routed to the **Mixer Studio** automatically.
             </CardDescription>
           </div>
           
@@ -173,7 +172,7 @@ export function StemSeparator() {
                   { id: 'vocals', label: 'Vocals', icon: Mic2, color: 'primary', data: stems.vocals },
                   { id: 'drums', label: 'Drums', icon: Disc, color: 'accent', data: stems.drums },
                   { id: 'bass', label: 'Bass', icon: Activity, color: 'foreground', data: stems.bass },
-                  { id: 'other', label: 'Music', icon: Piano, color: 'muted-foreground', data: stems.other },
+                  { id: 'other', label: 'Music (Melody)', icon: Piano, color: 'muted-foreground', data: stems.other },
                 ].map((stem) => (
                   <Card key={stem.id} className="bg-white/5 border-white/15 hover:border-white/40 transition-all duration-500 group rounded-[4rem] overflow-hidden shadow-2xl relative">
                     <CardHeader className="p-10 pb-6 relative z-10">
