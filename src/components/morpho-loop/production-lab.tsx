@@ -7,7 +7,6 @@ import { ImportView } from "./views/import-view";
 import { StemSeparator } from "./tools/stem-separator";
 import { AdaptiveRegenerator } from "./tools/adaptive-regenerator";
 import { AudioReasoningTool } from "./tools/audio-reasoning-tool";
-import { SynthesisDesigner } from "./tools/synthesis-designer";
 import { SequencerView } from "./views/sequencer-view";
 import { CanvasView } from "./views/canvas-view";
 import { 
@@ -17,7 +16,6 @@ import {
   Brain, 
   LayoutGrid,
   Activity,
-  Zap,
   Layout
 } from "lucide-react";
 
@@ -70,11 +68,11 @@ export function ProductionLab() {
             </TabsTrigger>
             <TabsTrigger value="sequence" className="gap-3 px-6 md:px-10 py-4 md:py-6 rounded-full md:rounded-[3rem] data-[state=active]:bg-white/10 group shrink-0">
               <LayoutGrid className="w-4 h-4 md:w-6 md:h-6" />
-              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">5. Beats</span>
+              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">5. Beat Architect</span>
             </TabsTrigger>
             <TabsTrigger value="analyze" className="gap-3 px-6 md:px-10 py-4 md:py-6 rounded-full md:rounded-[3rem] data-[state=active]:bg-white/10 group shrink-0">
               <Brain className="w-4 h-4 md:w-6 md:h-6" />
-              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">6. Report</span>
+              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">6. Sound Report</span>
             </TabsTrigger>
           </TabsList>
         </div>

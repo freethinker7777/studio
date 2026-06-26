@@ -95,7 +95,7 @@ export function StemSeparator() {
   };
 
   const sendToArchitect = (type: string, data: string) => {
-    // Also add as a stem if not already there
+    // Dispatch to programming hub
     setActiveWindow('sequence');
     toast({ title: "Dispatching Stem", description: `Loading isolated ${type} into Beat Architect for pattern extraction...` });
   };
