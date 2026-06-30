@@ -12,3 +12,4 @@ import '@/ai/flows/generate-audio-flow.ts';
 import '@/ai/flows/audio-reasoning.ts';
 import '@/ai/flows/midi-transformer.ts';
 import '@/ai/flows/isolate-stems.ts';
+import '@/ai/flows/openai-test.ts';
