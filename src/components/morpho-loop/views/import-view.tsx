@@ -127,7 +127,7 @@ export function ImportView() {
   };
 
   return (
-    <div className="max-w-6xl mx-auto p-4 md:p-10 space-y-12 animate-in fade-in slide-in-from-bottom-12 duration-1000">
+    <div className="max-w-6xl mx-auto space-y-12 animate-in fade-in slide-in-from-bottom-12 duration-1000">
       <div className="flex flex-col items-center text-center space-y-6 mb-16">
         <div className="w-24 h-24 rounded-[3rem] bg-primary/10 flex items-center justify-center border border-primary/20 shadow-2xl animate-float">
           <FileAudio className="w-12 h-12 text-primary" />

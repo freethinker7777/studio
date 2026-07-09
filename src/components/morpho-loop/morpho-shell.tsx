@@ -12,6 +12,7 @@ import { LibraryView } from "./views/library-view";
 import { TopBar } from "./top-bar";
 import { FirebaseErrorListener } from "@/components/FirebaseErrorListener";
 import { PerformancePad, SequencerRow } from "./types";
+import { motion, AnimatePresence } from "framer-motion";
 
 export type WorkstationWindow = "production" | "performance" | "mixing" | "mastering" | "library";
 
@@ -66,6 +67,25 @@ export function useWorkstation() {
   const context = useContext(WorkstationContext);
   if (!context) throw new Error("useWorkstation must be used within a MorphoShell");
   return context;
+}
+
+function WindowWrapper({ children, title, id }: { children: React.ReactNode, title: string, id: string }) {
+  return (
+    <motion.div 
+      key={id}
+      initial={{ opacity: 0, scale: 0.98, y: 10 }}
+      animate={{ opacity: 1, scale: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 1.02, y: -10 }}
+      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+      className="flex-1 flex flex-col h-full overflow-hidden"
+    >
+      <div className="flex-1 overflow-auto custom-scrollbar p-4 md:p-8">
+        <div className="max-w-[1600px] mx-auto">
+          {children}
+        </div>
+      </div>
+    </motion.div>
+  );
 }
 
 export function MorphoShell() {
@@ -179,15 +199,35 @@ export function MorphoShell() {
       <SidebarProvider defaultOpen={true}>
         <div className="flex w-full h-screen overflow-hidden bg-background">
           <MorphoSidebar activeWindow={activeWindow} setActiveWindow={setActiveWindow} />
-          <SidebarInset className="flex flex-col flex-1 overflow-hidden">
+          <SidebarInset className="flex flex-col flex-1 overflow-hidden bg-black/20 backdrop-blur-3xl">
             <TopBar />
-            <div className="flex-1 overflow-auto">
-              {activeWindow === "production" && <ProductionLab />}
-              {activeWindow === "performance" && <PerformanceView />}
-              {activeWindow === "mixing" && <MixerView />}
-              {activeWindow === "mastering" && <MasteringView />}
-              {activeWindow === "library" && <LibraryView />}
-            </div>
+            <AnimatePresence mode="wait">
+              {activeWindow === "production" && (
+                <WindowWrapper id="production" title="Sound Lab">
+                  <ProductionLab />
+                </WindowWrapper>
+              )}
+              {activeWindow === "performance" && (
+                <WindowWrapper id="performance" title="Performance Hub">
+                  <PerformanceView />
+                </WindowWrapper>
+              )}
+              {activeWindow === "mixing" && (
+                <WindowWrapper id="mixing" title="Mixer Studio">
+                  <MixerView />
+                </WindowWrapper>
+              )}
+              {activeWindow === "mastering" && (
+                <WindowWrapper id="mastering" title="Mastering Console">
+                  <MasteringView />
+                </WindowWrapper>
+              )}
+              {activeWindow === "library" && (
+                <WindowWrapper id="library" title="Neural Inventory">
+                  <LibraryView />
+                </WindowWrapper>
+              )}
+            </AnimatePresence>
           </SidebarInset>
         </div>
         <FirebaseErrorListener />
