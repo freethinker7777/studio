@@ -48,7 +48,7 @@ export function GuideView() {
     },
     {
       title: "2. Analyze",
-      desc: "The AI 'Brain' reads your sound to find the tempo grid, the key, and chord DNA.",
+      desc: "The AI 'Brain' reads your sound to find the tempo grid, the key, and chord DNA (Chromagram).",
       icon: Fingerprint,
       color: "text-accent"
     },
@@ -59,9 +59,9 @@ export function GuideView() {
       color: "text-primary"
     },
     {
-      title: "4. Generate",
-      desc: "The AI 'Band' plays new instruments locked to your rhythm and harmonic Chromagram.",
-      icon: Sparkles,
+      title: "4. Resequence",
+      desc: "The 'Harmonic Wave Resequencer' builds a new band that changes shape to fit your song's DNA.",
+      icon: Waves,
       color: "text-accent"
     },
     {
@@ -89,7 +89,7 @@ export function GuideView() {
           How To<span className="text-primary neon-text-primary">Morpho</span>
         </h2>
         <p className="text-muted-foreground text-xl md:text-3xl font-medium max-w-4xl mx-auto leading-tight">
-          Create professional music using high-tech AI, translated for real people. No degree required.
+          Create professional music using high-tech AI, tuned to the **Harmonic Wave Resequencer**.
         </p>
       </div>
 
@@ -108,24 +108,24 @@ export function GuideView() {
         ))}
       </div>
 
-      {/* Percussion & Multi-Instrument Section */}
+      {/* Rhythmic & Harmonic Conditioning Info */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
          <div className="p-16 rounded-[4rem] bg-white/[0.03] border border-white/10 flex flex-col gap-6 group hover:border-accent/40 transition-all">
             <div className="p-4 w-fit rounded-2xl bg-accent/10 text-accent">
+               <Waves className="w-8 h-8" />
+            </div>
+            <h4 className="text-3xl font-black uppercase italic tracking-tighter">Harmonic Wave Resequencer</h4>
+            <p className="text-muted-foreground leading-relaxed text-lg font-medium">
+              We use **Chromagram Conditioning** to align AI instruments with your chords. Instead of just playing random notes, the AI "resequences" its harmonic waves to fit inside your song's DNA like a puzzle piece.
+            </p>
+         </div>
+         <div className="p-16 rounded-[4rem] bg-white/[0.03] border border-white/10 flex flex-col gap-6 group hover:border-primary/40 transition-all">
+            <div className="p-4 w-fit rounded-2xl bg-primary/10 text-primary">
                <Drum className="w-8 h-8" />
             </div>
             <h4 className="text-3xl font-black uppercase italic tracking-tighter">Percussion Power</h4>
             <p className="text-muted-foreground leading-relaxed text-lg font-medium">
               We use **Madmom RNNs** to detect drum transients. When you beatbox or tap a rhythm, our AI Band tracks the energy spikes and generates instruments that hit perfectly on your grid.
-            </p>
-         </div>
-         <div className="p-16 rounded-[4rem] bg-white/[0.03] border border-white/10 flex flex-col gap-6 group hover:border-primary/40 transition-all">
-            <div className="p-4 w-fit rounded-2xl bg-primary/10 text-primary">
-               <Waves className="w-8 h-8" />
-            </div>
-            <h4 className="text-3xl font-black uppercase italic tracking-tighter">The DNA Mirror</h4>
-            <p className="text-muted-foreground leading-relaxed text-lg font-medium">
-              Using **Chromagram Conditioning**, our AI Band mirrors your instrument loops. It respects your chords and key without cloning your raw tone, creating a perfect harmonic companion.
             </p>
          </div>
       </div>

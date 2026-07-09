@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from "react";
@@ -5,17 +6,16 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ImportView } from "./views/import-view";
 import { StructuralAnalysisTool } from "./tools/structural-analysis-tool";
 import { StemSeparator } from "./tools/stem-separator";
-import { BackingTrackGen } from "./tools/backing-track-gen";
+import { HarmonicWaveResequencer } from "./tools/harmonic-wave-resequencer";
 import { CanvasView } from "./views/canvas-view";
 import { AudioReasoningTool } from "./tools/audio-reasoning-tool";
 import { 
   FileAudio, 
   Brain, 
   Layers, 
-  Sparkles, 
+  Waves, 
   Layout, 
   Activity,
-  Zap,
   Fingerprint
 } from "lucide-react";
 
@@ -27,7 +27,7 @@ export function ProductionLab() {
         <div className="space-y-4">
           <div className="flex items-center gap-4">
              <div className="w-2.5 h-2.5 rounded-full bg-accent neon-pulse-accent" />
-             <span className="text-[10px] font-black uppercase tracking-[0.4em] text-accent/90">MIR + Generative Stack</span>
+             <span className="text-[10px] font-black uppercase tracking-[0.4em] text-accent/90">MIR + Harmonic Resequencing Stack</span>
           </div>
           <h2 className="text-4xl md:text-6xl font-headline font-black tracking-tighter uppercase italic leading-none">
             Signal<span className="text-primary neon-text-primary">Studio</span>
@@ -61,9 +61,9 @@ export function ProductionLab() {
               <Layers className="w-4 h-4" />
               <span className="text-[10px] font-black uppercase tracking-widest">3. Unweave</span>
             </TabsTrigger>
-            <TabsTrigger value="generate" className="gap-2 px-6 py-3 rounded-full data-[state=active]:bg-accent/10 data-[state=active]:text-accent transition-all">
-              <Sparkles className="w-4 h-4" />
-              <span className="text-[10px] font-black uppercase tracking-widest">4. Generate</span>
+            <TabsTrigger value="resequence" className="gap-2 px-6 py-3 rounded-full data-[state=active]:bg-accent/10 data-[state=active]:text-accent transition-all">
+              <Waves className="w-4 h-4" />
+              <span className="text-[10px] font-black uppercase tracking-widest">4. Resequence</span>
             </TabsTrigger>
             <TabsTrigger value="arrange" className="gap-2 px-6 py-3 rounded-full data-[state=active]:bg-white/10 transition-all">
               <Layout className="w-4 h-4" />
@@ -86,8 +86,8 @@ export function ProductionLab() {
           <TabsContent value="isolate" className="mt-0 h-full">
             <StemSeparator />
           </TabsContent>
-          <TabsContent value="generate" className="mt-0 h-full">
-            <BackingTrackGen />
+          <TabsContent value="resequence" className="mt-0 h-full">
+            <HarmonicWaveResequencer />
           </TabsContent>
           <TabsContent value="arrange" className="mt-0 h-full">
             <CanvasView />
