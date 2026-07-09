@@ -19,7 +19,8 @@ import {
   Sparkles,
   LayoutGrid,
   Activity,
-  Wand2
+  Wand2,
+  HelpCircle
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { WorkstationWindow, useWorkstation } from "./morpho-shell";
@@ -83,19 +84,34 @@ export function MorphoSidebar({ activeWindow, setActiveWindow }: MorphoSidebarPr
         </SidebarGroup>
 
         <SidebarGroup className="mt-4">
-          <SidebarMenu>
+          <SidebarMenu className="gap-2">
             <SidebarMenuItem>
               <SidebarMenuButton 
                 onClick={() => setActiveWindow("library")}
                 isActive={activeWindow === "library"}
                 tooltip="Your Sounds"
                 className={cn(
-                  "h-12 rounded-xl transition-all border border-transparent",
+                  "h-12 rounded-xl transition-all border border-transparent px-4",
                   activeWindow === "library" && "bg-accent/10 text-accent border-accent/20 shadow-glow-accent"
                 )}
               >
                 <Library className="w-5 h-5" />
                 <span className="font-black text-sm uppercase group-data-[collapsible=icon]:hidden">My Collection</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            
+            <SidebarMenuItem>
+              <SidebarMenuButton 
+                onClick={() => setActiveWindow("guide")}
+                isActive={activeWindow === "guide"}
+                tooltip="How it Works"
+                className={cn(
+                  "h-12 rounded-xl transition-all border border-transparent px-4",
+                  activeWindow === "guide" && "bg-white/10 text-foreground border-white/20"
+                )}
+              >
+                <HelpCircle className="w-5 h-5" />
+                <span className="font-black text-sm uppercase group-data-[collapsible=icon]:hidden">Quick Guide</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>

@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, createContext, useContext, useEffect, useCallback } from "react";
@@ -8,12 +9,13 @@ import { PerformanceView } from "./views/performance-view";
 import { MixerView } from "./views/mixer-view";
 import { MasteringView } from "./views/mastering-view";
 import { LibraryView } from "./views/library-view";
+import { GuideView } from "./views/guide-view";
 import { TopBar } from "./top-bar";
 import { FirebaseErrorListener } from "@/components/FirebaseErrorListener";
 import { PerformancePad, SequencerRow } from "./types";
 import { motion, AnimatePresence } from "framer-motion";
 
-export type WorkstationWindow = "production" | "performance" | "mixing" | "mastering" | "library";
+export type WorkstationWindow = "production" | "performance" | "mixing" | "mastering" | "library" | "guide";
 
 export interface SessionStem {
   id: string;
@@ -239,6 +241,11 @@ export function MorphoShell() {
               {activeWindow === "library" && (
                 <WindowWrapper id="library" title="Universal Cloud Inventory">
                   <LibraryView />
+                </WindowWrapper>
+              )}
+              {activeWindow === "guide" && (
+                <WindowWrapper id="guide" title="User Guide & Promotion">
+                  <GuideView />
                 </WindowWrapper>
               )}
             </AnimatePresence>
