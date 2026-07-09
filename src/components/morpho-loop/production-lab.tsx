@@ -22,6 +22,7 @@ import {
 export function ProductionLab() {
   return (
     <div className="flex flex-col gap-6 md:gap-10 h-full max-w-full">
+      {/* Layman Header */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 py-6 border-b border-white/5">
         <div className="space-y-4">
           <div className="flex items-center gap-4">
@@ -45,6 +46,7 @@ export function ProductionLab() {
       </div>
 
       <Tabs defaultValue="source" className="w-full flex-1 flex flex-col">
+        {/* Step-by-Step Navigator */}
         <div className="flex overflow-x-auto no-scrollbar pb-6 -mx-2 px-2">
           <TabsList className="bg-white/5 border border-white/10 p-1.5 rounded-full shadow-2xl flex h-auto backdrop-blur-xl shrink-0">
             <TabsTrigger value="source" className="gap-2 px-6 py-3 rounded-full data-[state=active]:bg-white/10 data-[state=active]:text-primary transition-all">
