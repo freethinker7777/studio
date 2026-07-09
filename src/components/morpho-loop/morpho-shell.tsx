@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, createContext, useContext, useEffect, useCallback } from "react";
@@ -24,10 +23,11 @@ export interface SessionStem {
   color: "primary" | "accent" | "foreground" | "muted-foreground";
 }
 
-interface RecordedNote {
-  padId: number;
-  time: number;
-  velocity: number;
+interface AnalysisMetadata {
+  bpm: number;
+  key: string;
+  chords: string[];
+  midiData?: string;
 }
 
 interface WorkstationContextType {
@@ -47,8 +47,8 @@ interface WorkstationContextType {
   setProjectSource: (source: string | null) => void;
   sessionStems: SessionStem[];
   setSessionStems: (stems: SessionStem[]) => void;
-  recordedPerformance: RecordedNote[];
-  setRecordedPerformance: React.Dispatch<React.SetStateAction<RecordedNote[]>>;
+  analysis: AnalysisMetadata | null;
+  setAnalysis: (data: AnalysisMetadata | null) => void;
   effortlessMode: boolean;
   setEffortlessMode: (val: boolean) => void;
   
@@ -81,7 +81,21 @@ function WindowWrapper({ children, title, id }: { children: React.ReactNode, tit
     >
       <div className="flex-1 overflow-auto custom-scrollbar p-4 md:p-8">
         <div className="max-w-[1600px] mx-auto">
-          {children}
+          <div className="glass-panel rounded-[3rem] border-white/10 bg-black/40 shadow-2xl flex-1 flex flex-col overflow-hidden min-h-[800px]">
+            <div className="p-8 border-b border-white/5 flex items-center justify-between bg-white/[0.02]">
+              <div className="flex items-center gap-4">
+                <div className="w-3 h-3 rounded-full bg-primary animate-pulse" />
+                <h3 className="text-xl font-headline font-black uppercase tracking-widest italic">{title}</h3>
+              </div>
+              <div className="flex gap-2">
+                <div className="w-3 h-3 rounded-full bg-white/5" />
+                <div className="w-3 h-3 rounded-full bg-white/5" />
+              </div>
+            </div>
+            <div className="flex-1 p-6 md:p-10">
+              {children}
+            </div>
+          </div>
         </div>
       </div>
     </motion.div>
@@ -97,7 +111,7 @@ export function MorphoShell() {
   const [selectedSample, setSelectedSample] = useState<any | null>(null);
   const [projectSource, setProjectSource] = useState<string | null>(null);
   const [sessionStems, setSessionStems] = useState<SessionStem[]>([]);
-  const [recordedPerformance, setRecordedPerformance] = useState<RecordedNote[]>([]);
+  const [analysis, setAnalysis] = useState<AnalysisMetadata | null>(null);
   const [effortlessMode, setEffortlessMode] = useState(true);
 
   // Performance Engine State
@@ -182,8 +196,8 @@ export function MorphoShell() {
     setProjectSource,
     sessionStems,
     setSessionStems,
-    recordedPerformance,
-    setRecordedPerformance,
+    analysis,
+    setAnalysis,
     effortlessMode,
     setEffortlessMode,
     performancePads,
@@ -203,7 +217,7 @@ export function MorphoShell() {
             <TopBar />
             <AnimatePresence mode="wait">
               {activeWindow === "production" && (
-                <WindowWrapper id="production" title="Sound Lab">
+                <WindowWrapper id="production" title="Neural Signal Lab">
                   <ProductionLab />
                 </WindowWrapper>
               )}
@@ -213,7 +227,7 @@ export function MorphoShell() {
                 </WindowWrapper>
               )}
               {activeWindow === "mixing" && (
-                <WindowWrapper id="mixing" title="Mixer Studio">
+                <WindowWrapper id="mixing" title="32-Bit Studio Mixer">
                   <MixerView />
                 </WindowWrapper>
               )}
@@ -223,7 +237,7 @@ export function MorphoShell() {
                 </WindowWrapper>
               )}
               {activeWindow === "library" && (
-                <WindowWrapper id="library" title="Neural Inventory">
+                <WindowWrapper id="library" title="Universal Cloud Inventory">
                   <LibraryView />
                 </WindowWrapper>
               )}

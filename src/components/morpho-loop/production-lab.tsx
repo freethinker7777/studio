@@ -1,106 +1,97 @@
-
 "use client";
 
 import React from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ImportView } from "./views/import-view";
+import { StructuralAnalysisTool } from "./tools/structural-analysis-tool";
 import { StemSeparator } from "./tools/stem-separator";
-import { AdaptiveRegenerator } from "./tools/adaptive-regenerator";
-import { AudioReasoningTool } from "./tools/audio-reasoning-tool";
-import { SequencerView } from "./views/sequencer-view";
+import { BackingTrackGen } from "./tools/backing-track-gen";
 import { CanvasView } from "./views/canvas-view";
+import { AudioReasoningTool } from "./tools/audio-reasoning-tool";
 import { 
   FileAudio, 
-  Layers, 
-  Wand2, 
   Brain, 
-  LayoutGrid,
+  Layers, 
+  Sparkles, 
+  Layout, 
   Activity,
-  Layout
+  Zap,
+  Fingerprint
 } from "lucide-react";
 
 export function ProductionLab() {
   return (
-    <div className="flex flex-col gap-6 md:gap-10 h-full max-w-7xl mx-auto px-4 md:px-8">
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 py-8 md:py-12 border-b border-white/10">
-        <div className="space-y-4 text-center lg:text-left">
-          <div className="flex items-center justify-center lg:justify-start gap-4">
+    <div className="flex flex-col gap-6 md:gap-10 h-full max-w-full">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 py-6 border-b border-white/5">
+        <div className="space-y-4">
+          <div className="flex items-center gap-4">
              <div className="w-2.5 h-2.5 rounded-full bg-accent neon-pulse-accent" />
-             <span className="text-[10px] md:text-[12px] font-black uppercase tracking-[0.4em] text-accent/90">Neural Signal Laboratory</span>
+             <span className="text-[10px] font-black uppercase tracking-[0.4em] text-accent/90">MIR + Generative Stack</span>
           </div>
-          <h2 className="text-5xl md:text-8xl font-headline font-black tracking-tighter uppercase italic leading-none">
-            Spectrum<span className="text-primary neon-text-primary">Lab</span>
+          <h2 className="text-4xl md:text-6xl font-headline font-black tracking-tighter uppercase italic leading-none">
+            Signal<span className="text-primary neon-text-primary">Studio</span>
           </h2>
-          <p className="text-muted-foreground text-lg md:text-2xl font-medium tracking-tight max-w-3xl mx-auto lg:mx-0">
-            Professional high-fidelity workstation. Capturing audio DNA, isolating stems, and architecting beats with world-class intelligence.
-          </p>
         </div>
         
         <div className="hidden lg:flex gap-6">
-           <div className="glass-panel px-12 py-8 rounded-[3.5rem] flex items-center gap-8 border-white/20">
-              <Activity className="w-10 h-10 text-accent animate-pulse" />
+           <div className="bg-white/5 px-8 py-4 rounded-[2rem] flex items-center gap-6 border border-white/10">
+              <Activity className="w-6 h-6 text-accent animate-pulse" />
               <div className="flex flex-col">
-                 <span className="text-[11px] font-black text-muted-foreground uppercase tracking-[0.3em] mb-1">Signal Status</span>
-                 <span className="text-2xl font-black font-mono neon-text-accent tracking-tighter">HD Neural Link</span>
+                 <span className="text-[9px] font-black text-muted-foreground uppercase tracking-[0.3em]">Signal Status</span>
+                 <span className="text-lg font-black font-mono neon-text-accent tracking-tighter uppercase">HD Neural Active</span>
               </div>
            </div>
         </div>
       </div>
 
-      <Tabs defaultValue="source" className="w-full h-full flex flex-col">
-        <div className="flex justify-start md:justify-center mb-8 md:mb-16 overflow-x-auto no-scrollbar pb-4 -mx-4 px-4 md:mx-0 md:px-0">
-          <TabsList className="bg-white/5 border border-white/15 p-2 rounded-full md:rounded-[3.5rem] shadow-2xl flex h-auto backdrop-blur-xl shrink-0">
-            <TabsTrigger value="source" className="gap-3 px-6 md:px-10 py-4 md:py-6 rounded-full md:rounded-[3rem] data-[state=active]:bg-white/10 data-[state=active]:text-primary group shrink-0">
-              <FileAudio className="w-4 h-4 md:w-6 md:h-6" />
-              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">1. Add Sound</span>
+      <Tabs defaultValue="source" className="w-full flex-1 flex flex-col">
+        <div className="flex overflow-x-auto no-scrollbar pb-6 -mx-2 px-2">
+          <TabsList className="bg-white/5 border border-white/10 p-1.5 rounded-full shadow-2xl flex h-auto backdrop-blur-xl shrink-0">
+            <TabsTrigger value="source" className="gap-2 px-6 py-3 rounded-full data-[state=active]:bg-white/10 data-[state=active]:text-primary transition-all">
+              <FileAudio className="w-4 h-4" />
+              <span className="text-[10px] font-black uppercase tracking-widest">1. Capture</span>
             </TabsTrigger>
-            <TabsTrigger value="isolate" className="gap-3 px-6 md:px-10 py-4 md:py-6 rounded-full md:rounded-[3rem] data-[state=active]:bg-primary/20 data-[state=active]:text-primary group shrink-0">
-              <Layers className="w-4 h-4 md:w-6 md:h-6" />
-              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">2. Split</span>
+            <TabsTrigger value="mir" className="gap-2 px-6 py-3 rounded-full data-[state=active]:bg-accent/20 data-[state=active]:text-accent transition-all">
+              <Fingerprint className="w-4 h-4" />
+              <span className="text-[10px] font-black uppercase tracking-widest">2. Analyze</span>
             </TabsTrigger>
-            <TabsTrigger value="arrange" className="gap-3 px-6 md:px-10 py-4 md:py-6 rounded-full md:rounded-[3rem] data-[state=active]:bg-accent/20 data-[state=active]:text-accent group shrink-0">
-              <Layout className="w-4 h-4 md:w-6 md:h-6" />
-              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">3. Arrange</span>
+            <TabsTrigger value="isolate" className="gap-2 px-6 py-3 rounded-full data-[state=active]:bg-primary/20 data-[state=active]:text-primary transition-all">
+              <Layers className="w-4 h-4" />
+              <span className="text-[10px] font-black uppercase tracking-widest">3. Unweave</span>
             </TabsTrigger>
-            <TabsTrigger value="remix" className="gap-3 px-6 md:px-10 py-4 md:py-6 rounded-full md:rounded-[3rem] data-[state=active]:bg-primary/10 group shrink-0">
-              <Wand2 className="w-4 h-4 md:w-6 md:h-6" />
-              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">4. Remix</span>
+            <TabsTrigger value="generate" className="gap-2 px-6 py-3 rounded-full data-[state=active]:bg-accent/10 data-[state=active]:text-accent transition-all">
+              <Sparkles className="w-4 h-4" />
+              <span className="text-[10px] font-black uppercase tracking-widest">4. Generate</span>
             </TabsTrigger>
-            <TabsTrigger value="sequence" className="gap-3 px-6 md:px-10 py-4 md:py-6 rounded-full md:rounded-[3rem] data-[state=active]:bg-white/10 group shrink-0">
-              <LayoutGrid className="w-4 h-4 md:w-6 md:h-6" />
-              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">5. Beat Architect</span>
+            <TabsTrigger value="arrange" className="gap-2 px-6 py-3 rounded-full data-[state=active]:bg-white/10 transition-all">
+              <Layout className="w-4 h-4" />
+              <span className="text-[10px] font-black uppercase tracking-widest">5. Arrange</span>
             </TabsTrigger>
-            <TabsTrigger value="analyze" className="gap-3 px-6 md:px-10 py-4 md:py-6 rounded-full md:rounded-[3rem] data-[state=active]:bg-white/10 group shrink-0">
-              <Brain className="w-4 h-4 md:w-6 md:h-6" />
-              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em]">6. Sound Report</span>
+            <TabsTrigger value="report" className="gap-2 px-6 py-3 rounded-full data-[state=active]:bg-white/10 transition-all">
+              <Brain className="w-4 h-4" />
+              <span className="text-[10px] font-black uppercase tracking-widest">6. Cognition</span>
             </TabsTrigger>
           </TabsList>
         </div>
         
-        <div className="flex-1 animate-in fade-in slide-in-from-bottom-12 duration-1000 pb-32">
-          <TabsContent value="source" className="mt-0 h-full focus-visible:ring-0">
+        <div className="flex-1 animate-in fade-in slide-in-from-bottom-6 duration-700 pb-20">
+          <TabsContent value="source" className="mt-0 h-full">
             <ImportView />
           </TabsContent>
-          <TabsContent value="isolate" className="mt-0 h-full focus-visible:ring-0">
-            <div className="max-w-6xl mx-auto">
-              <StemSeparator />
-            </div>
+          <TabsContent value="mir" className="mt-0 h-full">
+            <StructuralAnalysisTool />
           </TabsContent>
-          <TabsContent value="arrange" className="mt-0 h-full focus-visible:ring-0">
+          <TabsContent value="isolate" className="mt-0 h-full">
+            <StemSeparator />
+          </TabsContent>
+          <TabsContent value="generate" className="mt-0 h-full">
+            <BackingTrackGen />
+          </TabsContent>
+          <TabsContent value="arrange" className="mt-0 h-full">
             <CanvasView />
           </TabsContent>
-          <TabsContent value="remix" className="mt-0 h-full focus-visible:ring-0">
-            <div className="max-w-6xl mx-auto">
-              <AdaptiveRegenerator />
-            </div>
-          </TabsContent>
-          <TabsContent value="sequence" className="mt-0 h-full focus-visible:ring-0">
-            <SequencerView />
-          </TabsContent>
-          <TabsContent value="analyze" className="mt-0 h-full focus-visible:ring-0">
-            <div className="max-w-5xl mx-auto">
-              <AudioReasoningTool />
-            </div>
+          <TabsContent value="report" className="mt-0 h-full">
+            <AudioReasoningTool />
           </TabsContent>
         </div>
       </Tabs>
