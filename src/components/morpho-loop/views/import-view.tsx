@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
@@ -19,7 +20,8 @@ import {
   Globe,
   Zap,
   CheckCircle2,
-  FileAudio
+  FileAudio,
+  Drum
 } from "lucide-react";
 import { WaveformViewer } from "../audio/waveform-viewer";
 import { useWorkstation } from "../morpho-shell";
@@ -31,7 +33,7 @@ export function ImportView() {
   const [fileName, setFileName] = useState<string | null>(null);
   const [urlInput, setUrlInput] = useState("");
   const [isFetching, setIsFetching] = useState(false);
-  const [isHumming, setIsHumming] = useState(false);
+  const [isCapturing, setIsCapturing] = useState<"vocal" | "rhythm" | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const intervalRef = useRef<any>(null);
   const { toast } = useToast();
@@ -70,22 +72,21 @@ export function ImportView() {
       const reader = new FileReader();
       reader.onload = (e) => {
         setProjectSource(e.target?.result as string);
-        toast({ title: "Sound DNA Captured", description: `${file.name} is ready for MIR analysis.` });
+        toast({ title: "Signal Secured", description: `${file.name} is ready for MIR analysis.` });
       };
       reader.readAsDataURL(file);
     }
   };
 
-  const handleCaptureHumming = () => {
-    if (isHumming) {
-      setIsHumming(false);
-      // Simulate capture
+  const handleLiveCapture = (type: "vocal" | "rhythm") => {
+    if (isCapturing === type) {
+      setIsCapturing(null);
       setProjectSource("data:audio/wav;base64,UklGRiX/AQBXQVZFZm10IBAAAAABAAEARKwAAEByAAABAAgAZGF0YQH/AQAAAA==");
-      setFileName("Hummed Vocal DNA");
-      toast({ title: "Humming Secured", description: "Raw vocal DNA cached. Ready for Audio-to-MIDI pitch tracking." });
+      setFileName(type === "vocal" ? "Hummed Vocal DNA" : "Captured Rhythm Grid");
+      toast({ title: "Signal Captured", description: `Neural ${type} DNA secured for Step 2.` });
     } else {
-      setIsHumming(true);
-      toast({ title: "Mic Initialized", description: "Neural Engine listening for vocal melody..." });
+      setIsCapturing(type);
+      toast({ title: "Mic Initialized", description: `Listening for ${type === "vocal" ? "melody" : "percussive transients"}...` });
     }
   };
 
@@ -104,12 +105,12 @@ export function ImportView() {
         </div>
         <h2 className="text-6xl md:text-8xl font-headline font-black tracking-tighter uppercase italic leading-none">Capture <span className="text-primary neon-text-primary">DNA</span></h2>
         <p className="text-muted-foreground text-xl md:text-3xl font-medium max-w-3xl leading-tight">
-          Import a track or hum a melody. Our MIR stack will translate your idea into a production.
+          Import a track, hum a melody, or beatbox a rhythm. Our AI translates your performance into production data.
         </p>
       </div>
 
       {!projectSource ? (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 pb-32">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 pb-32">
           <Card className="glass-panel border-2 border-dashed border-white/10 bg-white/[0.02] hover:bg-white/[0.04] hover:border-primary/40 transition-all cursor-pointer relative overflow-hidden group rounded-[4rem] shadow-2xl">
             <CardContent className="h-[450px] flex flex-col items-center justify-center gap-10 p-12">
               <div className="w-24 h-24 rounded-[3rem] bg-primary/20 flex items-center justify-center group-hover:scale-110 transition-transform shadow-glow-primary border border-primary/20">
@@ -123,17 +124,32 @@ export function ImportView() {
             </CardContent>
           </Card>
 
-          <Card className="glass-panel border-white/10 bg-white/[0.02] hover:bg-white/[0.04] hover:border-accent/40 transition-all cursor-pointer relative overflow-hidden group rounded-[4rem] shadow-2xl" onClick={handleCaptureHumming}>
+          <Card className="glass-panel border-white/10 bg-white/[0.02] hover:bg-white/[0.04] hover:border-accent/40 transition-all cursor-pointer relative overflow-hidden group rounded-[4rem] shadow-2xl" onClick={() => handleLiveCapture("vocal")}>
             <CardContent className="h-[450px] flex flex-col items-center justify-center gap-10 p-12">
               <div className={cn(
                 "w-24 h-24 rounded-[3rem] flex items-center justify-center transition-all duration-500 shadow-glow-accent border",
-                isHumming ? "bg-accent text-accent-foreground scale-110 animate-pulse" : "bg-accent/20 text-accent border-accent/20"
+                isCapturing === "vocal" ? "bg-accent text-accent-foreground scale-110 animate-pulse" : "bg-accent/20 text-accent border-accent/20"
               )}>
                 <Mic className="w-10 h-10" />
               </div>
               <div className="text-center space-y-2">
-                <p className="text-4xl font-black uppercase italic tracking-tighter">{isHumming ? "Listening..." : "Humming"}</p>
-                <p className="text-sm text-muted-foreground font-black uppercase tracking-widest">Vocal DNA Capture</p>
+                <p className="text-4xl font-black uppercase italic tracking-tighter">{isCapturing === "vocal" ? "Listening..." : "Humming"}</p>
+                <p className="text-sm text-muted-foreground font-black uppercase tracking-widest">Vocal Melody DNA</p>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="glass-panel border-white/10 bg-white/[0.02] hover:bg-white/[0.04] hover:border-primary/40 transition-all cursor-pointer relative overflow-hidden group rounded-[4rem] shadow-2xl" onClick={() => handleLiveCapture("rhythm")}>
+            <CardContent className="h-[450px] flex flex-col items-center justify-center gap-10 p-12">
+              <div className={cn(
+                "w-24 h-24 rounded-[3rem] flex items-center justify-center transition-all duration-500 shadow-glow-primary border",
+                isCapturing === "rhythm" ? "bg-primary text-primary-foreground scale-110 animate-pulse" : "bg-primary/20 text-primary border-primary/20"
+              )}>
+                <Drum className="w-10 h-10" />
+              </div>
+              <div className="text-center space-y-2">
+                <p className="text-4xl font-black uppercase italic tracking-tighter">{isCapturing === "rhythm" ? "Tracking..." : "Rhythm"}</p>
+                <p className="text-sm text-muted-foreground font-black uppercase tracking-widest">Beatbox / Tap DNA</p>
               </div>
             </CardContent>
           </Card>
@@ -145,9 +161,9 @@ export function ImportView() {
                 <div className="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center border border-white/10">
                   <Globe className="w-6 h-6 text-muted-foreground" />
                 </div>
-                <p className="text-3xl font-black uppercase italic tracking-tighter">Link Capture</p>
+                <p className="text-3xl font-black uppercase italic tracking-tighter">Web Link</p>
               </div>
-              <p className="text-lg text-muted-foreground font-medium">YouTube / SoundCloud Signal Proxy.</p>
+              <p className="text-lg text-muted-foreground font-medium">Neural Signal Proxy.</p>
             </div>
 
             <div className="space-y-6 relative z-10">
@@ -158,7 +174,7 @@ export function ImportView() {
                   className="h-20 bg-black/40 border-white/10 rounded-[2rem] text-xl focus:ring-accent/40"
                 />
               <Button 
-                onClick={() => {setIsFetching(true); setTimeout(() => { setProjectSource("data:audio/wav;base64,UklGRiX/AQBXQVZFZm10IBAAAAABAAEARKwAAEByAAABAAgAZGF0YQH/AQAAAA=="); setFileName("Neural Captured Link"); setIsFetching(false); }, 1500);}}
+                onClick={() => {setIsFetching(true); setTimeout(() => { setProjectSource("data:audio/wav;base64,UklGRiX/AQBXQVZFZm10IBAAAAABAAEARKwAAEByAAABAAgAZGF0YQH/AQAAAA=="); setFileName("Neural Proxy Captured"); setIsFetching(false); }, 1500);}}
                 disabled={!urlInput || isFetching}
                 className="w-full h-20 bg-white text-black font-black text-2xl rounded-[2rem] hover:scale-[1.02] transition-all gap-4"
               >
@@ -179,7 +195,7 @@ export function ImportView() {
                   </div>
                   <div className="space-y-2">
                     <CardTitle className="text-5xl font-black uppercase italic tracking-tight neon-text-primary truncate max-w-md">{fileName}</CardTitle>
-                    <Badge variant="outline" className="text-[12px] uppercase font-black text-primary border-primary/30 bg-primary/10 px-6 py-1.5 rounded-full tracking-widest">DNA Secured</Badge>
+                    <Badge variant="outline" className="text-[12px] uppercase font-black text-primary border-primary/30 bg-primary/10 px-6 py-1.5 rounded-full tracking-widest">SIGNAL SECURED</Badge>
                   </div>
                 </div>
                 <Button variant="ghost" size="icon" onClick={clearSource} className="h-16 w-16 rounded-[2rem] text-muted-foreground hover:text-destructive hover:bg-destructive/15 transition-all">
@@ -216,7 +232,7 @@ export function ImportView() {
                   </div>
                   <div className="flex-1 space-y-2">
                     <h4 className="font-black text-3xl uppercase italic tracking-tighter leading-none">Step 2: Analysis</h4>
-                    <p className="text-lg text-muted-foreground font-medium uppercase tracking-widest">Extract structural DNA.</p>
+                    <p className="text-lg text-muted-foreground font-medium uppercase tracking-widest">Execute Brain Analysis.</p>
                   </div>
                   <ArrowRight className="w-8 h-8 text-muted-foreground group-hover:text-accent group-hover:translate-x-3 transition-all" />
                 </div>

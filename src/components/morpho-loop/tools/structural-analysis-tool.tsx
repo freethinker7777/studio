@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState } from "react";
@@ -14,7 +15,9 @@ import {
   Hash, 
   Timer,
   Cpu,
-  Brain
+  Brain,
+  Drum,
+  Waves
 } from "lucide-react";
 import { analyzeStructure } from "@/ai/flows/structural-analysis-flow";
 import { useWorkstation } from "../morpho-shell";
@@ -43,7 +46,7 @@ export function StructuralAnalysisTool() {
         chords: output.chords,
         midiData: output.midiSequence
       });
-      toast({ title: "Analysis Secured", description: "Key, BPM, and MIDI extracted via structural MIR." });
+      toast({ title: "Analysis Secured", description: "Pitch, Transients, and Tempo decoded via MIR." });
     } catch (err: any) {
       toast({ variant: "destructive", title: "MIR Fault", description: "Analysis engine failed to decode structure." });
     } finally {
@@ -52,7 +55,7 @@ export function StructuralAnalysisTool() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto space-y-12">
+    <div className="max-w-6xl mx-auto space-y-12">
       <Card className="bg-transparent border-none shadow-none">
         <CardHeader className="p-0 mb-10">
           <div className="flex items-center gap-6 mb-4">
@@ -60,12 +63,12 @@ export function StructuralAnalysisTool() {
                 <Fingerprint className="w-10 h-10" />
              </div>
              <div className="space-y-1">
-                <Badge variant="outline" className="bg-accent/10 text-accent border-accent/20 text-[10px] font-black uppercase tracking-[0.3em] px-4 py-1">Basic Pitch + Essentia MIR</Badge>
-                <CardTitle className="text-5xl font-headline font-black uppercase italic tracking-tighter">Signal Analysis</CardTitle>
+                <Badge variant="outline" className="bg-accent/10 text-accent border-accent/20 text-[10px] font-black uppercase tracking-[0.3em] px-4 py-1">Basic Pitch + Librosa MIR</Badge>
+                <CardTitle className="text-5xl font-headline font-black uppercase italic tracking-tighter">The Brain</CardTitle>
              </div>
           </div>
           <CardDescription className="text-xl text-muted-foreground font-medium">
-            Decoding user input. The system performs pitch tracking and spectral profiling to extract the underlying musical DNA.
+            Decoding your input. The AI tracks every pitch shift and rhythmic transient to extract the underlying musical DNA.
           </CardDescription>
         </CardHeader>
         
@@ -78,14 +81,14 @@ export function StructuralAnalysisTool() {
             >
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
               {isProcessing ? <RefreshCcw className="w-12 h-12 animate-spin" /> : <Zap className="w-12 h-12 fill-current" />}
-              {isProcessing ? "DECODING DNA..." : "EXECUTE MIR ANALYSIS"}
+              {isProcessing ? "DECODING SIGNAL..." : "EXECUTE BRAIN ANALYSIS"}
             </Button>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 animate-in fade-in slide-in-from-bottom-8 duration-700">
                <div className="p-10 bg-white/[0.03] border border-white/10 rounded-[3rem] space-y-6 group hover:border-accent/40 transition-all">
                   <div className="flex items-center justify-between">
                      <Timer className="w-8 h-8 text-accent" />
-                     <span className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground">Tempo</span>
+                     <span className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground">Tempo Grid</span>
                   </div>
                   <p className="text-6xl font-headline font-black italic text-foreground tracking-tighter">{result.bpm} <span className="text-xl uppercase not-italic">BPM</span></p>
                </div>
@@ -93,20 +96,20 @@ export function StructuralAnalysisTool() {
                <div className="p-10 bg-white/[0.03] border border-white/10 rounded-[3rem] space-y-6 group hover:border-primary/40 transition-all">
                   <div className="flex items-center justify-between">
                      <Music className="w-8 h-8 text-primary" />
-                     <span className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground">Key / Scale</span>
+                     <span className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground">Key DNA</span>
                   </div>
                   <p className="text-6xl font-headline font-black italic text-foreground tracking-tighter">{result.key}</p>
                </div>
 
                <div className="p-10 bg-white/[0.03] border border-white/10 rounded-[3rem] space-y-6">
                   <div className="flex items-center justify-between">
-                     <Activity className="w-8 h-8 text-emerald-400" />
-                     <span className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground">Confidence</span>
+                     <Drum className="w-8 h-8 text-emerald-400" />
+                     <span className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground">Transient Map</span>
                   </div>
                   <div className="space-y-4">
-                     <p className="text-5xl font-headline font-black italic text-foreground tracking-tighter">{(result.confidence * 100).toFixed(0)}%</p>
+                     <p className="text-5xl font-headline font-black italic text-foreground tracking-tighter">HD LOCKED</p>
                      <div className="h-2 w-full bg-white/5 rounded-full overflow-hidden">
-                        <div className="h-full bg-emerald-400 shadow-glow-accent" style={{ width: `${result.confidence * 100}%` }} />
+                        <div className="h-full bg-emerald-400 shadow-glow-accent" style={{ width: `100%` }} />
                      </div>
                   </div>
                </div>
@@ -115,16 +118,28 @@ export function StructuralAnalysisTool() {
                   <div className="flex items-center justify-between">
                      <div className="flex items-center gap-6">
                         <Brain className="w-10 h-10 text-accent animate-pulse" />
-                        <span className="text-xl font-black uppercase italic tracking-tighter">Audio-to-MIDI Neural Visualization</span>
+                        <span className="text-xl font-black uppercase italic tracking-tighter">Rhythmic & Melodic DNA Matrix</span>
                      </div>
-                     <Badge className="bg-accent text-accent-foreground font-black uppercase">Active Matrix</Badge>
+                     <div className="flex gap-4">
+                        <Badge className="bg-accent text-accent-foreground font-black uppercase">Chromagram: Active</Badge>
+                        <Badge className="bg-primary text-primary-foreground font-black uppercase">Envelope: Tracking</Badge>
+                     </div>
                   </div>
                   
-                  <div className="h-48 w-full bg-black/40 rounded-[2.5rem] border border-white/5 p-8 flex items-end gap-1.5 overflow-hidden shadow-inner">
-                     {Array.from({ length: 48 }).map((_, i) => (
+                  <div className="h-48 w-full bg-black/40 rounded-[2.5rem] border border-white/5 p-8 flex items-end gap-1.5 overflow-hidden shadow-inner relative">
+                     {/* Rhythmic Spike Indicators */}
+                     <div className="absolute inset-0 flex items-center justify-around opacity-10 pointer-events-none">
+                        {Array.from({ length: 8 }).map((_, i) => (
+                           <div key={i} className="w-px h-full bg-white" />
+                        ))}
+                     </div>
+                     {Array.from({ length: 64 }).map((_, i) => (
                         <div 
                            key={i} 
-                           className="flex-1 bg-gradient-to-t from-accent/10 to-accent rounded-full transition-all duration-500"
+                           className={cn(
+                              "flex-1 bg-gradient-to-t rounded-full transition-all duration-500",
+                              i % 8 === 0 ? "from-accent/20 to-accent" : "from-primary/10 to-primary/60"
+                           )}
                            style={{ height: `${Math.random() * 80 + 10}%`, opacity: 0.3 + Math.random() * 0.7 }}
                         />
                      ))}

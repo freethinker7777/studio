@@ -21,7 +21,9 @@ import {
   Globe,
   Star,
   Mic,
-  Fingerprint
+  Fingerprint,
+  Drum,
+  Waves
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -40,37 +42,37 @@ export function GuideView() {
   const steps = [
     {
       title: "1. Capture",
-      desc: "Upload a song or record yourself humming a melody. Our AI listens to your idea.",
+      desc: "Upload a song, hum a tune, or beatbox a rhythm. Our AI listens to your creative signal.",
       icon: Mic,
       color: "text-primary"
     },
     {
       title: "2. Analyze",
-      desc: "The AI 'Brain' reads your music to find the perfect speed, key, and digital notes.",
+      desc: "The AI 'Brain' reads your sound to find the tempo grid, the key, and chord DNA.",
       icon: Fingerprint,
       color: "text-accent"
     },
     {
       title: "3. Unweave",
-      desc: "Watch the AI take your song apart. It separates Vocals, Drums, and Bass into pieces.",
+      desc: "The 'Magic Splitter' unweaves your song into four pieces: Vocals, Drums, Bass, and Music.",
       icon: Layers,
       color: "text-primary"
     },
     {
       title: "4. Generate",
-      desc: "Our AI 'Band' plays new instruments along with you, perfectly locked to your tune.",
+      desc: "The AI 'Band' plays new instruments locked to your rhythm and harmonic Chromagram.",
       icon: Sparkles,
       color: "text-accent"
     },
     {
       title: "5. Arrange",
-      desc: "Drag and drop your AI instruments onto a timeline to build your final masterpiece.",
+      desc: "Drag and drop your DNA components onto a timeline to build your final production.",
       icon: Layout,
       color: "text-foreground"
     },
     {
       title: "6. Cognition",
-      desc: "Get an expert report that explains the feelings and technical secrets of your track.",
+      desc: "Get an expert deconstruction report explaining the feelings and secrets of your track.",
       icon: Brain,
       color: "text-primary"
     }
@@ -104,6 +106,28 @@ export function GuideView() {
             <p className="text-lg text-muted-foreground font-medium leading-relaxed">{step.desc}</p>
           </Card>
         ))}
+      </div>
+
+      {/* Percussion & Multi-Instrument Section */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+         <div className="p-16 rounded-[4rem] bg-white/[0.03] border border-white/10 flex flex-col gap-6 group hover:border-accent/40 transition-all">
+            <div className="p-4 w-fit rounded-2xl bg-accent/10 text-accent">
+               <Drum className="w-8 h-8" />
+            </div>
+            <h4 className="text-3xl font-black uppercase italic tracking-tighter">Percussion Power</h4>
+            <p className="text-muted-foreground leading-relaxed text-lg font-medium">
+              We use **Madmom RNNs** to detect drum transients. When you beatbox or tap a rhythm, our AI Band tracks the energy spikes and generates instruments that hit perfectly on your grid.
+            </p>
+         </div>
+         <div className="p-16 rounded-[4rem] bg-white/[0.03] border border-white/10 flex flex-col gap-6 group hover:border-primary/40 transition-all">
+            <div className="p-4 w-fit rounded-2xl bg-primary/10 text-primary">
+               <Waves className="w-8 h-8" />
+            </div>
+            <h4 className="text-3xl font-black uppercase italic tracking-tighter">The DNA Mirror</h4>
+            <p className="text-muted-foreground leading-relaxed text-lg font-medium">
+              Using **Chromagram Conditioning**, our AI Band mirrors your instrument loops. It respects your chords and key without cloning your raw tone, creating a perfect harmonic companion.
+            </p>
+         </div>
       </div>
 
       <Card className="glass-panel border-accent/20 bg-accent/5 rounded-[5rem] overflow-hidden shadow-glow-accent">
@@ -145,27 +169,6 @@ export function GuideView() {
           </div>
         </CardContent>
       </Card>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-         <div className="p-16 rounded-[4rem] bg-white/[0.03] border border-white/10 flex flex-col gap-6">
-            <div className="p-4 w-fit rounded-2xl bg-primary/10 text-primary">
-               <Zap className="w-8 h-8" />
-            </div>
-            <h4 className="text-3xl font-black uppercase italic tracking-tighter">Pro Tech, User Friendly</h4>
-            <p className="text-muted-foreground leading-relaxed text-lg font-medium">
-              Under the hood, we use industry-standard tech like **Basic Pitch** for melody detection and **HTDemix** for instrument separation. We just make it feel like magic.
-            </p>
-         </div>
-         <div className="p-16 rounded-[4rem] bg-white/[0.03] border border-white/10 flex flex-col gap-6">
-            <div className="p-4 w-fit rounded-2xl bg-accent/10 text-accent">
-               <Music className="w-8 h-8" />
-            </div>
-            <h4 className="text-3xl font-black uppercase italic tracking-tighter">Endless Creation</h4>
-            <p className="text-muted-foreground leading-relaxed text-lg font-medium">
-              Whether you're humming into your phone or uploading a multi-million dollar master, MorphoLoop adapts to your sound DNA instantly.
-            </p>
-         </div>
-      </div>
     </div>
   );
 }

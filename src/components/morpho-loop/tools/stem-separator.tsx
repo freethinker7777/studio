@@ -18,7 +18,9 @@ import {
   RefreshCcw,
   Piano,
   ArrowRight,
-  LayoutGrid
+  LayoutGrid,
+  Drum,
+  Guitars
 } from "lucide-react";
 import { isolateStems } from "@/ai/flows/isolate-stems";
 import { WaveformViewer } from "../audio/waveform-viewer";
@@ -28,7 +30,7 @@ import { cn } from "@/lib/utils";
 import { useWorkstation, type SessionStem } from "../morpho-shell";
 
 export function StemSeparator() {
-  const { setSessionStems, setActiveWindow, projectSource, setSelectedSample } = useWorkstation();
+  const { setSessionStems, setActiveWindow, projectSource } = useWorkstation();
   const [isProcessing, setIsProcessing] = useState(false);
   const [progress, setProgress] = useState(0);
   const [stems, setStems] = useState<any>(null);
@@ -39,7 +41,7 @@ export function StemSeparator() {
 
   const processStems = async () => {
     if (!projectSource) {
-      toast({ variant: "destructive", title: "No Sound", description: "Please add a sound first." });
+      toast({ variant: "destructive", title: "No Signal", description: "Please capture sound DNA first." });
       return;
     };
     setIsProcessing(true);
@@ -60,16 +62,16 @@ export function StemSeparator() {
         { id: 'vocals-' + Date.now(), name: 'Vocals', type: 'vocal', audioData: result.vocals, color: 'primary' },
         { id: 'drums-' + Date.now(), name: 'Drums', type: 'drums', audioData: result.drums, color: 'accent' },
         { id: 'bass-' + Date.now(), name: 'Bass', type: 'bass', audioData: result.bass, color: 'foreground' },
-        { id: 'other-' + Date.now(), name: 'Music', type: 'other', audioData: result.other, color: 'muted-foreground' },
+        { id: 'other-' + Date.now(), name: 'Instruments', type: 'other', audioData: result.other, color: 'muted-foreground' },
       ];
       setSessionStems(routedStems);
       
       toast({ 
-        title: "Signal Separated!", 
-        description: "Stems routed to Arrangement and Mixer racks." 
+        title: "Signal Unwoven!", 
+        description: "4-Stem Demucs logic completed. Signal routed to Canvas & Mixer." 
       });
     } catch (err: any) {
-      toast({ variant: "destructive", title: "Split Error", description: "Isolation failed." });
+      toast({ variant: "destructive", title: "Split Error", description: "Frequency isolation failed." });
     } finally {
       setIsProcessing(false);
     }
@@ -85,19 +87,18 @@ export function StemSeparator() {
         type: type === 'vocals' ? 'vocal' : 'instrumental',
         category: type,
         bpm: stems?.analysis?.bpm || 120,
-        key: stems?.analysis?.key || "C Major",
+        key: stems?.analysis?.key || "Auto",
         createdAt: serverTimestamp(),
       });
-      toast({ title: "Saved!", description: `${type} track added to collection.` });
+      toast({ title: "Signal Secured", description: `${type} component added to cloud library.` });
     } catch (err) {
-      toast({ variant: "destructive", title: "Save Error", description: "Could not save stem." });
+      toast({ variant: "destructive", title: "Save Error", description: "Could not sync stem." });
     }
   };
 
   const sendToArchitect = (type: string, data: string) => {
-    // Dispatch to programming hub
-    setActiveWindow('sequence');
-    toast({ title: "Dispatching Stem", description: `Loading isolated ${type} into Beat Architect for pattern extraction...` });
+    setActiveWindow('production');
+    toast({ title: "Signal Dispatched", description: `Loading isolated ${type} into Beat Architect for pattern extraction...` });
   };
 
   return (
@@ -107,22 +108,22 @@ export function StemSeparator() {
           <div className="space-y-6">
             <div className="flex items-center gap-6 mb-2">
                <Layers className="w-14 h-14 text-primary neon-pulse" />
-               <Badge variant="outline" className="bg-primary/15 text-primary border-primary/25 text-[12px] font-black tracking-[0.5em] px-10 py-4 rounded-full uppercase">Neural Instrument Splitter</Badge>
+               <Badge variant="outline" className="bg-primary/15 text-primary border-primary/25 text-[12px] font-black tracking-[0.5em] px-10 py-4 rounded-full uppercase">HTDemix Source Separator</Badge>
             </div>
-            <CardTitle className="text-5xl md:text-7xl font-headline font-black tracking-tighter uppercase italic leading-none">Split Instruments</CardTitle>
+            <CardTitle className="text-5xl md:text-7xl font-headline font-black tracking-tighter uppercase italic leading-none">The Magic Splitter</CardTitle>
             <CardDescription className="text-muted-foreground font-medium text-xl md:text-2xl max-w-2xl leading-relaxed">
-              World-class separation. Stems are routed to the **Arrangement** and **Mixer** automatically for full production use.
+              Unweave the frequencies. Isolate **Vocals, Drums, Bass, and Music** stems with studio-grade precision.
             </CardDescription>
           </div>
           
           {stems && (
             <div className="flex gap-4">
               <Button 
-                onClick={() => setActiveWindow('arrange')}
+                onClick={() => setActiveWindow('performance')}
                 className="h-20 px-10 bg-accent text-accent-foreground font-black text-xl rounded-full gap-4 hover:scale-105 transition-all shadow-glow-accent"
               >
                 <ArrowRight className="w-8 h-8" />
-                Go to Arrange
+                Go to Perform
               </Button>
             </div>
           )}
@@ -135,8 +136,8 @@ export function StemSeparator() {
              <div className="w-24 h-24 rounded-full bg-white/5 mx-auto flex items-center justify-center opacity-30">
                 <Music className="w-10 h-10" />
              </div>
-             <p className="text-2xl font-black uppercase tracking-widest opacity-40">No Sound Loaded</p>
-             <Button onClick={() => setActiveWindow('production')} variant="outline" className="rounded-full h-14 px-10">Add Sound First</Button>
+             <p className="text-2xl font-black uppercase tracking-widest opacity-40">Timeline Standby</p>
+             <Button onClick={() => setActiveWindow('production')} variant="outline" className="rounded-full h-14 px-10">Capture DNA First</Button>
           </div>
         ) : (
           <div className="space-y-16">
@@ -145,7 +146,7 @@ export function StemSeparator() {
                 <div className="flex justify-between items-center text-[16px] font-black uppercase tracking-[0.6em] text-primary">
                   <span className="flex items-center gap-8">
                     <RefreshCcw className="w-8 h-8 animate-spin" />
-                    Neural Splitting...
+                    Unweaving Signal...
                   </span>
                   <span className="font-mono text-4xl neon-text-primary">{Math.floor(progress)}%</span>
                 </div>
@@ -159,16 +160,16 @@ export function StemSeparator() {
                 >
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
                   <Zap className="w-12 h-12 md:w-14 md:h-14 fill-current group-hover:animate-bounce" />
-                  SPLIT INSTRUMENTS
+                  UNWEAVE SIGNAL
                 </Button>
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 animate-in fade-in slide-in-from-bottom-12 duration-1000">
                 {[
                   { id: 'vocals', label: 'Vocals', icon: Mic2, color: 'primary', data: stems.vocals },
-                  { id: 'drums', label: 'Drums', icon: Disc, color: 'accent', data: stems.drums },
+                  { id: 'drums', label: 'Drums', icon: Drum, color: 'accent', data: stems.drums },
                   { id: 'bass', label: 'Bass', icon: Activity, color: 'foreground', data: stems.bass },
-                  { id: 'other', label: 'Music', icon: Piano, color: 'muted-foreground', data: stems.other },
+                  { id: 'other', label: 'Instruments', icon: Piano, color: 'muted-foreground', data: stems.other },
                 ].map((stem) => (
                   <Card key={stem.id} className="bg-white/5 border-white/15 hover:border-white/40 transition-all duration-500 group rounded-[4rem] overflow-hidden shadow-2xl relative">
                     <CardHeader className="p-10 pb-6 relative z-10">
@@ -193,7 +194,6 @@ export function StemSeparator() {
                             size="icon" 
                             className="h-14 w-14 hover:bg-accent/20 text-accent rounded-full border border-accent/10"
                             onClick={() => sendToArchitect(stem.id, stem.data)}
-                            title="Program this Stem"
                           >
                             <LayoutGrid className="w-6 h-6" />
                           </Button>
