@@ -81,20 +81,20 @@ function WindowWrapper({ children, title, id }: { children: React.ReactNode, tit
       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
       className="flex-1 flex flex-col h-full overflow-hidden"
     >
-      <div className="flex-1 overflow-auto custom-scrollbar p-4 md:p-8">
-        <div className="max-w-[1600px] mx-auto">
-          <div className="glass-panel rounded-[3rem] border-white/10 bg-black/40 shadow-2xl flex-1 flex flex-col overflow-hidden min-h-[800px]">
-            <div className="p-8 border-b border-white/5 flex items-center justify-between bg-white/[0.02]">
-              <div className="flex items-center gap-4">
-                <div className="w-3 h-3 rounded-full bg-primary animate-pulse" />
-                <h3 className="text-xl font-headline font-black uppercase tracking-widest italic">{title}</h3>
+      <div className="flex-1 overflow-y-auto custom-scrollbar p-2 md:p-8">
+        <div className="max-w-[1600px] mx-auto min-h-full flex flex-col">
+          <div className="glass-panel rounded-[2rem] md:rounded-[3rem] border-white/10 bg-black/40 shadow-2xl flex-1 flex flex-col overflow-hidden min-h-[600px]">
+            <div className="p-4 md:p-8 border-b border-white/5 flex items-center justify-between bg-white/[0.02]">
+              <div className="flex items-center gap-3 md:gap-4">
+                <div className="w-2 md:w-3 h-2 md:h-3 rounded-full bg-primary animate-pulse" />
+                <h3 className="text-sm md:text-xl font-headline font-black uppercase tracking-widest italic">{title}</h3>
               </div>
               <div className="flex gap-2">
-                <div className="w-3 h-3 rounded-full bg-white/5" />
-                <div className="w-3 h-3 rounded-full bg-white/5" />
+                <div className="w-2 md:w-3 h-2 md:h-3 rounded-full bg-white/5" />
+                <div className="w-2 md:w-3 h-2 md:h-3 rounded-full bg-white/5" />
               </div>
             </div>
-            <div className="flex-1 p-6 md:p-10">
+            <div className="flex-1 p-3 md:p-10 overflow-x-hidden">
               {children}
             </div>
           </div>
