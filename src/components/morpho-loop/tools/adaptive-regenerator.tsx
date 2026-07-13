@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 import { generateLoopVariations } from "@/ai/flows/generate-loop-variations";
 import { useWorkstation } from "../morpho-shell";
-import { useAuth, useFirestore } from "@/firebase";
+import { useUser, useFirestore } from "@/firebase";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import { cn } from "@/lib/utils";
 
@@ -32,7 +32,7 @@ export function AdaptiveRegenerator() {
   const [genre, setGenre] = useState("Electronic");
   const [prompt, setPrompt] = useState("Make it sound cooler and more futuristic");
   
-  const { user } = useAuth();
+  const { user } = useUser();
   const db = useFirestore();
   const { toast } = useToast();
 

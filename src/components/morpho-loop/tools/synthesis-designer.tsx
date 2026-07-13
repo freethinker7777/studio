@@ -20,14 +20,15 @@ import {
   Trash2,
   Activity,
   Timer,
-  Settings2
+  Settings2,
+  RefreshCcw
 } from "lucide-react";
 import { neuralSoundDesigner } from "@/ai/flows/neural-sound-designer";
 import { generateAudioLoop } from "@/ai/flows/generate-audio-flow";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useWorkstation } from "../morpho-shell";
-import { useAuth, useFirestore } from "@/firebase";
+import { useUser, useFirestore } from "@/firebase";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import { cn } from "@/lib/utils";
 
@@ -46,7 +47,7 @@ export function SynthesisDesigner() {
   const [refFileName, setRefFileName] = useState("");
   
   const { toast } = useToast();
-  const { user } = useAuth();
+  const { user } = useUser();
   const db = useFirestore();
   const { bpm } = useWorkstation();
 

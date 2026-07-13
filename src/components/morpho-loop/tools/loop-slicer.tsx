@@ -11,7 +11,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Scissors, Zap, Upload, Save, AudioWaveform } from "lucide-react";
 import { intelligentLoopSlicer } from "@/ai/flows/intelligent-loop-slicer";
 import { WaveformViewer } from "../audio/waveform-viewer";
-import { useAuth, useFirestore } from "@/firebase";
+import { useUser, useFirestore } from "@/firebase";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 
 export function LoopSlicer() {
@@ -20,7 +20,7 @@ export function LoopSlicer() {
   const [sensitivity, setSensitivity] = useState(0.5);
   const [analysis, setAnalysis] = useState<any>(null);
   
-  const { user } = useAuth();
+  const { user } = useUser();
   const db = useFirestore();
   const { toast } = useToast();
 

@@ -24,7 +24,7 @@ import {
 } from "lucide-react";
 import { isolateStems } from "@/ai/flows/isolate-stems";
 import { WaveformViewer } from "../audio/waveform-viewer";
-import { useAuth, useFirestore } from "@/firebase";
+import { useUser, useFirestore } from "@/firebase";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import { cn } from "@/lib/utils";
 import { useWorkstation, type SessionStem } from "../morpho-shell";
@@ -35,7 +35,7 @@ export function StemSeparator() {
   const [progress, setProgress] = useState(0);
   const [stems, setStems] = useState<any>(null);
   
-  const { user } = useAuth();
+  const { user } = useUser();
   const db = useFirestore();
   const { toast } = useToast();
 

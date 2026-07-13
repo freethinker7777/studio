@@ -26,7 +26,7 @@ import {
 import { WaveformViewer } from "../audio/waveform-viewer";
 import { intelligentLoopSlicer } from "@/ai/flows/intelligent-loop-slicer";
 import { useWorkstation } from "../morpho-shell";
-import { useAuth, useFirestore } from "@/firebase";
+import { useUser, useFirestore } from "@/firebase";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import { cn } from "@/lib/utils";
 
@@ -44,7 +44,7 @@ export function NeuralSampler() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const intervalRef = useRef<any>(null);
   
-  const { user } = useAuth();
+  const { user } = useUser();
   const db = useFirestore();
   const { toast } = useToast();
 
