@@ -20,7 +20,7 @@ import {
   ArrowRight,
   LayoutGrid,
   Drum,
-  Guitars
+  Guitar
 } from "lucide-react";
 import { isolateStems } from "@/ai/flows/isolate-stems";
 import { WaveformViewer } from "../audio/waveform-viewer";

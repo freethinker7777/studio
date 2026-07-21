@@ -12,7 +12,6 @@ import {
   Play, 
   Square, 
   Mic, 
-  Sparkles, 
   Trash2, 
   ArrowRight,
   RefreshCcw,
@@ -232,19 +231,6 @@ export function ImportView() {
                 >
                   {isPlaying ? <Square className="w-8 md:w-14 h-8 md:h-14 fill-current" /> : <Play className="w-8 md:w-14 h-8 md:h-14 fill-current ml-1 md:ml-2" />}
                 </Button>
-              </div>
-
-              <div className="grid grid-cols-1 gap-4 pt-4">
-                <div className="bg-white/5 border-white/10 hover:bg-white/10 hover:border-accent/40 transition-all group rounded-2xl md:rounded-[3.5rem] p-6 md:p-10 flex items-center gap-4 md:gap-8 shadow-2xl border">
-                  <div className="p-4 md:p-6 rounded-xl md:rounded-[2.5rem] bg-accent/20 text-accent group-hover:scale-110 transition-transform shadow-2xl">
-                    <Zap className="w-6 md:w-10 h-6 md:h-10" />
-                  </div>
-                  <div className="flex-1 space-y-1 md:space-y-2">
-                    <h4 className="font-black text-lg md:text-3xl uppercase italic tracking-tighter leading-none">Step 2: Analysis</h4>
-                    <p className="text-[10px] md:text-lg text-muted-foreground font-medium uppercase tracking-widest">Execute Brain Analysis.</p>
-                  </div>
-                  <ArrowRight className="w-5 md:w-8 h-5 md:h-8 text-muted-foreground group-hover:text-accent group-hover:translate-x-3 transition-all" />
-                </div>
               </div>
             </CardContent>
           </Card>

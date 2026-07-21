@@ -2,17 +2,14 @@
 "use client";
 
 import React, { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { 
-  HelpCircle, 
   Sparkles, 
-  Zap, 
   Brain, 
   Layers, 
-  Music, 
   Layout, 
   Share2, 
   Copy, 
