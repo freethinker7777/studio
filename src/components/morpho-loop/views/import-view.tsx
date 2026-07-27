@@ -13,7 +13,6 @@ import {
   Square, 
   Mic, 
   Trash2, 
-  ArrowRight,
   RefreshCcw,
   Globe,
   Zap,
@@ -112,13 +111,13 @@ export function ImportView() {
           <FileAudio className="w-8 md:w-12 h-8 md:h-12 text-primary" />
         </div>
         <h2 className="text-4xl md:text-8xl font-headline font-black tracking-tighter uppercase italic leading-none">Capture <span className="text-primary neon-text-primary">DNA</span></h2>
-        <p className="text-muted-foreground text-sm md:text-3xl font-medium max-w-3xl leading-tight">
+        <p className="text-muted-foreground text-sm md:text-3xl font-medium max-w-3xl leading-tight px-4">
           Import a track, hum a melody, or beatbox a rhythm.
         </p>
       </div>
 
       {!projectSource ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8 pb-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8 pb-10 px-4">
           <Card className="glass-panel border-2 border-dashed border-white/10 bg-white/[0.02] hover:bg-white/[0.04] hover:border-primary/40 transition-all cursor-pointer relative overflow-hidden group rounded-[2.5rem] md:rounded-[4rem] shadow-2xl">
             <CardContent className="h-[250px] md:h-[450px] flex flex-col items-center justify-center gap-6 md:gap-10 p-6 md:p-12">
               <div className="w-16 md:w-24 h-16 md:h-24 rounded-2xl md:rounded-[3rem] bg-primary/20 flex items-center justify-center group-hover:scale-110 transition-transform shadow-glow-primary border border-primary/20">
@@ -193,7 +192,7 @@ export function ImportView() {
           </Card>
         </div>
       ) : (
-        <div className="space-y-8 max-w-5xl mx-auto pb-10">
+        <div className="space-y-8 max-w-5xl mx-auto pb-10 px-4">
           <Card className="glass-panel overflow-hidden border-primary/30 bg-card/60 shadow-3xl rounded-[2rem] md:rounded-[5rem]">
             <CardHeader className="p-6 md:p-12 pb-3 md:pb-6 border-b border-white/5">
               <div className="flex items-center justify-between">
